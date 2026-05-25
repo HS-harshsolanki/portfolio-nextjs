@@ -25,7 +25,7 @@ const personSchema = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://harshsolanki.com"
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://harsh-solanki.com"
   ),
   title: "Harsh Solanki — Lead Product Designer",
   description:
