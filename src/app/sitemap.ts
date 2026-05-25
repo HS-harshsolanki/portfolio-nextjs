@@ -1,0 +1,12 @@
+import type { MetadataRoute } from "next";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://harshsolanki.com";
+  return [
+    { url: `${base}/`,                 lastModified: new Date(), changeFrequency: "monthly", priority: 1.0 },
+    { url: `${base}/work/onefleet`,    lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/work/nice-cxone`,  lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/work/fis`,         lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/work/bpcore`,      lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
+  ];
+}
