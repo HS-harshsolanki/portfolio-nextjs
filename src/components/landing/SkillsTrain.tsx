@@ -44,7 +44,7 @@ export default function SkillsTrain() {
     return (
       <ThemeSection theme="light" id="skills" label="Skills" className="py-24">
         <h2 className="mx-auto mb-12 max-w-[900px] px-6 text-center font-serif text-[clamp(26px,3.6vw,48px)] leading-[1.2] [text-wrap:balance]">
-          What I bring to a hard problem.
+          Everything that rides along when I take on a hard problem.
         </h2>
         <div
           role="region"
@@ -65,7 +65,7 @@ export default function SkillsTrain() {
       <div ref={ref} className="relative h-[330svh] md:h-[425svh]">
         <div className="scene-pin">
           <h2 className="absolute inset-x-0 top-[14svh] mx-auto max-w-[900px] px-6 text-center font-serif text-[clamp(24px,3.6vw,48px)] leading-[1.2] [text-wrap:balance]">
-            A versatile skill set, carried on one line from research to release.
+            Everything that rides along when I take on a hard problem.
           </h2>
           <div className="absolute bottom-[14svh] left-0 right-0">
             <motion.div
@@ -77,7 +77,6 @@ export default function SkillsTrain() {
                 <TrainCar key={c.label} kind={c.kind} label={c.label} index={i} spin={spin} />
               ))}
             </motion.div>
-            <div className="absolute inset-x-0 bottom-[-6px] h-[3px] bg-night/80" />
           </div>
         </div>
       </div>

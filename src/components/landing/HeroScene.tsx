@@ -36,11 +36,14 @@ const SCATTER = [
 // headline itself "holds" together as the scene plays (the reference's headline
 // is part of its animation, not a static title).
 const WORDS = [
-  { w: "Design", dx: -2, dy: -2.5, r: -6 },
-  { w: "that", dx: 1.5, dy: 3, r: 5 },
-  { w: "holds", dx: -1.5, dy: -3, r: 4 },
-  { w: "at", dx: 2, dy: 2.5, r: -6 },
-  { w: "organisational", dx: -1, dy: 3, r: -2.5 },
+  { w: "I", dx: -2, dy: -3, r: -7 },
+  { w: "turn", dx: 1.5, dy: 3, r: 6 },
+  { w: "piles", dx: -1.5, dy: -2.5, r: 5 },
+  { w: "of", dx: 2, dy: 3, r: -7 },
+  { w: "screens", dx: -1, dy: -3, r: 4 },
+  { w: "into", dx: 2, dy: 2.5, r: -5 },
+  { w: "products", dx: -1.5, dy: 3, r: 5 },
+  { w: "people", dx: 1.5, dy: -2.5, r: -4 },
 ];
 
 function Word({
@@ -90,7 +93,7 @@ export default function HeroScene() {
   const ref = useRef<HTMLDivElement>(null);
   const { progress, reduced } = useSceneProgress(ref, 1);
 
-  // Underline under "scale." draws after the cards have settled.
+  // Underline under "trust." draws after the cards have settled.
   const draw = useTransform(progress, [0.7, 0.9], [0, 1]);
   const hint = useTransform(progress, [0, 0.06], [1, 0]);
 
@@ -116,14 +119,14 @@ export default function HeroScene() {
           </p>
 
           <div className="flex-1 flex items-center justify-center">
-            <h1 className="relative z-10 text-center font-serif text-night text-[clamp(44px,8vw,128px)] leading-[1.02] tracking-[-0.03em] max-w-[14ch] md:max-w-[16ch]">
+            <h1 className="relative z-10 text-center font-serif text-night text-[clamp(44px,8vw,128px)] leading-[1.02] tracking-[-0.03em] max-w-[15ch] md:max-w-[17ch]">
               {WORDS.map((w) => (
                 <span key={w.w}>
                   <Word text={w.w} dx={w.dx} dy={w.dy} r={w.r} progress={progress} />{" "}
                 </span>
               ))}
               <span className="relative inline-block">
-                scale.
+                trust.
                 <svg
                   viewBox="0 0 300 24"
                   className="absolute left-0 right-0 -bottom-2 md:-bottom-3 w-full h-auto text-vermilion"

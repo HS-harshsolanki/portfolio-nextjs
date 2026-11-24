@@ -42,7 +42,7 @@ function Block({ i }: { i: number }) {
   return (
     <div
       ref={ref}
-      className={`mx-auto grid max-w-[1180px] items-center gap-10 px-6 md:min-h-[100svh] md:grid-cols-2 md:gap-16 ${
+      className={`mx-auto grid max-w-[1180px] items-center gap-10 px-6 md:min-h-[85svh] md:grid-cols-2 md:gap-16 ${
         i % 2 ? "md:[&>*:first-child]:order-2" : ""
       }`}
     >
@@ -77,7 +77,7 @@ export default function HowILeadScene() {
       <div className="mx-auto max-w-[900px] px-6 pb-20 pt-[clamp(80px,12vw,160px)] text-center">
         <p className="landing-label mb-4 text-night/60">How I lead</p>
         <h2 className="text-[clamp(30px,4.4vw,60px)] [text-wrap:balance]">
-          Design that decides early, not design that decorates late.
+          Decisions made early are cheap. I like cheap.
         </h2>
       </div>
 

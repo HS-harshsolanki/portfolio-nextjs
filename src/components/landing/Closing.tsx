@@ -48,7 +48,7 @@ export default function Closing() {
       <ThemeSection theme="light" id="contact" label="Contact" className="px-6 pt-[clamp(100px,14vw,200px)] text-center">
         <p className="landing-label mb-4 text-night/60">Contact</p>
         <h2 className="mx-auto mb-10 max-w-[760px] text-[clamp(30px,4.6vw,64px)] [text-wrap:balance]">
-          Open to Design Director, Principal and Lead roles in London and the EU.
+          Got something complicated? Let&rsquo;s make it hold.
         </h2>
         <a
           href="mailto:harsh.solanki17@gmail.com"
@@ -56,7 +56,7 @@ export default function Closing() {
         >
           Let&rsquo;s work together
         </a>
-        <p className="mt-6 font-sans text-sm text-night/60">Based in Pune.</p>
+        <p className="mt-6 font-sans text-sm text-night/60">Based in Pune. Open to Design Director, Principal and Lead roles in London and the EU.</p>
         <div className="mt-[clamp(60px,9vw,120px)] flex justify-center">
           <div className="-mb-[2px]">
             <Thread />

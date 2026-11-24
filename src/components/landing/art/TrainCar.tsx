@@ -13,12 +13,12 @@ const ACCENT = "#E4572E";
 
 function Wheel({ cx, spin }: { cx: number; spin: MotionValue<number> }) {
   return (
-    <g>
-      <motion.g style={{ rotate: spin, transformBox: "fill-box", transformOrigin: "center" }}>
-        <circle cx={cx} cy={196} r={20} fill="#F7F7EF" stroke={INK} strokeWidth={3} />
-        <path d={roughLine(cx - 16, 196, cx + 16, 196, 11)} stroke={INK} strokeWidth={2.5} fill="none" />
-        <path d={roughLine(cx, 180, cx, 212, 12)} stroke={INK} strokeWidth={2.5} fill="none" />
-        <circle cx={cx + 12} cy={196} r={2.6} fill={ACCENT} />
+    <g transform={`translate(${cx} 196)`}>
+      <motion.g style={{ rotate: spin }}>
+        <circle r={20} fill="#F7F7EF" stroke={INK} strokeWidth={3} />
+        <path d={roughLine(-16, 0, 16, 0, 11)} stroke={INK} strokeWidth={2.5} fill="none" />
+        <path d={roughLine(0, -16, 0, 16, 12)} stroke={INK} strokeWidth={2.5} fill="none" />
+        <circle cx={12} cy={0} r={2.6} fill={ACCENT} />
       </motion.g>
     </g>
   );
@@ -44,7 +44,8 @@ export default function TrainCar({
       aria-label={label}
     >
       {/* coupler to next car */}
-      <path d={roughLine(398, 186, 452, 186, 7 + index)} stroke={INK} strokeWidth={3} fill="none" />
+      <path d={roughLine(-40, 217, 480, 217, 5 + index)} stroke={INK} strokeWidth={3} fill="none" />
+      <path d={roughLine(394, 150, 456, 150, 7 + index)} stroke={INK} strokeWidth={3} fill="none" />
       <g transform="translate(14 56)">
         {kind === "cab" && (
           <>

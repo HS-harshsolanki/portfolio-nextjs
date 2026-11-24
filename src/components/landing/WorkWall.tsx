@@ -101,7 +101,7 @@ export default function WorkWall() {
       <div className="mx-auto max-w-[1296px]">
         <p className="landing-label mb-4 text-center text-cream/60">Selected work</p>
         <h2 className="mx-auto mb-[clamp(56px,8vw,120px)] max-w-[820px] text-center text-[clamp(30px,4.6vw,64px)] [text-wrap:balance]">
-          Here are a few things I&rsquo;ve led and shipped.
+          A few things I&rsquo;ve led, shipped, and still think about.
         </h2>
         <ul className="grid gap-x-[72px] gap-y-16 md:grid-cols-2 md:gap-y-12">
           {CARDS.map((c, i) => (
