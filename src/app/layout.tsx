@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Lora, Lato } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -7,6 +7,22 @@ const inter = Inter({
   variable: "--font-inter",
   display: "swap",
   weight: ["200", "300", "400", "500"],
+});
+
+// Landing page voice: Lora (serif, headlines and statements) + Lato (labels).
+// The rest of the site keeps Inter.
+const lora = Lora({
+  subsets: ["latin"],
+  variable: "--font-lora",
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+});
+
+const lato = Lato({
+  subsets: ["latin"],
+  variable: "--font-lato",
+  display: "swap",
+  weight: ["300", "400", "700", "900"],
 });
 
 const personSchema = {
@@ -56,7 +72,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${inter.variable} ${lora.variable} ${lato.variable}`}>
       <head>
         <script
           type="application/ld+json"

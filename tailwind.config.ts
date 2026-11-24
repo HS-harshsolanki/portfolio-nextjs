@@ -35,6 +35,8 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ["var(--font-inter)", ...fontFamily.sans],
+        serif: ["var(--font-lora)", "Georgia", "Times New Roman", "serif"],
+        label: ["var(--font-lato)", ...fontFamily.sans],
       },
       // ─── Typography scale ─────────────────────────────────────────────────
       fontSize: {
@@ -73,6 +75,12 @@ const config: Config = {
         status: {
           open: "#34C759",
         },
+        // Landing page palette (Ollivere-inspired: cream, ink and one warm accent)
+        cream:     "#F7F7EF",
+        night:     "#252222",
+        fog:       "#C9C8C3",
+        mist:      "#BBBAB4",
+        vermilion: "#E4572E",
         border: {
           light:  "rgba(0,0,0,0.08)",
           medium: "rgba(0,0,0,0.14)",
