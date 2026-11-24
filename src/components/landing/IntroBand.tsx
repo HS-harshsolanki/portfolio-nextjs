@@ -55,7 +55,7 @@ function Item({ d, progress, still }: { d: Drifter; progress: MotionValue<number
     <motion.span
       aria-hidden="true"
       style={{ left: `${d.left}%`, top: `${d.top}%`, opacity: d.o, y, zIndex: d.front ? 2 : 0 }}
-      className={`absolute whitespace-nowrap font-serif leading-none text-fog select-none ${SIZE[d.size]}`}
+      className={`absolute whitespace-nowrap font-serif leading-none text-fog select-none ${SIZE[d.size]} ${d.size === "xl" || d.size === "lg" ? "" : "hidden md:block"}`}
     >
       {d.t}
     </motion.span>

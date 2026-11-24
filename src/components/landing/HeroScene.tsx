@@ -36,11 +36,11 @@ const SCATTER = [
 // headline itself "holds" together as the scene plays (the reference's headline
 // is part of its animation, not a static title).
 const WORDS = [
-  { w: "Design", dx: -3, dy: -4, r: -7 },
-  { w: "that", dx: 2, dy: 5, r: 6 },
-  { w: "holds", dx: -2, dy: -6, r: 5 },
-  { w: "at", dx: 3, dy: 4, r: -8 },
-  { w: "organisational", dx: -1, dy: 6, r: -3 },
+  { w: "Design", dx: -2, dy: -2.5, r: -6 },
+  { w: "that", dx: 1.5, dy: 3, r: 5 },
+  { w: "holds", dx: -1.5, dy: -3, r: 4 },
+  { w: "at", dx: 2, dy: 2.5, r: -6 },
+  { w: "organisational", dx: -1, dy: 3, r: -2.5 },
 ];
 
 function Word({
