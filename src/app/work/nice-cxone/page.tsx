@@ -3,6 +3,11 @@ import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
 import type { Metadata } from "next";
 import { getCaseStudyNav } from "@/lib/case-study-nav";
+import { Cap, SectionDivider, MetaItem, PrincipleRow, OutcomeRow as BaseOutcomeRow } from "@/components/case-study/primitives";
+
+const OutcomeRow = (props: React.ComponentProps<typeof BaseOutcomeRow>) => (
+  <BaseOutcomeRow {...props} compact />
+);
 
 export const metadata: Metadata = {
   title: "NICE CXone — Harsh Solanki",
@@ -12,49 +17,12 @@ export const metadata: Metadata = {
 
 // ─── Primitives ────────────────────────────────────────────────────────────
 
-function Cap({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary mb-4">
-      {children}
-    </p>
-  );
-}
-
-function SectionDivider() {
-  return <hr className="border-t border-border-light my-10" />;
-}
-
-function MetaItem({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary mb-1.5">
-        {label}
-      </p>
-      <p className="text-[13px] text-ink-primary leading-snug">{value}</p>
-    </div>
-  );
-}
-
 function FindingCard({ index, title, body }: { index: string; title: string; body: string }) {
   return (
     <div>
       <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary mb-3">{index}</p>
       <p className="text-[13px] font-medium text-ink-primary mb-2 leading-snug">{title}</p>
       <p className="text-[12px] text-ink-secondary leading-relaxed">{body}</p>
-    </div>
-  );
-}
-
-function PrincipleRow({ title, body, tag }: { title: string; body: string; tag?: string }) {
-  return (
-    <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr_88px] gap-x-8 gap-y-1.5 py-4 -mx-5 px-5 border-b border-border-light last:border-b-0 items-start hover:bg-[#FAFAFA] transition-colors duration-150">
-      <p className="text-[13px] font-medium text-ink-primary leading-snug">{title}</p>
-      <p className="text-[13px] text-ink-secondary leading-relaxed">{body}</p>
-      {tag && (
-        <p className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary lg:text-right pt-0.5">
-          {tag}
-        </p>
-      )}
     </div>
   );
 }
@@ -81,16 +49,6 @@ function Artifact({
           <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary m-auto">Diagram</p>
         )}
       </div>
-    </div>
-  );
-}
-
-function OutcomeRow({ area, signal, outcome }: { area: string; signal: string; outcome: string }) {
-  return (
-    <div className="grid grid-cols-1 lg:grid-cols-[160px_190px_1fr] gap-x-8 gap-y-1 py-4 -mx-5 px-5 border-b border-border-light last:border-b-0 items-start hover:bg-[#FAFAFA] transition-colors duration-150">
-      <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary pt-0.5">{area}</p>
-      <p className="text-[13px] font-medium text-ink-primary leading-snug">{signal}</p>
-      <p className="text-[13px] text-ink-secondary leading-relaxed">{outcome}</p>
     </div>
   );
 }
