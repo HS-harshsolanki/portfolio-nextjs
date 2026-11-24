@@ -269,7 +269,13 @@ export default function CaseStudyView({
         {/* Meta */}
         {study.meta.length > 0 && (
           <div className="border-t border-border-light pt-7 pb-10">
-            <dl className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <dl
+              className={`grid grid-cols-2 gap-8 ${
+                study.meta.length >= 5
+                  ? "md:grid-cols-3 lg:grid-cols-5"
+                  : "md:grid-cols-4"
+              }`}
+            >
               {study.meta.map((m) => (
                 <MetaItem key={m.label} label={m.label} value={m.value} />
               ))}

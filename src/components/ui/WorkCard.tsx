@@ -33,7 +33,7 @@ export default function WorkCard({
     <Link
       href={href}
       className={`group block bg-surface-primary border border-border-light rounded-lg overflow-hidden transition-[border-color,transform] duration-300 hover:border-border-medium motion-safe:hover:-translate-y-1 ${
-        featured ? "md:grid md:grid-cols-[1.35fr_1fr]" : ""
+        featured ? "md:grid md:grid-cols-[1.35fr_1fr]" : "flex flex-col h-full"
       }`}
     >
       <div className="relative aspect-video bg-surface-secondary overflow-hidden">
@@ -55,7 +55,7 @@ export default function WorkCard({
         />
       </div>
 
-      <div className="p-6 md:p-8 flex flex-col">
+      <div className="p-6 md:p-8 flex flex-col flex-1">
         <p className="eyebrow mb-3">{subtitle}</p>
         <h3
           className={`font-light text-ink-primary tracking-[-0.025em] leading-snug group-hover:text-accent transition-colors duration-200 mb-3 ${

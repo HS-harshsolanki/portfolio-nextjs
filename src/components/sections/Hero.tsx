@@ -24,11 +24,11 @@ export default function Hero() {
         </p>
 
         {/* The line and the motif — the centrepiece */}
-        <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-10 md:gap-16 items-end mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-10 md:gap-16 items-center mb-12">
           <h1 className="text-5xl font-extralight text-ink-primary opacity-0 animate-fade-up-d0">
             Design that holds at organisational scale.
           </h1>
-          <HeroMotif className="hidden md:block w-full h-auto text-ink-primary opacity-0 animate-fade-in-d0" />
+          <HeroMotif className="block w-full max-w-[360px] md:max-w-none h-auto text-ink-primary opacity-0 animate-fade-in-d0" />
         </div>
 
         {/* Statement + CTAs */}
@@ -77,7 +77,7 @@ export default function Hero() {
           <span className="text-2xs text-ink-secondary uppercase tracking-[0.1em]">
             Open to Principal &amp; Design Leadership Roles
           </span>
-          <span className="text-ink-tertiary text-2xs" aria-hidden="true">·</span>
+          <span className="hidden sm:inline text-ink-tertiary text-2xs" aria-hidden="true">·</span>
           <span className="text-2xs text-ink-secondary uppercase tracking-[0.1em]">
             Pune, India
           </span>

@@ -20,7 +20,7 @@ export default function CopyLink({ id, title }: { id: string; title: string }) {
             window.location.hash = id;
           }
         }}
-        className="ml-3 align-middle text-sm text-ink-secondary opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:text-ink-primary transition-opacity duration-200"
+        className={`ml-2 px-2 py-1 align-middle text-sm text-ink-secondary hover:text-ink-primary transition-opacity duration-200 focus-visible:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-60 ${done ? "opacity-100" : "opacity-0"}`}
       >
         {done ? "Copied" : "#"}
       </button>

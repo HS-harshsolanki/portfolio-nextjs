@@ -11,11 +11,11 @@ export const fleetManager: CaseStudy = {
     "Small fleets ran on slow desktop tools. I ran discovery with seven SME fleet managers and designed a mobile-first app that brings balance, transactions and card controls into one dashboard.",
   status: "High-fidelity screens · 7 SME interviews · build and results not covered",
   image: {
-    src: "/images/work/fm-screen-home.png",
-    alt: "The Fleet Manager app home screen: current balance against a limit, quick actions to reorder a card, pay and find a site, and recent transactions.",
-    width: 375,
-    height: 1133,
-    fit: "contain",
+    src: "/images/work/fm-card.png",
+    alt: "Three screens of the Fleet Manager app: the home screen with balance against a limit and recent transactions, the filter sheet with a date range calendar, and a transaction's details.",
+    width: 1600,
+    height: 900,
+    fit: "cover",
   },
   meta: [
     { label: "Role", value: "Design Lead, discovery to high-fidelity screens" },
@@ -315,9 +315,9 @@ export const fleetManager: CaseStudy = {
           caption: "Home. Balance and limit, quick actions, recent transactions.",
           kind: "device",
           hotspots: [
-            { x: 50, y: 11, label: "Balance against the limit", note: "The current balance sits against the account limit, so the first glance answers how much is left." },
-            { x: 50, y: 21, label: "Quick actions", note: "Reorder a card, pay now and find a site, each one tap from home." },
-            { x: 50, y: 30, label: "Recent transactions", note: "The latest purchases by vehicle or driver, grouped by day, so anything unusual stands out." },
+            { x: 92, y: 12.7, label: "Balance against the limit", note: "The current balance sits against the account limit, so the first glance answers how much is left." },
+            { x: 4, y: 24, label: "Quick actions", note: "Reorder a card, pay now and find a site, each one tap from home." },
+            { x: 8, y: 34, label: "Recent transactions", note: "The latest purchases by vehicle or driver, grouped by day, so anything unusual stands out." },
           ],
         },
         {
@@ -330,10 +330,10 @@ export const fleetManager: CaseStudy = {
           caption: "Filter. Date with quick ranges, fuel or car wash, then driver.",
           kind: "device",
           hotspots: [
-            { x: 50, y: 15, label: "Date range", note: "Narrow by a start and end date picked on a calendar." },
-            { x: 45, y: 59, label: "Quick ranges", note: "Today, this week, this month and this financial year are one tap away." },
-            { x: 50, y: 66, label: "Transaction type", note: "Choose fuel, car wash, or both." },
-            { x: 50, y: 77, label: "Driver", note: "Limit the list to one or more drivers." },
+            { x: 36, y: 15.4, label: "Date range", note: "Narrow by a start and end date picked on a calendar." },
+            { x: 94, y: 59.2, label: "Quick ranges", note: "Today, this week, this month and this financial year are one tap away." },
+            { x: 72, y: 63.6, label: "Transaction type", note: "Choose fuel, car wash, or both." },
+            { x: 30, y: 75.9, label: "Driver", note: "Limit the list to one or more drivers." },
           ],
         },
         {
@@ -346,10 +346,10 @@ export const fleetManager: CaseStudy = {
           caption: "Transaction details, opened from the list.",
           kind: "device",
           hotspots: [
-            { x: 50, y: 19, label: "Where and when", note: "The station, the date and time, and the transaction ID." },
-            { x: 50, y: 53, label: "Price breakdown", note: "Litres, price per litre, any amount taken off, subtotal and total." },
-            { x: 50, y: 69, label: "How it was paid", note: "The card used for the purchase." },
-            { x: 50, y: 76, label: "What was saved", note: "The total saving on this purchase, shown on its own." },
+            { x: 66.5, y: 17.5, label: "Where and when", note: "The station, the date and time, and the transaction ID." },
+            { x: 52, y: 50.2, label: "Price breakdown", note: "Litres, price per litre, any amount taken off, subtotal and total." },
+            { x: 40, y: 68.4, label: "How it was paid", note: "The card used for the purchase." },
+            { x: 56, y: 77.4, label: "What was saved", note: "The total saving on this purchase, shown on its own." },
           ],
         },
         {
