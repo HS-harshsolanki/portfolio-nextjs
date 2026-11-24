@@ -93,6 +93,11 @@ const config: Config = {
           "0%":   { opacity: "0" },
           "100%": { opacity: "1" },
         },
+        // Hero motif: the thread draws itself, nodes appear as it reaches them.
+        draw: {
+          "0%":   { strokeDashoffset: "1" },
+          "100%": { strokeDashoffset: "0" },
+        },
       },
       animation: {
         "fade-up-d0": "fade-up 0.6s cubic-bezier(0.16,1,0.3,1) 0.05s both",
@@ -101,6 +106,8 @@ const config: Config = {
         "fade-up-d3": "fade-up 0.6s cubic-bezier(0.16,1,0.3,1) 0.42s both",
         "fade-up-d4": "fade-up 0.6s cubic-bezier(0.16,1,0.3,1) 0.58s both",
         "fade-in-d0": "fade-in 0.5s ease 0.1s both",
+        "draw-line": "draw 2.4s cubic-bezier(0.16,1,0.3,1) 0.5s both",
+        "fade-in-node": "fade-in 0.4s ease both",
       },
     },
   },

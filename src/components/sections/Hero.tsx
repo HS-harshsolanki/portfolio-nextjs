@@ -1,4 +1,5 @@
 // Server Component — hero animations use CSS keyframes, no client JS needed
+import HeroMotif from "@/components/ui/HeroMotif";
 
 const STATS = [
   { value: "13+",   label: "Years in product design" },
@@ -18,22 +19,24 @@ export default function Hero() {
       {/* Main content — pushed to bottom of viewport */}
       <div className="flex-1 flex flex-col justify-end pb-16 md:pb-20">
 
-        {/* Name — centrepiece, animates first */}
-        <h1
-          className="text-6xl font-extralight text-ink-primary mb-12 opacity-0 animate-fade-up-d0"
-        >
-          Harsh
-          <br />
-          Solanki
-        </h1>
+        <p className="eyebrow mb-8 opacity-0 animate-fade-up-d0">
+          Harsh Solanki · Design Lead
+        </p>
 
-        {/* Statement + CTAs — animates second */}
+        {/* The line and the motif — the centrepiece */}
+        <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-10 md:gap-16 items-end mb-12">
+          <h1 className="text-5xl font-extralight text-ink-primary opacity-0 animate-fade-up-d0">
+            Design that holds at organisational scale.
+          </h1>
+          <HeroMotif className="hidden md:block w-full h-auto text-ink-primary opacity-0 animate-fade-in-d0" />
+        </div>
+
+        {/* Statement + CTAs */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-start opacity-0 animate-fade-up-d1">
           <p className="text-base md:text-lg text-ink-secondary font-light max-w-[480px] leading-relaxed">
-            <strong className="text-ink-primary font-medium">Design Lead.</strong>{" "}
-            13 years leading design across enterprise fleet management, payments,
-            and compliance platforms — building systems that hold at
-            organisational scale.
+            13 years leading design across enterprise fleet management,
+            payments and compliance platforms. Currently leading UX for
+            bp&rsquo;s EU Fleet platform.
           </p>
 
           <div className="flex flex-col items-start md:items-end gap-4">
@@ -65,10 +68,8 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Availability + location — animates third, after identity is established */}
-        <p
-          className="flex flex-wrap items-center gap-2 mt-8 md:mt-10 opacity-0 animate-fade-up-d2"
-        >
+        {/* Availability + location */}
+        <p className="flex flex-wrap items-center gap-2 mt-8 md:mt-10 opacity-0 animate-fade-up-d2">
           <span
             className="w-2 h-2 rounded-full bg-status-open flex-shrink-0"
             aria-hidden="true"
@@ -84,10 +85,8 @@ export default function Hero() {
 
       </div>
 
-      {/* Stats bar — animates last, quantified proof at the base */}
-      <dl
-        className="border-t border-border-light py-5 opacity-0 animate-fade-up-d3"
-      >
+      {/* Stats bar — quantified proof at the base */}
+      <dl className="border-t border-border-light py-5 opacity-0 animate-fade-up-d3">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           {STATS.map(({ value, label }) => (
             <div key={label} className="flex flex-col-reverse">

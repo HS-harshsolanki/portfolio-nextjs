@@ -3,6 +3,15 @@ import type { Project } from "@/types";
 export const projects: Project[] = [
   {
     id: "onefleet",
+    image: {
+      src: "/images/work/rs-create-products.png",
+      alt: "OneFleet: the product-rules step of creating a restriction profile (prototype screen, sample data).",
+      width: 2880,
+      height: 1800,
+      fit: "cover",
+    },
+    evidence:
+      "The $7M+ is an attributed figure: it reflects improved self-service completion rates and reduced support dependency, not a direct billing line.",
     slug: "onefleet",
     num: "01",
     pageUrl: "/work/onefleet",

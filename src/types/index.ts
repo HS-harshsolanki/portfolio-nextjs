@@ -8,8 +8,21 @@ export interface ApproachCard {
   body: string;
 }
 
+export interface WorkImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** "cover" crops to the card; "contain" shows the whole image (e.g. phone screens). */
+  fit?: "cover" | "contain";
+}
+
 export interface Project {
   id: string;
+  /** Thumbnail for the work card (featured projects only). */
+  image?: WorkImage;
+  /** How the headline figure was measured: shown beside the metric. */
+  evidence?: string;
   slug: string;
   num: string;
   title: string;
@@ -54,4 +67,66 @@ export interface EducationItem {
 export interface SkillGroup {
   heading: string;
   items: string[];
+}
+
+// ─── Case-study template (Phase 3) ────────────────────────────────────────────
+export interface CaseStudyFigure {
+  image: WorkImage;
+  caption: string;
+  /** "device" frames portrait phone screens; "wide" shows a desktop screen; "diagram" is a plain figure. */
+  kind?: "wide" | "device" | "diagram";
+}
+
+export interface CaseStudyDecision {
+  title: string;
+  why: string;
+  options: { label: string; chosen?: boolean }[];
+  cost: string;
+}
+
+export interface CaseStudyTable {
+  caption: string;
+  columns: string[];
+  rows: string[][];
+}
+
+export interface CaseStudySection {
+  id: string;
+  /** Small label shown in the sticky index (e.g. "Problem"). */
+  label: string;
+  /** Statement headline: says the point, not the topic. */
+  headline: string;
+  paragraphs?: string[];
+  cards?: { heading: string; body: string }[];
+  bullets?: string[];
+  decisions?: CaseStudyDecision[];
+  figures?: CaseStudyFigure[];
+  table?: CaseStudyTable;
+  /** One honest line on what supports this section. */
+  evidence?: string;
+}
+
+export interface CaseStudy {
+  slug: string;
+  num: string;
+  title: string;
+  subtitle: string;
+  company: string;
+  tags: string[];
+  /** One-sentence card summary. */
+  summary: string;
+  /** Honest status line, shown on the card and the header. */
+  status: string;
+  image: WorkImage;
+  meta: { label: string; value: string }[];
+  tldr: string[];
+  sections: CaseStudySection[];
+  next?: { slug: string; title: string };
+}
+
+export interface Testimonial {
+  quote: string;
+  name: string;
+  role: string;
+  company: string;
 }
