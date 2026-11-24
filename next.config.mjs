@@ -22,7 +22,15 @@ const securityHeaders = [
 
 const nextConfig = {
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    return [
+      { source: "/(.*)", headers: securityHeaders },
+      // The sandboxed prototype iframe has an opaque origin, so its fonts must
+      // be fetchable cross-origin. Public, Apache-licensed Roboto only.
+      {
+        source: "/prototypes/:path*/fonts/:file*",
+        headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
+      },
+    ];
   },
 };
 

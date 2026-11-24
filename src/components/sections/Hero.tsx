@@ -28,7 +28,7 @@ export default function Hero() {
           <h1 className="text-5xl font-extralight text-ink-primary opacity-0 animate-fade-up-d0">
             Design that holds at organisational scale.
           </h1>
-          <HeroMotif className="block w-full max-w-[360px] md:max-w-none h-auto text-ink-primary opacity-0 animate-fade-in-d0" />
+          <HeroMotif className="block w-full max-w-[360px] md:max-w-[340px] md:ml-auto h-auto text-ink-primary opacity-0 animate-fade-in-d0" />
         </div>
 
         {/* Statement + CTAs */}

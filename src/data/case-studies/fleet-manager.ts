@@ -316,7 +316,7 @@ export const fleetManager: CaseStudy = {
           kind: "device",
           hotspots: [
             { x: 92, y: 12.7, label: "Balance against the limit", note: "The current balance sits against the account limit, so the first glance answers how much is left." },
-            { x: 4, y: 24, label: "Quick actions", note: "Reorder a card, pay now and find a site, each one tap from home." },
+            { x: 6, y: 24, label: "Quick actions", note: "Reorder a card, pay now and find a site, each one tap from home." },
             { x: 8, y: 34, label: "Recent transactions", note: "The latest purchases by vehicle or driver, grouped by day, so anything unusual stands out." },
           ],
         },
@@ -331,7 +331,7 @@ export const fleetManager: CaseStudy = {
           kind: "device",
           hotspots: [
             { x: 36, y: 15.4, label: "Date range", note: "Narrow by a start and end date picked on a calendar." },
-            { x: 94, y: 59.2, label: "Quick ranges", note: "Today, this week, this month and this financial year are one tap away." },
+            { x: 95.5, y: 59.2, label: "Quick ranges", note: "Today, this week, this month and this financial year are one tap away." },
             { x: 72, y: 63.6, label: "Transaction type", note: "Choose fuel, car wash, or both." },
             { x: 30, y: 75.9, label: "Driver", note: "Limit the list to one or more drivers." },
           ],
@@ -346,7 +346,7 @@ export const fleetManager: CaseStudy = {
           caption: "Transaction details, opened from the list.",
           kind: "device",
           hotspots: [
-            { x: 66.5, y: 17.5, label: "Where and when", note: "The station, the date and time, and the transaction ID." },
+            { x: 64.5, y: 17.5, label: "Where and when", note: "The station, the date and time, and the transaction ID." },
             { x: 52, y: 50.2, label: "Price breakdown", note: "Litres, price per litre, any amount taken off, subtotal and total." },
             { x: 40, y: 68.4, label: "How it was paid", note: "The card used for the purchase." },
             { x: 56, y: 77.4, label: "What was saved", note: "The total saving on this purchase, shown on its own." },
