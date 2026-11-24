@@ -3,7 +3,7 @@ import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
 import type { Metadata } from "next";
 import { getCaseStudyNav } from "@/lib/case-study-nav";
-import { Cap, SectionDivider, MetaItem, PrincipleRow, OutcomeRow } from "@/components/case-study/primitives";
+import { Cap, SectionDivider, MetaItem, PrincipleRow, OutcomeRow, ScrollTable } from "@/components/case-study/primitives";
 
 export const metadata: Metadata = {
   title: "OneFleet — Harsh Solanki",
@@ -111,6 +111,7 @@ function ResearchCoverageMap() {
     },
   ];
   return (
+    <ScrollTable>
     <div className="divide-y divide-border-light">
       <div className="grid grid-cols-[72px_148px_180px_1fr] gap-x-6 py-2.5">
         {["Market", "Role", "Task Focus", "Primary Finding"].map((h) => (
@@ -134,6 +135,7 @@ function ResearchCoverageMap() {
         </div>
       ))}
     </div>
+    </ScrollTable>
   );
 }
 
@@ -167,6 +169,7 @@ function PatternCoverageMap() {
     },
   ];
   return (
+    <ScrollTable>
     <div className="divide-y divide-border-light">
       <div className="grid grid-cols-[160px_1fr_72px] gap-x-6 py-2.5">
         {["Shared Pattern", "Applied Across Verticals", "Status"].map((h) => (
@@ -200,6 +203,7 @@ function PatternCoverageMap() {
         </div>
       ))}
     </div>
+    </ScrollTable>
   );
 }
 

@@ -3,7 +3,7 @@ import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
 import type { Metadata } from "next";
 import { getCaseStudyNav } from "@/lib/case-study-nav";
-import { Cap, SectionDivider, MetaItem, PrincipleRow, OutcomeRow as BaseOutcomeRow } from "@/components/case-study/primitives";
+import { Cap, SectionDivider, MetaItem, PrincipleRow, OutcomeRow as BaseOutcomeRow, ScrollTable } from "@/components/case-study/primitives";
 
 const OutcomeRow = (props: React.ComponentProps<typeof BaseOutcomeRow>) => (
   <BaseOutcomeRow {...props} compact />
@@ -100,7 +100,7 @@ function WorkflowAudit() {
         {steps.map((s) => (
           <div key={s.step} className={`${stateStyle[s.state]} flex flex-col items-center justify-center py-5 px-2 text-center`}>
             <p className="text-2xs font-medium text-ink-primary mb-1.5">{s.step}</p>
-            <p className="text-2xs tracking-wide uppercase text-ink-secondary">
+            <p className="text-2xs tracking-wide uppercase text-ink-primary">
               {s.modules} {s.modules === 1 ? "module" : "modules"}
             </p>
           </div>
@@ -157,6 +157,7 @@ function InteractionPatternMap() {
     { pattern: "Contextual Actions", modules: ["Agent Desktop", "QA", "Admin"] },
   ];
   return (
+    <ScrollTable>
     <div className="divide-y divide-border-light">
       <div className="grid grid-cols-[160px_1fr_72px] gap-x-6 py-2.5">
         {["Pattern", "Applied Across", "Status"].map((h) => (
@@ -175,6 +176,7 @@ function InteractionPatternMap() {
         </div>
       ))}
     </div>
+    </ScrollTable>
   );
 }
 

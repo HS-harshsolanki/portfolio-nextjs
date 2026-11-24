@@ -14,6 +14,7 @@ const personSchema = {
   "@type": "Person",
   name: "Harsh Solanki",
   jobTitle: "Design Lead",
+  address: { "@type": "PostalAddress", addressLocality: "Pune", addressCountry: "IN" },
   email: "harsh.solanki17@gmail.com",
   sameAs: ["https://www.linkedin.com/in/harshsolanki-hs/"],
   alumniOf: [

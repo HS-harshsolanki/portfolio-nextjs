@@ -3,7 +3,7 @@ import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
 import type { Metadata } from "next";
 import { getCaseStudyNav } from "@/lib/case-study-nav";
-import { Cap, SectionDivider, MetaItem, PrincipleRow, OutcomeRow } from "@/components/case-study/primitives";
+import { Cap, SectionDivider, MetaItem, PrincipleRow, OutcomeRow, ScrollTable } from "@/components/case-study/primitives";
 
 export const metadata: Metadata = {
   title: "bpCore — Harsh Solanki",
@@ -39,6 +39,7 @@ function SystemMaturityMap() {
     },
   ];
   return (
+    <ScrollTable>
     <div className="divide-y divide-border-light">
       <div className="grid grid-cols-[160px_1fr_1fr] gap-x-8 py-2.5">
         {["Maturity Level", "What Exists", "What Typically Breaks"].map((h) => (
@@ -64,6 +65,7 @@ function SystemMaturityMap() {
         </div>
       ))}
     </div>
+    </ScrollTable>
   );
 }
 
@@ -86,6 +88,7 @@ function ComponentAuditTable() {
     Medium:   "text-ink-secondary",
   };
   return (
+    <ScrollTable>
     <div className="divide-y divide-border-light">
       <div className="grid grid-cols-[1fr_140px_96px_88px] gap-x-6 py-2.5">
         {["Component", "Squads with own version", "Variants found", "Design debt"].map((h) => (
@@ -106,6 +109,7 @@ function ComponentAuditTable() {
         </div>
       ))}
     </div>
+    </ScrollTable>
   );
 }
 
@@ -133,6 +137,7 @@ function TokenHierarchy() {
     },
   ];
   return (
+    <ScrollTable>
     <div className="divide-y divide-border-light">
       <div className="grid grid-cols-[80px_120px_200px_1fr] gap-x-6 py-2.5">
         {["Tier", "Type", "Example", "Architectural Purpose"].map((h) => (
@@ -153,6 +158,7 @@ function TokenHierarchy() {
         </div>
       ))}
     </div>
+    </ScrollTable>
   );
 }
 

@@ -77,3 +77,24 @@ export function OutcomeRow({
     </div>
   );
 }
+
+// Wide, fixed-column tables scroll inside their own box on narrow screens
+// instead of pushing the whole page sideways.
+export function ScrollTable({
+  children,
+  label = "Scrollable table",
+}: {
+  children: ReactNode;
+  label?: string;
+}) {
+  return (
+    <div
+      className="overflow-x-auto"
+      tabIndex={0}
+      role="region"
+      aria-label={label}
+    >
+      <div className="min-w-[560px]">{children}</div>
+    </div>
+  );
+}

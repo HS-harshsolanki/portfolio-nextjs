@@ -6,7 +6,7 @@ export default function Footer() {
           © 2026 Harsh Solanki
         </p>
         <p className="text-xs text-ink-inverse-2 tracking-[-0.01em]">
-          Lead Product Designer · bp · London
+          Design Lead · bp · Pune
         </p>
       </div>
     </footer>
