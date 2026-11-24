@@ -21,14 +21,14 @@ interface Drifter {
 
 const DRIFT: Drifter[] = [
   { t: "bp", left: 8, top: 4, from: 700, to: -1030, o: 1, size: "xl" },
-  { t: "NICE", left: 66, top: 10, from: 370, to: -240, o: 0.85, size: "xl", front: true },
+  { t: "NICE", left: 66, top: 10, from: 370, to: -240, o: 0.5, size: "xl", front: true },
   { t: "FIS", left: 38, top: 18, from: 152, to: -442, o: 0.7, size: "lg" },
   { t: "Infosys", left: 74, top: 30, from: 520, to: -760, o: 0.6, size: "lg" },
-  { t: "Cognizant", left: 12, top: 34, from: 640, to: -520, o: 0.55, size: "lg", front: true },
+  { t: "Cognizant", left: 12, top: 34, from: 640, to: -520, o: 0.35, size: "lg", front: true },
   { t: "Fleet", left: 52, top: 42, from: 300, to: -900, o: 0.4, size: "md" },
   { t: "Payments", left: 82, top: 52, from: 460, to: -380, o: 0.35, size: "md" },
   { t: "Cards", left: 4, top: 56, from: 220, to: -640, o: 0.5, size: "md" },
-  { t: "Invoicing", left: 28, top: 62, from: 580, to: -300, o: 0.4, size: "md", front: true },
+  { t: "Invoicing", left: 28, top: 62, from: 580, to: -300, o: 0.3, size: "md", front: true },
   { t: "Compliance", left: 60, top: 70, from: 240, to: -820, o: 0.45, size: "md" },
   { t: "Design systems", left: 14, top: 76, from: 680, to: -460, o: 0.3, size: "md" },
   { t: "Governance", left: 76, top: 82, from: 400, to: -540, o: 0.35, size: "sm" },

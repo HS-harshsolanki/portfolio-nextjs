@@ -53,3 +53,10 @@ Not included: testimonials (none exist; component stays hidden).
 3. Intro band + parallax names. 4. Skills train. 5. Things I do. 6. How I lead. 7. Work wall. 8. CTA + footer.
 9. Reduced motion + mobile pass.
 10. Verify: `tsc`, `eslint`, production build; headless-browser walkthrough at 1440 and 390 with screenshots at the reference scroll offsets; contrast scan; console errors; reduced-motion emulation; Lighthouse-style weight check.
+
+## 6. Corrections after the storyboard study (what changed vs section 3)
+
+- The reference's headline is *part* of its hero animation. Ours now is too: each word starts off-axis and settles into line with the cards (24% to 75%).
+- The page background is scrubbed across sections, not per section: cream to ink while the hero scrolls away, ink through the intro, back to cream across the train, ink for the work wall, cream for the CTA. Implemented once in `ScrollBackdrop` (two fixed layers, opacity only) against measured section positions (`data-anchor`).
+- The reference's social-proof tweet rows are replaced by two sliding rows of the site's own figures (no testimonials exist, none invented).
+- Intro "logos": there are no client logos to show, so real company names and problem areas drift as quiet type.

@@ -33,7 +33,7 @@ function Thread() {
   }, [reduced, mx, my]);
 
   return (
-    <svg ref={ref} viewBox="0 0 220 150" className="h-auto w-[min(60vw,260px)]" aria-hidden="true">
+    <svg ref={ref} viewBox="0 0 220 150" className="h-auto w-[min(60vw,260px)] overflow-visible" aria-hidden="true">
       <path d="M10 150 C10 60 50 8 110 8 S210 60 210 150 Z" fill="#F7F7EF" stroke="#252222" strokeWidth={4} strokeLinejoin="round" />
       <path d="M210 120 c20 -4 24 -30 8 -38" fill="none" stroke="#E4572E" strokeWidth={5} strokeLinecap="round" className="origin-[210px_120px] animate-[wag_1.1s_ease-in-out_infinite] motion-reduce:animate-none" />
       <circle cx={110} cy={74} r={30} fill="#fff" stroke="#252222" strokeWidth={4} />
