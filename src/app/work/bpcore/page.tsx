@@ -42,7 +42,7 @@ function SystemMaturityMap() {
     <div className="divide-y divide-border-light">
       <div className="grid grid-cols-[160px_1fr_1fr] gap-x-8 py-2.5">
         {["Maturity Level", "What Exists", "What Typically Breaks"].map((h) => (
-          <p key={h} className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary">
+          <p key={h} className="text-2xs font-medium tracking-[0.1em] uppercase text-ink-secondary">
             {h}
           </p>
         ))}
@@ -51,14 +51,14 @@ function SystemMaturityMap() {
         <div
           key={l.level}
           className={`grid grid-cols-[160px_1fr_1fr] gap-x-8 py-3 items-start -mx-5 px-5 transition-colors duration-150 ${
-            i === levels.length - 1 ? "hover:bg-[#F0F7FF]" : "hover:bg-[#FAFAFA]"
+            i === levels.length - 1 ? "hover:bg-[#F0F7FF]" : "hover:bg-surface-hover"
           }`}
         >
-          <p className={`text-[13px] font-medium leading-snug ${i === levels.length - 1 ? "text-ink-primary" : "text-ink-primary"}`}>
+          <p className={`text-xs font-medium leading-snug ${i === levels.length - 1 ? "text-ink-primary" : "text-ink-primary"}`}>
             {l.level}
           </p>
-          <p className="text-[12px] text-ink-secondary leading-snug">{l.characteristic}</p>
-          <p className={`text-[12px] leading-snug ${i === levels.length - 1 ? "text-ink-secondary italic" : "text-ink-secondary"}`}>
+          <p className="text-xs text-ink-secondary leading-snug">{l.characteristic}</p>
+          <p className={`text-xs leading-snug ${i === levels.length - 1 ? "text-ink-secondary italic" : "text-ink-secondary"}`}>
             {l.breaks}
           </p>
         </div>
@@ -83,13 +83,13 @@ function ComponentAuditTable() {
   const debtStyle: Record<string, string> = {
     Critical: "text-ink-primary font-medium",
     High:     "text-ink-secondary",
-    Medium:   "text-ink-tertiary",
+    Medium:   "text-ink-secondary",
   };
   return (
     <div className="divide-y divide-border-light">
       <div className="grid grid-cols-[1fr_140px_96px_88px] gap-x-6 py-2.5">
         {["Component", "Squads with own version", "Variants found", "Design debt"].map((h) => (
-          <p key={h} className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary">
+          <p key={h} className="text-2xs font-medium tracking-[0.1em] uppercase text-ink-secondary">
             {h}
           </p>
         ))}
@@ -97,12 +97,12 @@ function ComponentAuditTable() {
       {components.map((c) => (
         <div
           key={c.name}
-          className="grid grid-cols-[1fr_140px_96px_88px] gap-x-6 py-3 items-center -mx-5 px-5 hover:bg-[#FAFAFA] transition-colors duration-150"
+          className="grid grid-cols-[1fr_140px_96px_88px] gap-x-6 py-3 items-center -mx-5 px-5 hover:bg-surface-hover transition-colors duration-150"
         >
-          <p className="text-[13px] text-ink-primary">{c.name}</p>
-          <p className="text-[12px] text-ink-secondary">{c.squads}</p>
-          <p className="text-[12px] text-ink-secondary">{c.variants}</p>
-          <p className={`text-[11px] tracking-[0.04em] ${debtStyle[c.debt]}`}>{c.debt}</p>
+          <p className="text-xs text-ink-primary">{c.name}</p>
+          <p className="text-xs text-ink-secondary">{c.squads}</p>
+          <p className="text-xs text-ink-secondary">{c.variants}</p>
+          <p className={`text-2xs tracking-[0.04em] ${debtStyle[c.debt]}`}>{c.debt}</p>
         </div>
       ))}
     </div>
@@ -136,7 +136,7 @@ function TokenHierarchy() {
     <div className="divide-y divide-border-light">
       <div className="grid grid-cols-[80px_120px_200px_1fr] gap-x-6 py-2.5">
         {["Tier", "Type", "Example", "Architectural Purpose"].map((h) => (
-          <p key={h} className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary">
+          <p key={h} className="text-2xs font-medium tracking-[0.1em] uppercase text-ink-secondary">
             {h}
           </p>
         ))}
@@ -144,12 +144,12 @@ function TokenHierarchy() {
       {tiers.map((t) => (
         <div
           key={t.tier}
-          className="grid grid-cols-[80px_120px_200px_1fr] gap-x-6 py-3 items-start -mx-5 px-5 hover:bg-[#FAFAFA] transition-colors duration-150"
+          className="grid grid-cols-[80px_120px_200px_1fr] gap-x-6 py-3 items-start -mx-5 px-5 hover:bg-surface-hover transition-colors duration-150"
         >
-          <p className="text-[13px] font-medium text-ink-primary">{t.tier}</p>
-          <p className="text-[12px] text-ink-secondary">{t.type}</p>
-          <p className="text-[11px] text-ink-tertiary font-mono leading-snug">{t.example}</p>
-          <p className="text-[12px] text-ink-secondary leading-snug">{t.purpose}</p>
+          <p className="text-xs font-medium text-ink-primary">{t.tier}</p>
+          <p className="text-xs text-ink-secondary">{t.type}</p>
+          <p className="text-2xs text-ink-secondary font-mono leading-snug">{t.example}</p>
+          <p className="text-xs text-ink-secondary leading-snug">{t.purpose}</p>
         </div>
       ))}
     </div>
@@ -176,41 +176,41 @@ function ContributionWorkflow() {
   return (
     <div className="grid grid-cols-2 gap-px bg-border-light">
       <div className="bg-[#F7F7F7] p-6">
-        <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary mb-5">
+        <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary mb-5">
           Before — Ungoverned Contribution
         </p>
         <ol className="space-y-2.5 mb-6">
           {before.map((step, i) => (
             <li key={i} className="flex gap-3 items-start">
-              <span className="text-[10px] text-ink-tertiary font-medium pt-0.5 w-4 shrink-0 tabular-nums">
+              <span className="text-2xs text-ink-secondary font-medium pt-0.5 w-4 shrink-0 tabular-nums">
                 {i + 1}
               </span>
-              <p className="text-[12px] text-ink-secondary leading-snug">{step}</p>
+              <p className="text-xs text-ink-secondary leading-snug">{step}</p>
             </li>
           ))}
         </ol>
         <div className="border-t border-border-light pt-3">
-          <p className="text-[11px] text-ink-tertiary">
+          <p className="text-2xs text-ink-secondary">
             Debt compounded each sprint &nbsp;·&nbsp; no consolidation path &nbsp;·&nbsp; knowledge siloed per squad
           </p>
         </div>
       </div>
       <div className="bg-white p-6">
-        <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-secondary mb-5">
+        <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary mb-5">
           After — Governed Contribution Model
         </p>
         <ol className="space-y-2.5 mb-6">
           {after.map((step, i) => (
             <li key={i} className="flex gap-3 items-start">
-              <span className="text-[10px] text-ink-secondary font-medium pt-0.5 w-4 shrink-0 tabular-nums">
+              <span className="text-2xs text-ink-secondary font-medium pt-0.5 w-4 shrink-0 tabular-nums">
                 {i + 1}
               </span>
-              <p className="text-[12px] text-ink-primary leading-snug">{step}</p>
+              <p className="text-xs text-ink-primary leading-snug">{step}</p>
             </li>
           ))}
         </ol>
         <div className="border-t border-border-light pt-3">
-          <p className="text-[11px] text-ink-secondary">
+          <p className="text-2xs text-ink-secondary">
             Debt eliminated at source &nbsp;·&nbsp; every gap becomes shared value &nbsp;·&nbsp; adoption self-reinforcing
           </p>
         </div>
@@ -269,7 +269,7 @@ export default function BpCoreCaseStudy() {
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-3 mb-8">
             <div className="space-y-3">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 A design system at enterprise scale is not a Figma library. It is
                 a governance infrastructure — a set of technical decisions, process
                 structures, and organisational agreements that determine whether
@@ -281,7 +281,7 @@ export default function BpCoreCaseStudy() {
                 whether the system survives the first year of production without
                 fragmenting back into the state it was built to replace.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 The failure mode most organisations encounter is predictable.
                 A design system is built with genuine technical quality, shipped
                 with internal fanfare, and quietly abandoned within 18 months.
@@ -295,7 +295,7 @@ export default function BpCoreCaseStudy() {
               </p>
             </div>
             <div className="space-y-3">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 What separates a design system that survives from one that
                 doesn&rsquo;t is rarely technical. The token architecture can be
                 well-structured, the components well-built, the documentation
@@ -308,7 +308,7 @@ export default function BpCoreCaseStudy() {
                 has to produce decisions quickly enough to be useful, or it will
                 be routed around.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 bp&rsquo;s product portfolio had reached the scale where the cost
                 of fragmented design was measurable: in handoff overhead, in
                 onboarding time for new designers, in the rework that
@@ -322,7 +322,7 @@ export default function BpCoreCaseStudy() {
           </div>
           <div className="border border-border-light">
             <div className="border-b border-border-light px-5 py-2.5">
-              <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary">
+              <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary">
                 Enterprise Design System — Maturity Levels &amp; Failure Points
               </p>
             </div>
@@ -340,7 +340,7 @@ export default function BpCoreCaseStudy() {
           <h2 className="text-2xl lg:text-[1.75rem] font-light text-ink-primary mb-4 leading-snug tracking-[-0.02em]">
             Design debt compounding faster than any squad could address alone
           </h2>
-          <p className="text-[13px] text-ink-secondary leading-relaxed max-w-2xl mb-7">
+          <p className="text-xs text-ink-secondary leading-relaxed max-w-2xl mb-7">
             bp&rsquo;s product portfolio had grown to span multiple web and mobile
             products, each built and maintained by independent squads. Without a
             shared foundation, the same design problems were being solved
@@ -382,15 +382,15 @@ export default function BpCoreCaseStudy() {
             ].map((item) => (
               <div
                 key={item.n}
-                className="bg-surface-primary p-5 hover:bg-[#FAFAFA] transition-colors duration-150"
+                className="bg-surface-primary p-5 hover:bg-surface-hover transition-colors duration-150"
               >
-                <p className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary mb-2.5">
+                <p className="text-2xs font-medium tracking-[0.1em] uppercase text-ink-secondary mb-2.5">
                   {item.n}
                 </p>
-                <p className="text-[13px] font-medium text-ink-primary mb-1.5 leading-snug">
+                <p className="text-xs font-medium text-ink-primary mb-1.5 leading-snug">
                   {item.t}
                 </p>
-                <p className="text-[12px] text-ink-secondary leading-relaxed">{item.b}</p>
+                <p className="text-xs text-ink-secondary leading-relaxed">{item.b}</p>
               </div>
             ))}
           </div>
@@ -406,7 +406,7 @@ export default function BpCoreCaseStudy() {
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-3 mb-8">
             <div className="space-y-3">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Before any system architecture decisions were made, a structured
                 audit was conducted across all five product squads — cataloguing
                 every component in active production use, mapping the variations
@@ -415,7 +415,7 @@ export default function BpCoreCaseStudy() {
                 organisational diagnosis. The goal was to understand the actual
                 state of the portfolio, not the stated state.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Component-level duplication was more severe than any single team
                 had visibility into. Each squad could see their own debt clearly;
                 no one had visibility across all five simultaneously. The audit
@@ -425,7 +425,7 @@ export default function BpCoreCaseStudy() {
               </p>
             </div>
             <div className="space-y-3">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Interviews with designers across squads surfaced the workflow
                 cost of the fragmented state: the time spent reverse-engineering
                 other squads&rsquo; components when work required cross-product
@@ -434,7 +434,7 @@ export default function BpCoreCaseStudy() {
                 recurring tension between delivery speed and visual quality when
                 no shared component existed for the thing being built.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 The audit also identified which components had converged
                 naturally across squads — cases where teams had independently
                 reached similar solutions — and which had diverged most severely.
@@ -447,7 +447,7 @@ export default function BpCoreCaseStudy() {
           </div>
           <div className="border border-border-light mb-5">
             <div className="border-b border-border-light px-5 py-2.5">
-              <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary">
+              <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary">
                 Component Audit — Duplication Across Five Product Squads
               </p>
             </div>
@@ -479,11 +479,11 @@ export default function BpCoreCaseStudy() {
               },
             ].map((f) => (
               <div key={f.i} className="bg-surface-primary p-5">
-                <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary mb-3">
+                <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary mb-3">
                   {f.i}
                 </p>
-                <p className="text-[13px] font-medium text-ink-primary mb-2 leading-snug">{f.t}</p>
-                <p className="text-[12px] text-ink-secondary leading-relaxed">{f.b}</p>
+                <p className="text-xs font-medium text-ink-primary mb-2 leading-snug">{f.t}</p>
+                <p className="text-xs text-ink-secondary leading-relaxed">{f.b}</p>
               </div>
             ))}
           </div>
@@ -497,7 +497,7 @@ export default function BpCoreCaseStudy() {
           <h2 className="text-2xl lg:text-[1.75rem] font-light text-ink-primary mb-4 leading-snug tracking-[-0.02em]">
             Token-first, composable by design
           </h2>
-          <p className="text-[13px] text-ink-secondary leading-relaxed max-w-2xl mb-8">
+          <p className="text-xs text-ink-secondary leading-relaxed max-w-2xl mb-8">
             The architectural decisions made at the foundation level determined
             what was possible everywhere above it. Getting the token taxonomy right
             was not a design detail — it was the structural commitment that made
@@ -510,7 +510,7 @@ export default function BpCoreCaseStudy() {
               {["Architectural Decision", "Rationale", "Layer"].map((h) => (
                 <p
                   key={h}
-                  className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary"
+                  className="text-2xs font-medium tracking-[0.1em] uppercase text-ink-secondary"
                 >
                   {h}
                 </p>
@@ -551,7 +551,7 @@ export default function BpCoreCaseStudy() {
           </div>
           <div className="border border-border-light">
             <div className="border-b border-border-light px-5 py-2.5">
-              <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary">
+              <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary">
                 Token Architecture — Three-Tier Hierarchy
               </p>
             </div>
@@ -571,7 +571,7 @@ export default function BpCoreCaseStudy() {
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-3 mb-8">
             <div className="space-y-3">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 The governance model was the product. The component library was
                 evidence that the governance worked. A system without contribution
                 workflows eventually becomes a snapshot — correct at launch,
@@ -579,7 +579,7 @@ export default function BpCoreCaseStudy() {
                 model was what made bpCore a living system rather than a
                 well-documented starting point that squads forked on day one.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 The core design decision was incentive over mandate. Teams were
                 never required to adopt bpCore — they were given strong reasons
                 to want to. The first reason was time: using a bpCore component
@@ -592,7 +592,7 @@ export default function BpCoreCaseStudy() {
               </p>
             </div>
             <div className="space-y-3">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Contribution was treated as a first-class workflow, not an
                 afterthought. When a squad hit a UI requirement not covered by
                 the existing component library, they had a clear, lightweight
@@ -603,7 +603,7 @@ export default function BpCoreCaseStudy() {
                 with a documented rationale was more useful to the squads than
                 an approved one that had been accepted silently.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Cross-squad visibility was built into the governance process from
                 the start. Contribution proposals were visible to all squads
                 before decisions were made — which surfaced cases where multiple
@@ -616,7 +616,7 @@ export default function BpCoreCaseStudy() {
           </div>
           <div className="border border-border-light mb-6">
             <div className="border-b border-border-light px-5 py-2.5">
-              <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary">
+              <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary">
                 Contribution Workflow — Before &amp; After Governance
               </p>
             </div>
@@ -625,7 +625,7 @@ export default function BpCoreCaseStudy() {
           <div className="border border-border-light divide-y divide-border-light">
             <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr_100px] gap-x-8 px-5 py-2.5">
               {["Governance Principle", "How it operated in practice", "Purpose"].map((h) => (
-                <p key={h} className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary">
+                <p key={h} className="text-2xs font-medium tracking-[0.1em] uppercase text-ink-secondary">
                   {h}
                 </p>
               ))}
@@ -654,11 +654,11 @@ export default function BpCoreCaseStudy() {
             ].map((item) => (
               <div
                 key={item.principle}
-                className="grid grid-cols-1 lg:grid-cols-[200px_1fr_100px] gap-x-8 gap-y-1 px-5 py-4 hover:bg-[#FAFAFA] transition-colors duration-150"
+                className="grid grid-cols-1 lg:grid-cols-[200px_1fr_100px] gap-x-8 gap-y-1 px-5 py-4 hover:bg-surface-hover transition-colors duration-150"
               >
-                <p className="text-[13px] font-medium text-ink-primary leading-snug">{item.principle}</p>
-                <p className="text-[13px] text-ink-secondary leading-relaxed">{item.practice}</p>
-                <p className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary lg:text-right pt-0.5">
+                <p className="text-xs font-medium text-ink-primary leading-snug">{item.principle}</p>
+                <p className="text-xs text-ink-secondary leading-relaxed">{item.practice}</p>
+                <p className="text-2xs font-medium tracking-[0.1em] uppercase text-ink-secondary lg:text-right pt-0.5">
                   {item.purpose}
                 </p>
               </div>
@@ -674,7 +674,7 @@ export default function BpCoreCaseStudy() {
           <h2 className="text-2xl lg:text-[1.75rem] font-light text-ink-primary mb-4 leading-snug tracking-[-0.02em]">
             Constraints that shaped every architectural decision
           </h2>
-          <p className="text-[13px] text-ink-secondary leading-relaxed max-w-2xl mb-7">
+          <p className="text-xs text-ink-secondary leading-relaxed max-w-2xl mb-7">
             A design system serving a multi-product enterprise portfolio operates
             under constraints that a squad-level component library does not.
             The system had to be correct at scale, not just in isolation — and
@@ -710,10 +710,10 @@ export default function BpCoreCaseStudy() {
             ].map((item) => (
               <div
                 key={item.title}
-                className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-x-8 gap-y-1 px-5 py-4 hover:bg-[#FAFAFA] transition-colors duration-150"
+                className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-x-8 gap-y-1 px-5 py-4 hover:bg-surface-hover transition-colors duration-150"
               >
-                <p className="text-[13px] font-medium text-ink-primary leading-snug">{item.title}</p>
-                <p className="text-[13px] text-ink-secondary leading-relaxed">{item.body}</p>
+                <p className="text-xs font-medium text-ink-primary leading-snug">{item.title}</p>
+                <p className="text-xs text-ink-secondary leading-relaxed">{item.body}</p>
               </div>
             ))}
           </div>
@@ -727,7 +727,7 @@ export default function BpCoreCaseStudy() {
           <h2 className="text-2xl lg:text-[1.75rem] font-light text-ink-primary mb-4 leading-snug tracking-[-0.02em]">
             Operational outcomes across design, engineering, and the product organisation
           </h2>
-          <p className="text-[13px] text-ink-secondary leading-relaxed max-w-2xl mb-7">
+          <p className="text-xs text-ink-secondary leading-relaxed max-w-2xl mb-7">
             Outcomes were tracked against baselines established during the audit
             phase — component duplication counts, spec clarification frequency,
             onboarding time, and cross-squad consistency measures. The most
@@ -737,7 +737,7 @@ export default function BpCoreCaseStudy() {
           <div className="border border-border-light divide-y divide-border-light">
             <div className="grid grid-cols-1 lg:grid-cols-[160px_200px_1fr] gap-x-8 px-5 py-2.5">
               {["Area", "Signal", "Outcome"].map((h) => (
-                <p key={h} className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary">
+                <p key={h} className="text-2xs font-medium tracking-[0.1em] uppercase text-ink-secondary">
                   {h}
                 </p>
               ))}
@@ -787,7 +787,7 @@ export default function BpCoreCaseStudy() {
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-6">
             <div className="space-y-4 border-t border-border-light pt-6">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 The most useful reframe I arrived at during this work was that
                 the governance model was the product — the component library was
                 evidence that the governance was working. A design system without
@@ -798,7 +798,7 @@ export default function BpCoreCaseStudy() {
                 independent teams with different priorities operating under
                 delivery pressure.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 The decision to incentivise adoption rather than mandate it was
                 the right call, but it required discipline to maintain. Mandates
                 are easier to enforce than incentives are to sustain — and there
@@ -809,7 +809,7 @@ export default function BpCoreCaseStudy() {
                 that made rational sense under the conditions squads actually
                 operated in.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 The audit before building was the most important investment in
                 the project. The component duplication data changed the
                 stakeholder conversation from a design principle argument — &ldquo;a
@@ -820,7 +820,7 @@ export default function BpCoreCaseStudy() {
               </p>
             </div>
             <div className="space-y-4 border-t border-border-light pt-6">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 If I were approaching this work again, I would involve engineers
                 earlier in the token naming convention decisions — specifically
                 before those conventions were finalised. The semantic layer we
@@ -831,7 +831,7 @@ export default function BpCoreCaseStudy() {
                 produced naming that was more immediately legible on both sides
                 of the handoff.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 The cross-squad visibility the contribution process created was
                 an unexpected secondary outcome. Squads that had not previously
                 had structured communication about design decisions found
@@ -842,7 +842,7 @@ export default function BpCoreCaseStudy() {
                 of the design but that emerged more strongly than anticipated
                 once the process was running.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 What this work confirmed above all: design systems problems are
                 organisational problems that manifest technically. The component
                 duplication, the handoff friction, the onboarding overhead — these
@@ -874,7 +874,7 @@ export default function BpCoreCaseStudy() {
             ) : (
               <Link
                 href="/#work"
-                className="inline-flex items-center gap-1.5 text-[12px] text-ink-tertiary hover:text-ink-primary transition-colors duration-200"
+                className="inline-flex items-center gap-1.5 text-xs text-ink-secondary hover:text-ink-primary transition-colors duration-200"
               >
                 <span>←</span>
                 <span>Back to work</span>

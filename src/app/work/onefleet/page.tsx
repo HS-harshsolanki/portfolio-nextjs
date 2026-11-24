@@ -49,7 +49,7 @@ function FleetOperatorMap() {
         {["User Role", "Engagement", "Primary Operational Need"].map((h) => (
           <p
             key={h}
-            className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary"
+            className="text-2xs font-medium tracking-[0.1em] uppercase text-ink-secondary"
           >
             {h}
           </p>
@@ -58,11 +58,11 @@ function FleetOperatorMap() {
       {roles.map((r) => (
         <div
           key={r.role}
-          className="grid grid-cols-3 gap-x-8 py-3 items-start hover:bg-[#FAFAFA] -mx-5 px-5 transition-colors duration-150"
+          className="grid grid-cols-3 gap-x-8 py-3 items-start hover:bg-surface-hover -mx-5 px-5 transition-colors duration-150"
         >
-          <p className="text-[13px] font-medium text-ink-primary">{r.role}</p>
-          <p className="text-[12px] text-ink-secondary leading-snug">{r.freq}</p>
-          <p className="text-[12px] text-ink-secondary leading-snug">{r.primary}</p>
+          <p className="text-xs font-medium text-ink-primary">{r.role}</p>
+          <p className="text-xs text-ink-secondary leading-snug">{r.freq}</p>
+          <p className="text-xs text-ink-secondary leading-snug">{r.primary}</p>
         </div>
       ))}
     </div>
@@ -116,7 +116,7 @@ function ResearchCoverageMap() {
         {["Market", "Role", "Task Focus", "Primary Finding"].map((h) => (
           <p
             key={h}
-            className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary"
+            className="text-2xs font-medium tracking-[0.1em] uppercase text-ink-secondary"
           >
             {h}
           </p>
@@ -125,12 +125,12 @@ function ResearchCoverageMap() {
       {sessions.map((s) => (
         <div
           key={s.market}
-          className="grid grid-cols-[72px_148px_180px_1fr] gap-x-6 py-3 items-start hover:bg-[#FAFAFA] -mx-5 px-5 transition-colors duration-150"
+          className="grid grid-cols-[72px_148px_180px_1fr] gap-x-6 py-3 items-start hover:bg-surface-hover -mx-5 px-5 transition-colors duration-150"
         >
-          <p className="text-[12px] font-medium text-ink-primary">{s.market}</p>
-          <p className="text-[12px] text-ink-secondary leading-snug">{s.role}</p>
-          <p className="text-[12px] text-ink-secondary leading-snug">{s.focus}</p>
-          <p className="text-[12px] text-ink-secondary leading-relaxed">{s.finding}</p>
+          <p className="text-xs font-medium text-ink-primary">{s.market}</p>
+          <p className="text-xs text-ink-secondary leading-snug">{s.role}</p>
+          <p className="text-xs text-ink-secondary leading-snug">{s.focus}</p>
+          <p className="text-xs text-ink-secondary leading-relaxed">{s.finding}</p>
         </div>
       ))}
     </div>
@@ -172,7 +172,7 @@ function PatternCoverageMap() {
         {["Shared Pattern", "Applied Across Verticals", "Status"].map((h) => (
           <p
             key={h}
-            className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary"
+            className="text-2xs font-medium tracking-[0.1em] uppercase text-ink-secondary"
           >
             {h}
           </p>
@@ -181,20 +181,20 @@ function PatternCoverageMap() {
       {patterns.map((p) => (
         <div
           key={p.pattern}
-          className="grid grid-cols-[160px_1fr_72px] gap-x-6 py-3 items-center -mx-5 px-5 hover:bg-[#FAFAFA] transition-colors duration-150"
+          className="grid grid-cols-[160px_1fr_72px] gap-x-6 py-3 items-center -mx-5 px-5 hover:bg-surface-hover transition-colors duration-150"
         >
-          <p className="text-[13px] font-medium text-ink-primary">{p.pattern}</p>
+          <p className="text-xs font-medium text-ink-primary">{p.pattern}</p>
           <div className="flex flex-wrap gap-1.5">
             {p.verticals.map((v) => (
               <span
                 key={v}
-                className="text-[11px] border border-border-light px-2 py-0.5 text-ink-secondary"
+                className="text-2xs border border-border-light px-2 py-0.5 text-ink-secondary"
               >
                 {v}
               </span>
             ))}
           </div>
-          <p className="text-[10px] font-medium tracking-[0.08em] uppercase text-ink-tertiary">
+          <p className="text-2xs font-medium tracking-[0.08em] uppercase text-ink-secondary">
             Unified
           </p>
         </div>
@@ -221,41 +221,41 @@ function BeforeAfterWorkflow() {
   return (
     <div className="grid grid-cols-2 gap-px bg-border-light">
       <div className="bg-[#F7F7F7] p-6">
-        <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary mb-5">
+        <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary mb-5">
           Before — Fragmented Resolution Flow
         </p>
         <ol className="space-y-2.5 mb-6">
           {before.map((step, i) => (
             <li key={i} className="flex gap-3 items-start">
-              <span className="text-[10px] text-ink-tertiary font-medium pt-0.5 w-4 shrink-0 tabular-nums">
+              <span className="text-2xs text-ink-secondary font-medium pt-0.5 w-4 shrink-0 tabular-nums">
                 {i + 1}
               </span>
-              <p className="text-[12px] text-ink-secondary leading-snug">{step}</p>
+              <p className="text-xs text-ink-secondary leading-snug">{step}</p>
             </li>
           ))}
         </ol>
         <div className="border-t border-border-light pt-3">
-          <p className="text-[11px] text-ink-tertiary">
+          <p className="text-2xs text-ink-secondary">
             4 module switches &nbsp;·&nbsp; 5 steps &nbsp;·&nbsp; avg ~4 min per dispute
           </p>
         </div>
       </div>
       <div className="bg-white p-6">
-        <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-secondary mb-5">
+        <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary mb-5">
           After — Unified Card Management
         </p>
         <ol className="space-y-2.5 mb-6">
           {after.map((step, i) => (
             <li key={i} className="flex gap-3 items-start">
-              <span className="text-[10px] text-ink-secondary font-medium pt-0.5 w-4 shrink-0 tabular-nums">
+              <span className="text-2xs text-ink-secondary font-medium pt-0.5 w-4 shrink-0 tabular-nums">
                 {i + 1}
               </span>
-              <p className="text-[12px] text-ink-primary leading-snug">{step}</p>
+              <p className="text-xs text-ink-primary leading-snug">{step}</p>
             </li>
           ))}
         </ol>
         <div className="border-t border-border-light pt-3">
-          <p className="text-[11px] text-ink-secondary">
+          <p className="text-2xs text-ink-secondary">
             0 module switches &nbsp;·&nbsp; 3 steps &nbsp;·&nbsp; context preserved throughout
           </p>
         </div>
@@ -314,7 +314,7 @@ export default function OneFleetCaseStudy() {
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-3 mb-8">
             <div className="space-y-3">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Enterprise fleet management is not a single workflow — it is the
                 continuous coordination of fuel spend, card controls, driver
                 compliance, and financial reconciliation across organisations
@@ -328,7 +328,7 @@ export default function OneFleetCaseStudy() {
                 consequence of a delayed or failed transaction is not
                 inconvenience — it is operational disruption at scale.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 At the volume OneFleet operates — approximately 12 million
                 transactions per month across 500,000+ customers — small
                 interface failures compound into significant operational
@@ -342,7 +342,7 @@ export default function OneFleetCaseStudy() {
               </p>
             </div>
             <div className="space-y-3">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Cross-border fleet operations in the EU carry a layer of
                 regulatory complexity that most enterprise software does not
                 have to accommodate. VAT reclaim rules differ by market — the
@@ -356,7 +356,7 @@ export default function OneFleetCaseStudy() {
                 the product unusable. Hiding it incorrectly creates compliance
                 risk.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 The UX challenge is not simply to make individual screens easier
                 to use. It is to design an interaction model that remains
                 legible under operational pressure — for a fleet administrator
@@ -370,7 +370,7 @@ export default function OneFleetCaseStudy() {
           </div>
           <div className="border border-border-light">
             <div className="border-b border-border-light px-5 py-2.5">
-              <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary">
+              <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary">
                 Fleet Platform — User Roles &amp; Primary Operational Needs
               </p>
             </div>
@@ -388,7 +388,7 @@ export default function OneFleetCaseStudy() {
           <h2 className="text-2xl lg:text-[1.75rem] font-light text-ink-primary mb-4 leading-snug tracking-[-0.02em]">
             A platform with operational scale but no shared design layer
           </h2>
-          <p className="text-[13px] text-ink-secondary leading-relaxed max-w-2xl mb-7">
+          <p className="text-xs text-ink-secondary leading-relaxed max-w-2xl mb-7">
             OneFleet had expanded through independent squad delivery — payments,
             cards, invoicing, and account management each shipped by autonomous
             teams with no shared design language. The operational cost accumulated
@@ -430,15 +430,15 @@ export default function OneFleetCaseStudy() {
             ].map((item) => (
               <div
                 key={item.n}
-                className="bg-surface-primary p-5 hover:bg-[#FAFAFA] transition-colors duration-150"
+                className="bg-surface-primary p-5 hover:bg-surface-hover transition-colors duration-150"
               >
-                <p className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary mb-2.5">
+                <p className="text-2xs font-medium tracking-[0.1em] uppercase text-ink-secondary mb-2.5">
                   {item.n}
                 </p>
-                <p className="text-[13px] font-medium text-ink-primary mb-1.5 leading-snug">
+                <p className="text-xs font-medium text-ink-primary mb-1.5 leading-snug">
                   {item.t}
                 </p>
-                <p className="text-[12px] text-ink-secondary leading-relaxed">{item.b}</p>
+                <p className="text-xs text-ink-secondary leading-relaxed">{item.b}</p>
               </div>
             ))}
           </div>
@@ -454,7 +454,7 @@ export default function OneFleetCaseStudy() {
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-3 mb-8">
             <div className="space-y-3">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Research began with contextual inquiry sessions with fleet
                 administrators and finance controllers across six European
                 markets — observing operators in their actual working
@@ -463,7 +463,7 @@ export default function OneFleetCaseStudy() {
                 workarounds operators had developed to compensate for platform
                 gaps that no support ticket had formally captured.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 The most significant findings did not come from interview
                 questions. They came from observation: operators using
                 browser history as a navigation tool between modules, maintaining
@@ -474,7 +474,7 @@ export default function OneFleetCaseStudy() {
               </p>
             </div>
             <div className="space-y-3">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Stakeholder interviews with IT administrators, account managers,
                 and bp commercial team members surfaced a second layer of
                 complexity: the operational cost of supporting clients through
@@ -482,7 +482,7 @@ export default function OneFleetCaseStudy() {
                 downstream effect on renewal conversations when fleet
                 administrators reported low confidence in the tool.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 A critical finding from cross-market sessions: task flows were
                 not uniform across markets. The same workflow — invoice
                 reconciliation, for instance — required meaningfully different
@@ -495,7 +495,7 @@ export default function OneFleetCaseStudy() {
           </div>
           <div className="border border-border-light mb-5">
             <div className="border-b border-border-light px-5 py-2.5">
-              <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary">
+              <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary">
                 Contextual Inquiry — Market &amp; Task Coverage · Key Findings
               </p>
             </div>
@@ -527,11 +527,11 @@ export default function OneFleetCaseStudy() {
               },
             ].map((f) => (
               <div key={f.i} className="bg-surface-primary p-5">
-                <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary mb-3">
+                <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary mb-3">
                   {f.i}
                 </p>
-                <p className="text-[13px] font-medium text-ink-primary mb-2 leading-snug">{f.t}</p>
-                <p className="text-[12px] text-ink-secondary leading-relaxed">{f.b}</p>
+                <p className="text-xs font-medium text-ink-primary mb-2 leading-snug">{f.t}</p>
+                <p className="text-xs text-ink-secondary leading-relaxed">{f.b}</p>
               </div>
             ))}
           </div>
@@ -545,7 +545,7 @@ export default function OneFleetCaseStudy() {
           <h2 className="text-2xl lg:text-[1.75rem] font-light text-ink-primary mb-4 leading-snug tracking-[-0.02em]">
             One interaction model across four product verticals
           </h2>
-          <p className="text-[13px] text-ink-secondary leading-relaxed max-w-2xl mb-8">
+          <p className="text-xs text-ink-secondary leading-relaxed max-w-2xl mb-8">
             The most significant design leverage in a platform of this
             complexity is not at the screen level — it is at the system level.
             Addressing individual screens without a shared interaction model
@@ -561,7 +561,7 @@ export default function OneFleetCaseStudy() {
               {["Design Principle", "Operational Rationale", "Layer"].map((h) => (
                 <p
                   key={h}
-                  className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary"
+                  className="text-2xs font-medium tracking-[0.1em] uppercase text-ink-secondary"
                 >
                   {h}
                 </p>
@@ -602,7 +602,7 @@ export default function OneFleetCaseStudy() {
           </div>
           <div className="border border-border-light">
             <div className="border-b border-border-light px-5 py-2.5">
-              <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary">
+              <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary">
                 Shared Interaction Pattern Coverage — Unified Across Verticals
               </p>
             </div>
@@ -622,7 +622,7 @@ export default function OneFleetCaseStudy() {
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-3 mb-8">
             <div className="space-y-3">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 The first three months produced no visible product screens. They
                 produced bpCore — the design system that made the rest of the
                 work viable. Building the shared token architecture and component
@@ -631,7 +631,7 @@ export default function OneFleetCaseStudy() {
                 without a common foundation, every screen-level improvement would
                 have compounded the inconsistency we were trying to resolve.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Navigation was restructured around the account hierarchy rather
                 than the feature taxonomy. Any primary workflow reachable within
                 three interactions from a given account context. The account
@@ -640,7 +640,7 @@ export default function OneFleetCaseStudy() {
                 from within the account view rather than requiring module
                 navigation.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Form architecture across all verticals was restructured to follow
                 task sequence rather than data model. Fields grouped by what an
                 operator needs to know at each decision point, not by how the
@@ -650,7 +650,7 @@ export default function OneFleetCaseStudy() {
               </p>
             </div>
             <div className="space-y-3">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Cross-squad governance was established alongside the design
                 system. A pattern review process required any new interaction
                 pattern proposed by a squad to be validated against the shared
@@ -659,7 +659,7 @@ export default function OneFleetCaseStudy() {
                 property of the platform rather than something that decayed
                 between release cycles.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Design was moved upstream into the planning process. That meant
                 arriving at roadmap sessions with a defined problem framing and
                 measurable success criteria — not a solution. Scope decisions
@@ -668,7 +668,7 @@ export default function OneFleetCaseStudy() {
                 changed the nature of design&rsquo;s relationship to the product
                 organisation from delivery executor to planning co-author.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Usability testing ran throughout — not as a sign-off gate but as
                 a continuous input. Every significant interaction change was
                 validated with fleet operators before shipping. The test
@@ -680,7 +680,7 @@ export default function OneFleetCaseStudy() {
           </div>
           <div className="border border-border-light">
             <div className="border-b border-border-light px-5 py-2.5">
-              <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary">
+              <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary">
                 Workflow Redesign — Card Dispute Resolution
               </p>
             </div>
@@ -696,7 +696,7 @@ export default function OneFleetCaseStudy() {
           <h2 className="text-2xl lg:text-[1.75rem] font-light text-ink-primary mb-4 leading-snug tracking-[-0.02em]">
             Constraints that shaped every decision at the system level
           </h2>
-          <p className="text-[13px] text-ink-secondary leading-relaxed max-w-2xl mb-7">
+          <p className="text-xs text-ink-secondary leading-relaxed max-w-2xl mb-7">
             Enterprise fleet software operates under a constraint set that
             consumer products do not face. Solutions must be governable across
             market-specific regulatory environments, configurable to the
@@ -733,12 +733,12 @@ export default function OneFleetCaseStudy() {
             ].map((item) => (
               <div
                 key={item.title}
-                className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-x-8 gap-y-1 px-5 py-4 hover:bg-[#FAFAFA] transition-colors duration-150"
+                className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-x-8 gap-y-1 px-5 py-4 hover:bg-surface-hover transition-colors duration-150"
               >
-                <p className="text-[13px] font-medium text-ink-primary leading-snug">
+                <p className="text-xs font-medium text-ink-primary leading-snug">
                   {item.title}
                 </p>
-                <p className="text-[13px] text-ink-secondary leading-relaxed">{item.body}</p>
+                <p className="text-xs text-ink-secondary leading-relaxed">{item.body}</p>
               </div>
             ))}
           </div>
@@ -752,7 +752,7 @@ export default function OneFleetCaseStudy() {
           <h2 className="text-2xl lg:text-[1.75rem] font-light text-ink-primary mb-4 leading-snug tracking-[-0.02em]">
             Commercial and operational outcomes across platform and organisation
           </h2>
-          <p className="text-[13px] text-ink-secondary leading-relaxed max-w-2xl mb-7">
+          <p className="text-xs text-ink-secondary leading-relaxed max-w-2xl mb-7">
             Outcomes were tracked across usability benchmarking, product
             analytics, and structured retrospectives with commercial, engineering,
             and support leads. Work shipped incrementally across multiple release
@@ -765,7 +765,7 @@ export default function OneFleetCaseStudy() {
               {["Area", "Signal", "Outcome"].map((h) => (
                 <p
                   key={h}
-                  className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary"
+                  className="text-2xs font-medium tracking-[0.1em] uppercase text-ink-secondary"
                 >
                   {h}
                 </p>
@@ -816,7 +816,7 @@ export default function OneFleetCaseStudy() {
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-6">
             <div className="space-y-4 border-t border-border-light pt-6">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 The most significant design problem in OneFleet was not a UX
                 problem — it was an organisational one. The inconsistency in the
                 product was a direct reflection of how it was built: five squads
@@ -827,7 +827,7 @@ export default function OneFleetCaseStudy() {
                 conditions that produced them would have been expensive and
                 temporary.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Building bpCore before touching product surfaces was the right
                 call, but the sequencing created real stakeholder pressure. Three
                 months without visible product output in an environment focused
@@ -838,7 +838,7 @@ export default function OneFleetCaseStudy() {
                 progress visible in system terms: tokens adopted, components
                 reviewed, squads onboarded — not just screens shipped.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 The $7M+ revenue attribution was not a figure that emerged from
                 analytics passively. Establishing the causal chain — linking
                 specific interaction changes to measurable commercial outcomes —
@@ -850,7 +850,7 @@ export default function OneFleetCaseStudy() {
               </p>
             </div>
             <div className="space-y-4 border-t border-border-light pt-6">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 I prioritised operational research over attitudinal research
                 throughout this engagement, and the return on that investment was
                 consistent. What fleet administrators said they needed in
@@ -861,7 +861,7 @@ export default function OneFleetCaseStudy() {
                 platform theoretically supported. Observation was the method
                 that surfaced them.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 If I were approaching this work again, I would invest more
                 heavily in cross-market journey mapping in the first six weeks.
                 We built our understanding of market-specific VAT and compliance
@@ -872,7 +872,7 @@ export default function OneFleetCaseStudy() {
                 have sharpened the market abstraction layer decisions at a
                 cheaper point in the process.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 What this work reinforced above all: the interface is not the
                 hard part. The hard part is building the organisational
                 conditions — the governance model, the shared language, the
@@ -905,7 +905,7 @@ export default function OneFleetCaseStudy() {
             ) : (
               <Link
                 href="/#work"
-                className="inline-flex items-center gap-1.5 text-[12px] text-ink-tertiary hover:text-ink-primary transition-colors duration-200"
+                className="inline-flex items-center gap-1.5 text-xs text-ink-secondary hover:text-ink-primary transition-colors duration-200"
               >
                 <span>←</span>
                 <span>Back to work</span>

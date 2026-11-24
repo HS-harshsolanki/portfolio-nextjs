@@ -14,7 +14,7 @@ export default function StatRow({ stats, size = "lg", dark = false }: StatRowPro
 
   const labelClass = dark
     ? "text-2xs text-ink-inverse-3 uppercase tracking-[0.1em]"
-    : "text-2xs text-ink-tertiary uppercase tracking-[0.1em]";
+    : "text-2xs text-ink-secondary uppercase tracking-[0.1em]";
 
   const numDarkClass = dark ? "text-ink-inverse" : "";
 

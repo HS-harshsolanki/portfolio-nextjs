@@ -185,7 +185,7 @@ export default function CaseStudyOverlay({
 
               {/* Project title — decorative */}
               <span
-                className="hidden sm:block text-sm text-ink-tertiary tracking-[-0.01em] truncate text-center flex-1"
+                className="hidden sm:block text-sm text-ink-secondary tracking-[-0.01em] truncate text-center flex-1"
                 aria-hidden="true"
               >
                 {project.title}
@@ -199,7 +199,7 @@ export default function CaseStudyOverlay({
                 {prevProject ? (
                   <button
                     onClick={() => handleNavigate(prevProject.id)}
-                    className="text-xs text-ink-tertiary hover:text-ink-primary transition-colors duration-200 uppercase tracking-[0.08em] min-h-[44px] min-w-[44px] flex items-center justify-center"
+                    className="text-xs text-ink-secondary hover:text-ink-primary transition-colors duration-200 uppercase tracking-[0.08em] min-h-[44px] min-w-[44px] flex items-center justify-center"
                     aria-label={`Previous project: ${prevProject.title}`}
                   >
                     <span aria-hidden="true">← </span>{prevProject.num}
@@ -210,7 +210,7 @@ export default function CaseStudyOverlay({
                 {nextProject ? (
                   <button
                     onClick={() => handleNavigate(nextProject.id)}
-                    className="text-xs text-ink-tertiary hover:text-ink-primary transition-colors duration-200 uppercase tracking-[0.08em] min-h-[44px] min-w-[44px] flex items-center justify-center"
+                    className="text-xs text-ink-secondary hover:text-ink-primary transition-colors duration-200 uppercase tracking-[0.08em] min-h-[44px] min-w-[44px] flex items-center justify-center"
                     aria-label={`Next project: ${nextProject.title}`}
                   >
                     {nextProject.num}<span aria-hidden="true"> →</span>
@@ -372,7 +372,7 @@ export default function CaseStudyOverlay({
                       {nextProject.title}
                     </span>
                     <span
-                      className="text-xl text-ink-tertiary group-hover:text-accent transition-colors duration-200"
+                      className="text-xl text-ink-secondary group-hover:text-accent transition-colors duration-200"
                       aria-hidden="true"
                     >
                       →

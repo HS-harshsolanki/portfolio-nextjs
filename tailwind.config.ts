@@ -56,6 +56,7 @@ const config: Config = {
           primary:   "#FFFFFF",
           secondary: "#F5F5F7",
           dark:      "#000000",
+          hover:     "#FAFAFA",
         },
         ink: {
           primary:     "#1D1D1F",
