@@ -3,6 +3,7 @@ import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
 import type { Metadata } from "next";
 import { getCaseStudyNav } from "@/lib/case-study-nav";
+import { caseStudies } from "@/data/case-studies";
 import { Cap, SectionDivider, MetaItem, PrincipleRow, OutcomeRow, ScrollTable } from "@/components/case-study/primitives";
 
 export const metadata: Metadata = {
@@ -890,6 +891,37 @@ export default function OneFleetCaseStudy() {
         </section>
 
         <SectionDivider />
+
+        {/* ── RELATED DEEP DIVES ───────────────────────────────────── */}
+        <section className="pb-10" aria-labelledby="deep-dives-title">
+          <Cap>Related deep dives</Cap>
+          <h2
+            id="deep-dives-title"
+            className="text-2xl lg:text-[1.75rem] font-light text-ink-primary mb-6 leading-snug tracking-[-0.02em]"
+          >
+            Three pieces of the work, in detail
+          </h2>
+          <ul className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {caseStudies.map((cs) => (
+              <li key={cs.slug}>
+                <Link
+                  href={`/work/${cs.slug}`}
+                  className="group block h-full border border-border-light rounded-lg p-5 hover:border-border-medium transition-colors duration-200"
+                >
+                  <p className="text-sm font-medium text-ink-primary group-hover:text-accent transition-colors duration-200 mb-2 leading-snug">
+                    {cs.title}
+                  </p>
+                  <p className="text-xs text-ink-secondary leading-relaxed mb-3">
+                    {cs.summary}
+                  </p>
+                  <p className="text-2xs uppercase tracking-[0.1em] text-ink-secondary">
+                    {cs.status}
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         {/* ── NAV FOOTER ───────────────────────────────────────────── */}
         <nav aria-label="Case study navigation" className="pb-2">

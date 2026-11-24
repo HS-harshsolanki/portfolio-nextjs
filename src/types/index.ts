@@ -70,8 +70,18 @@ export interface SkillGroup {
 }
 
 // ─── Case-study template (Phase 3) ────────────────────────────────────────────
+export interface Hotspot {
+  /** Position on the image, in percent of its width / height. */
+  x: number;
+  y: number;
+  label: string;
+  note: string;
+}
+
 export interface CaseStudyFigure {
   image: WorkImage;
+  /** Numbered annotation pins (phone screens). */
+  hotspots?: Hotspot[];
   caption: string;
   /** "device" frames portrait phone screens; "wide" shows a desktop screen; "diagram" is a plain figure. */
   kind?: "wide" | "device" | "diagram";
@@ -104,6 +114,14 @@ export interface CaseStudySection {
   table?: CaseStudyTable;
   /** One honest line on what supports this section. */
   evidence?: string;
+  /** A real, self-contained prototype the reader can click through. */
+  embed?: {
+    src: string;
+    title: string;
+    height: number;
+    note: string;
+    poster: WorkImage;
+  };
 }
 
 export interface CaseStudy {

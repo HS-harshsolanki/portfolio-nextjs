@@ -11,7 +11,7 @@ export const projects: Project[] = [
       fit: "cover",
     },
     evidence:
-      "The $7M+ is an attributed figure: it reflects improved self-service completion rates and reduced support dependency, not a direct billing line.",
+      "The $7M+ is an attributed figure reflecting improved self-service completion rates and reduced support dependency. The attribution method was aligned with the product and commercial teams before it was reported.",
     slug: "onefleet",
     num: "01",
     pageUrl: "/work/onefleet",

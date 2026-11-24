@@ -8,5 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/work/nice-cxone`,  lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/work/fis`,         lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/work/bpcore`,      lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/work/search`,               lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/work/restriction-profiles`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/work/fleet-manager`,        lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
   ];
 }

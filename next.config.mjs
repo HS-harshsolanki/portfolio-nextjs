@@ -1,14 +1,16 @@
 /** @type {import('next').NextConfig} */
-// Framing policy. Default: nobody may embed this site (X-Frame-Options: DENY).
-// Set ALLOW_WALL_EMBED=true at deploy time to allow only this site and
-// wallofportfolios.in to frame it (needed for a Wall of Portfolios listing).
+// Framing policy. Default: only this site may frame its own pages
+// (X-Frame-Options: SAMEORIGIN), which lets the case studies embed their own
+// interactive prototypes while still blocking every other site.
+// Set ALLOW_WALL_EMBED=true at deploy time to also allow wallofportfolios.in
+// (needed for a Wall of Portfolios listing).
 const allowWallEmbed = process.env.ALLOW_WALL_EMBED === "true";
 const framingHeader = allowWallEmbed
   ? {
       key: "Content-Security-Policy",
       value: "frame-ancestors 'self' https://www.wallofportfolios.in",
     }
-  : { key: "X-Frame-Options", value: "DENY" };
+  : { key: "X-Frame-Options", value: "SAMEORIGIN" };
 
 const securityHeaders = [
   { key: "X-Content-Type-Options",   value: "nosniff" },
