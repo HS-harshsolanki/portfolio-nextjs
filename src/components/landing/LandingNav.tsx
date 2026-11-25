@@ -7,6 +7,7 @@ const LINKS = [
   { label: "Work", href: "#work" },
   { label: "How I lead", href: "#lead" },
   { label: "What I do", href: "#do" },
+  { label: "About & résumé", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];
 

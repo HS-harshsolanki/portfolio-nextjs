@@ -17,11 +17,15 @@ const EASE: [number, number, number, number] = [0.23, 1, 0.32, 1];
 const FONT = "var(--font-lato), sans-serif";
 const BOX: CSSProperties = { transformBox: "fill-box", transformOrigin: "center" };
 
-const LABELS: Record<0 | 1 | 2 | 3, string> = {
+type StepIndex = 0 | 1 | 2 | 3 | 4 | 5;
+
+const LABELS: Record<StepIndex, string> = {
   0: "Six task-flow rows, one per European market and each shaped differently, all plugging into one shared interaction model bar.",
-  1: "A three-layer stack built bottom-up: tokens, then components, then two empty product screens snapping on top, with a bpCore tag on the foundation.",
+  1: "A three-layer stack built bottom-up: tokens, then components, then two empty product screens snapping on top, with a System tag on the foundation.",
   2: "A timeline from roadmap to ship where the design bar slides left from the build stage to the roadmap stage, gaining success metrics and scope flags.",
   3: "A queue of four cards where the interaction model card jumps from last to first, shielded by a defended tick, ahead of three team screen cards.",
+  4: "Three linked blocks labelled design, code and tests. A vermilion arrow marked one change pushes the first block, and the knock travels down the chain, each block shifting in turn and picking up a vermilion redo arrow.",
+  5: "A browser frame marked live with a vermilion change spark on its edge. Rings ripple outward across a loose field of small person icons, and each one the ring reaches turns vermilion with a tiny pop.",
 };
 
 const spring = (delay: number, bounce = 0.2, duration = 0.5) => ({
@@ -98,6 +102,7 @@ function Txt({
   size = 11,
   anchor = "start",
   fill = INK,
+  halo = false,
   children,
 }: {
   x: number;
@@ -105,6 +110,7 @@ function Txt({
   size?: number;
   anchor?: "start" | "middle" | "end";
   fill?: string;
+  halo?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -117,6 +123,9 @@ function Txt({
       fontSize={size}
       letterSpacing="0.08em"
       fill={fill}
+      stroke={halo ? PAPER : undefined}
+      strokeWidth={halo ? 4 : undefined}
+      paintOrder={halo ? "stroke" : undefined}
       style={{ fontFamily: FONT }}
     >
       {children}
@@ -135,10 +144,10 @@ type Row = {
 
 // Rows shorten downward so each connector can drop on a clear lane to the bar.
 const ROWS: Row[] = [
-  { nodes: [[60, "c"], [120, "s"], [190, "c"], [260, "d"], [330, "c"], [400, "s"]], tag: "UK" },
+  { nodes: [[60, "c"], [120, "s"], [190, "c"], [260, "d"], [330, "c"], [400, "s"]], tag: "Role A" },
   { nodes: [[60, "s"], [150, "c"], [240, "d"], [370, "s"]], bypass: [150, 240, -1] },
   { nodes: [[60, "c"], [110, "s"], [220, "c"], [340, "d"]], bypass: [110, 220, 1] },
-  { nodes: [[60, "d"], [110, "c"], [160, "s"], [210, "c"], [310, "s"]], bypass: [160, 310, -1], tag: "DE" },
+  { nodes: [[60, "d"], [110, "c"], [160, "s"], [210, "c"], [310, "s"]], bypass: [160, 310, -1], tag: "Role B" },
   { nodes: [[60, "s"], [170, "d"], [280, "c"]] },
   { nodes: [[60, "c"], [120, "d"], [250, "s"]], bypass: [120, 250, 1] },
 ];
@@ -252,7 +261,7 @@ function DesignSystem({ reduced, hatch }: { reduced: boolean; hatch: string }) {
         <Fade reduced={reduced} delay={0.35} s={0.9}>
           <rect x={32} y={250} width={72} height={24} rx={12} fill={PAPER} stroke={ACC} strokeWidth={2.4} />
           <Txt x={68} y={262} size={12} anchor="middle">
-            bpCore
+            System
           </Txt>
         </Fade>
         {/* colour chips */}
@@ -545,9 +554,242 @@ function Sequence({ reduced, hatch }: { reduced: boolean; hatch: string }) {
   );
 }
 
+// ───────────────────────── step 4: build, the knock-on ─────────────────────
+
+const CHAIN: [string, number][] = [
+  ["DESIGN", 120],
+  ["CODE", 245],
+  ["TESTS", 370],
+];
+const BLOCK_W = 90;
+const BLOCK_Y = 120;
+const BLOCK_H = 84;
+const LINK_Y = BLOCK_Y + BLOCK_H / 2;
+const HITS = [0.45, 0.62, 0.79];
+
+// 270-degree loop with an arrowhead: a small "do it again" mark.
+function RedoMark({ cx, cy, reduced, delay }: { cx: number; cy: number; reduced: boolean; delay: number }) {
+  const r = 9;
+  return (
+    <motion.g
+      initial={reduced ? false : { opacity: 0, scale: 0.5 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={reduced ? { duration: 0 } : { ...spring(delay, 0.3, 0.4), opacity: { duration: 0.2, delay } }}
+      style={BOX}
+    >
+      <motion.g
+        animate={reduced ? undefined : { rotate: [0, -14, 10, -4, 0] }}
+        transition={{ duration: 0.9, delay: delay + 1.2, repeat: Infinity, repeatDelay: 3.6, ease: "easeInOut" }}
+        style={BOX}
+      >
+        <path
+          d={`M${cx + r} ${cy} A${r} ${r} 0 1 1 ${cx} ${cy - r} M${cx - 5} ${cy - r - 4.5} L${cx + 1} ${cy - r} L${cx - 5} ${cy - r + 4.5}`}
+          fill="none"
+          stroke={ACC}
+          strokeWidth={2.8}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </motion.g>
+    </motion.g>
+  );
+}
+
+function Rework({ reduced, hatch }: { reduced: boolean; hatch: string }) {
+  return (
+    <g>
+      {/* the push: arrow slides in, then nudges the first block */}
+      <Fade reduced={reduced} delay={0.1} dur={0.35} x={-16}>
+        <motion.g
+          animate={reduced ? undefined : { x: [0, 10, 0] }}
+          transition={{ duration: 0.32, delay: 0.3, ease: EASE, times: [0, 0.4, 1] }}
+        >
+          <Txt x={10} y={142}>
+            ONE CHANGE
+          </Txt>
+          <path
+            d={`M14 ${LINK_Y} H112 M103 ${LINK_Y - 8} L113 ${LINK_Y} L103 ${LINK_Y + 8}`}
+            fill="none"
+            stroke={ACC}
+            strokeWidth={3.4}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </motion.g>
+      </Fade>
+
+      {CHAIN.map(([name, x], i) => (
+        <g key={name}>
+          <Fade reduced={reduced} delay={i * 0.06} y={12} dur={0.4}>
+            <motion.g
+              animate={reduced ? undefined : { x: [0, 10, 0] }}
+              transition={{ duration: 0.55, delay: HITS[i], ease: EASE, times: [0, 0.3, 1] }}
+            >
+              <rect x={x + 3} y={BLOCK_Y + 3} width={BLOCK_W} height={BLOCK_H} rx={10} fill={`url(#${hatch})`} />
+              <rect x={x} y={BLOCK_Y} width={BLOCK_W} height={BLOCK_H} rx={10} fill={PAPER} stroke={INK} strokeWidth={SW} />
+              <Txt x={x + BLOCK_W / 2} y={LINK_Y} size={13} anchor="middle">
+                {name}
+              </Txt>
+              {i < CHAIN.length - 1 && (
+                <Ink
+                  d={`M${x + BLOCK_W} ${LINK_Y} H${x + BLOCK_W + 35} M${x + BLOCK_W + 35} ${LINK_Y - 7} V${LINK_Y + 7}`}
+                  reduced={reduced}
+                  delay={0.2 + i * 0.08}
+                  dur={0.35}
+                  w={2.2}
+                />
+              )}
+              <RedoMark cx={x + BLOCK_W / 2} cy={BLOCK_Y - 20} reduced={reduced} delay={HITS[i] + 0.12} />
+            </motion.g>
+          </Fade>
+        </g>
+      ))}
+    </g>
+  );
+}
+
+// ───────────────────────── step 5: launch, the ripple ──────────────────────
+
+const SRC = { x: 180, y: 150 };
+const REACH = 270;
+const RING_DUR = 1.0;
+const RING_START = 0.4;
+const PEOPLE: [number, number][] = [
+  [222, 60],
+  [268, 104],
+  [238, 190],
+  [215, 248],
+  [290, 30],
+  [300, 160],
+  [318, 236],
+  [340, 88],
+  [380, 40],
+  [372, 200],
+  [410, 130],
+  [430, 262],
+  [448, 70],
+  [455, 180],
+];
+
+function Person({ x, y, hit, delay, reduced }: { x: number; y: number; hit: boolean; delay: number; reduced: boolean }) {
+  const glyph = `M${x - 6.5} ${y + 8} Q${x - 6.5} ${y + 1.5} ${x} ${y + 1.5} Q${x + 6.5} ${y + 1.5} ${x + 6.5} ${y + 8} Z`;
+  const body = (fill: string) => (
+    <g fill={fill} stroke={INK} strokeWidth={1.8} strokeLinejoin="round">
+      <circle cx={x} cy={y - 4.5} r={3.8} />
+      <path d={glyph} />
+    </g>
+  );
+  return (
+    <g>
+      <g opacity={0.55}>{body(PAPER)}</g>
+      {hit && (
+        <motion.g
+          initial={reduced ? false : { opacity: 0, scale: 1 }}
+          animate={{ opacity: 1, scale: reduced ? 1 : [1, 1.28, 1] }}
+          transition={{
+            opacity: { duration: 0.12, delay },
+            scale: { duration: 0.35, delay, ease: EASE, times: [0, 0.4, 1] },
+          }}
+          style={BOX}
+        >
+          {body(ACC)}
+        </motion.g>
+      )}
+    </g>
+  );
+}
+
+function Ripple({ reduced, hatch }: { reduced: boolean; hatch: string }) {
+  const FX = 50;
+  const FY = 100;
+  const FW = 130;
+  const FH = 100;
+  return (
+    <g>
+      {/* rings sit behind the frame; the first one times each person's turn */}
+      {!reduced &&
+        [0, 1, 2].map((k) => (
+          <motion.circle
+            key={k}
+            cx={SRC.x}
+            cy={SRC.y}
+            r={REACH}
+            fill="none"
+            stroke={ACC}
+            strokeWidth={2}
+            vectorEffect="non-scaling-stroke"
+            initial={{ scale: 0.02, opacity: 0 }}
+            animate={{ scale: 1, opacity: [0, 0.75, 0] }}
+            transition={{
+              duration: RING_DUR,
+              delay: RING_START + k * 0.3,
+              ease: "linear",
+              times: [0, 0.08, 1],
+              repeat: 1,
+              repeatDelay: 3.2,
+            }}
+            style={BOX}
+          />
+        ))}
+
+      {PEOPLE.map(([x, y], i) => {
+        const d = Math.hypot(x - SRC.x, y - SRC.y);
+        const hit = d <= REACH;
+        return (
+          <Fade key={i} reduced={reduced} delay={0.05 + (i % 5) * 0.05} dur={0.4} y={6}>
+            <Person x={x} y={y} hit={hit} reduced={reduced} delay={RING_START + (d / REACH) * RING_DUR} />
+          </Fade>
+        );
+      })}
+
+      {/* the live frame */}
+      <Fade reduced={reduced} delay={0} y={10} dur={0.4}>
+        <rect x={FX + 3} y={FY + 3} width={FW} height={FH} rx={10} fill={`url(#${hatch})`} />
+        <rect x={FX} y={FY} width={FW} height={FH} rx={10} fill={PAPER} stroke={INK} strokeWidth={SW} />
+        <path d={`M${FX} ${FY + 18} H${FX + FW}`} stroke={INK} strokeWidth={2} />
+        {[12, 21, 30].map((dx, k) => (
+          <circle key={dx} cx={FX + dx} cy={FY + 9} r={2.4} fill={k === 0 ? ACC : INK} />
+        ))}
+        <circle cx={FX + 40} cy={FY + 59} r={4.5} fill={ACC} />
+        <Txt x={FX + 52} y={FY + 59} size={14}>
+          LIVE
+        </Txt>
+      </Fade>
+
+      {/* the change spark */}
+      <motion.g
+        initial={reduced ? false : { opacity: 0, scale: 0.4 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={reduced ? { duration: 0 } : { ...spring(0.2, 0.3, 0.4), opacity: { duration: 0.2, delay: 0.2 } }}
+        style={BOX}
+      >
+        <path
+          d={[0, 45, 90, 135, 180, 225, 270, 315]
+            .map((a) => {
+              const rad = (a * Math.PI) / 180;
+              const c = Math.cos(rad);
+              const sn = Math.sin(rad);
+              return `M${SRC.x + c * 8} ${SRC.y + sn * 8} L${SRC.x + c * 15} ${SRC.y + sn * 15}`;
+            })
+            .join(" ")}
+          stroke={ACC}
+          strokeWidth={2.8}
+          strokeLinecap="round"
+        />
+        <circle cx={SRC.x} cy={SRC.y} r={6} fill={ACC} stroke={INK} strokeWidth={2.2} />
+      </motion.g>
+      <Fade reduced={reduced} delay={0.3} dur={0.3} x={-4}>
+        <Txt x={SRC.x + 12} y={SRC.y - 40} halo>
+          CHANGE
+        </Txt>
+      </Fade>
+    </g>
+  );
+}
+
 // ───────────────────────── wrapper ─────────────────────────────────────────
 
-export default function StepArt({ step }: { step: 0 | 1 | 2 | 3 }) {
+export default function StepArt({ step }: { step: StepIndex }) {
   const reduced = !!useReducedMotion();
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const hatch = `sa-hatch-${uid}`;
@@ -564,6 +806,8 @@ export default function StepArt({ step }: { step: 0 | 1 | 2 | 3 }) {
       {step === 1 && <DesignSystem reduced={reduced} hatch={hatch} />}
       {step === 2 && <Timeline reduced={reduced} hatch={hatch} clipId={clipId} />}
       {step === 3 && <Sequence reduced={reduced} hatch={hatch} />}
+      {step === 4 && <Rework reduced={reduced} hatch={hatch} />}
+      {step === 5 && <Ripple reduced={reduced} hatch={hatch} />}
     </svg>
   );
 }
