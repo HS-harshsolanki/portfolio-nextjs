@@ -2,35 +2,57 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef, useState } from "react";
+import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useTransform,
+  type MotionValue,
+} from "framer-motion";
 import { projects } from "@/data/projects";
 import { caseStudies } from "@/data/case-studies";
 import type { WorkImage } from "@/types";
+import { useSceneProgress } from "@/hooks/useSceneProgress";
 import ThemeSection from "./ThemeSection";
 
+// Work as a full-screen pinned scene: the background is a heavily blurred copy
+// of the current project, a card sits left, the index/title/tags sit right, and
+// the next project wipes in from the bottom edge as you scroll. A left-hand
+// index lets you jump straight to a project.
 interface Card {
   href: string;
+  short: string;
   title: string;
   meta: string;
-  blurb: string;
   tags: string[];
   image?: WorkImage;
   stat?: { value: string; label: string };
 }
 
+const SHORT: Record<string, string> = {
+  "/work/onefleet": "OneFleet",
+  "/work/search": "Search",
+  "/work/restriction-profiles": "Restriction profiles",
+  "/work/fleet-manager": "Fleet manager",
+  "/work/nice-cxone": "NICE CXone",
+  "/work/fis": "FIS Compliance",
+  "/work/bpcore": "bpCore",
+};
+
 const feature = caseStudies.map<Card>((c) => ({
   href: `/work/${c.slug}`,
+  short: SHORT[`/work/${c.slug}`] ?? c.title,
   title: c.title,
   meta: c.subtitle,
-  blurb: c.summary,
   tags: c.tags,
   image: c.image,
 }));
 const others = projects.map<Card>((p) => ({
   href: p.pageUrl ?? `/work/${p.slug}`,
+  short: SHORT[p.pageUrl ?? ""] ?? p.title,
   title: p.title,
   meta: `${p.subtitle} · ${p.period}`,
-  blurb: p.challenge,
   tags: p.tags,
   image: p.image,
   stat: p.primaryStat,
@@ -38,76 +60,181 @@ const others = projects.map<Card>((p) => ({
 
 // OneFleet first (the main body of work), then the three focused studies, then the rest.
 const CARDS: Card[] = [others[0], ...feature, ...others.slice(1)];
+const N = CARDS.length;
+const K = N - 1;
 
-const EASE = [0.23, 1, 0.32, 1] as const;
-
-function WorkCard({ c, i, reduced }: { c: Card; i: number; reduced: boolean }) {
+function Backdrop({ c }: { c: Card }) {
+  if (c.image) {
+    return (
+      <div className="absolute inset-0 overflow-hidden bg-night">
+        <Image
+          src={c.image.src}
+          alt=""
+          fill
+          sizes="100vw"
+          quality={40}
+          className="scale-125 object-cover"
+          style={{ filter: "blur(70px) brightness(0.62) saturate(1.35)" }}
+        />
+      </div>
+    );
+  }
   return (
-    <motion.li
-      initial={reduced ? false : { opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.6, ease: EASE, delay: (i % 2) * 0.08 }}
-      className={i % 2 ? "md:mt-24" : ""}
+    <div
+      className="absolute inset-0 bg-night"
+      style={{
+        backgroundImage:
+          "radial-gradient(60% 60% at 72% 28%, rgba(228,87,46,0.38), transparent), radial-gradient(55% 60% at 18% 82%, rgba(247,247,239,0.14), transparent)",
+      }}
+    />
+  );
+}
+
+function Slide({
+  c,
+  i,
+  p,
+  active,
+  still,
+}: {
+  c: Card;
+  i: number;
+  p: MotionValue<number>;
+  active: number;
+  still: boolean;
+}) {
+  const clipPath = useTransform(p, [(i - 0.5) / K, (i - 0.1) / K], ["inset(100% 0% 0% 0%)", "inset(0% 0% 0% 0%)"]);
+  const hidden = !still && i !== active;
+  const num = String(i + 1).padStart(2, "0");
+  return (
+    <motion.div
+      style={still || i === 0 ? undefined : { clipPath }}
+      aria-hidden={hidden || undefined}
+      className={still ? "relative h-svh" : "absolute inset-0"}
     >
-      <Link
-        href={c.href}
-        className="group block focus-visible:outline-offset-4"
-        aria-label={`${c.title}: ${c.meta}`}
-      >
-        <div className="relative aspect-[612/478] overflow-hidden rounded-[10px] bg-cream shadow-[0_39px_54px_-28px_rgba(0,0,0,0.5)]">
+      <Backdrop c={c} />
+      <div className="absolute inset-0">
+        {/* card */}
+        <Link
+          href={c.href}
+          tabIndex={hidden ? -1 : 0}
+          aria-label={`${c.short}: view project`}
+          className="group absolute left-1/2 top-[19svh] aspect-[4/3] w-[min(80vw,52svh)] -translate-x-1/2 overflow-hidden rounded-[10px] bg-cream shadow-[0_39px_70px_-30px_rgba(0,0,0,0.7)] md:left-[24%] md:top-1/2 md:w-[min(40vw,76svh)] md:-translate-x-0 md:-translate-y-1/2"
+        >
           {c.image ? (
             <Image
               src={c.image.src}
-              alt=""
+              alt={c.image.alt}
               fill
-              sizes="(min-width:768px) 560px, 92vw"
-              className={c.image.fit === "contain" ? "object-contain p-6" : "object-cover object-top"}
+              sizes="(min-width:768px) 40vw, 80vw"
+              className="object-cover object-top transition-transform duration-500 ease-out [@media(hover:hover)]:group-hover:scale-[1.03]"
             />
           ) : (
             <div className="flex h-full flex-col items-center justify-center bg-[#E9E8E0] text-night">
-              <span className="font-serif text-[clamp(64px,10vw,140px)] leading-none">{c.stat?.value}</span>
+              <span className="font-serif text-[clamp(72px,11vw,170px)] leading-none">{c.stat?.value}</span>
               <span className="landing-label mt-4 text-night/60">{c.stat?.label}</span>
             </div>
           )}
-          {/* hover overlay: same mechanic as the reference (opacity only, no motion) */}
-          <div className="absolute inset-0 flex flex-col justify-end gap-4 bg-night/[0.92] p-8 text-cream opacity-0 transition-opacity duration-300 [@media(hover:hover)]:group-hover:opacity-100 group-focus-visible:opacity-100">
-            <ul className="flex flex-wrap gap-2">
-              {c.tags.map((t) => (
-                <li key={t} className="landing-label rounded-full border border-cream/30 px-3 py-1 text-cream/80">
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <p className="line-clamp-4 font-sans text-[15px] leading-relaxed text-cream/90">{c.blurb}</p>
-            <span className="landing-label inline-flex items-center gap-2 text-vermilion">
-              Learn more <span aria-hidden="true">→</span>
-            </span>
-          </div>
+        </Link>
+
+        {/* index + title */}
+        <div className="absolute inset-x-6 bottom-[16svh] md:inset-x-auto md:bottom-auto md:left-[66%] md:right-8 md:top-1/2 md:-translate-y-[60%]">
+          <p className="landing-label mb-3 text-cream/70">[{num}]</p>
+          <h3 className="font-serif text-[clamp(34px,4vw,62px)] leading-[1.05] tracking-[-0.02em] text-cream">{c.short}</h3>
+          <p className="mt-3 max-w-[34ch] font-sans text-[13px] leading-relaxed text-cream/60">{c.meta}</p>
         </div>
-        <div className="mt-5">
-          <h3 className="text-[clamp(20px,2vw,26px)] text-cream">{c.title}</h3>
-          <p className="landing-label mt-1 text-cream/55">{c.meta}</p>
+
+        {/* tags + link */}
+        <div className="absolute inset-x-6 bottom-[6svh] flex items-end justify-between gap-6 md:left-[66%] md:right-8">
+          <ul className="landing-label space-y-1 text-cream/75">
+            {c.tags.slice(0, 4).map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+          <Link
+            href={c.href}
+            tabIndex={hidden ? -1 : 0}
+            className="landing-label shrink-0 text-cream underline-offset-4 transition-colors duration-200 [@media(hover:hover)]:hover:text-vermilion [@media(hover:hover)]:hover:underline"
+          >
+            View project ↗
+          </Link>
         </div>
-      </Link>
-    </motion.li>
+      </div>
+    </motion.div>
   );
 }
 
 export default function WorkWall() {
-  const reduced = !!useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const prefers = useReducedMotion();
+  const { progress, reduced } = useSceneProgress(ref, 0);
+  const [active, setActive] = useState(0);
+  const still = !!(prefers || reduced);
+
+  useMotionValueEvent(progress, "change", (v) => {
+    setActive(Math.min(K, Math.max(0, Math.round(v * K))));
+  });
+
+  const jump = (i: number) => {
+    const el = ref.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const travel = el.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: top + (i / K) * travel, behavior: prefers ? "auto" : "smooth" });
+  };
+
+  if (still) {
+    return (
+      <ThemeSection theme="dark" id="work" anchor="work" label="Selected work">
+        <div className="px-6 pb-8 pt-24 text-center">
+          <p className="landing-label mb-3 text-cream/60">Selected work</p>
+          <h2 className="mx-auto max-w-[820px] text-[clamp(30px,4.6vw,60px)]">
+            A few things I&rsquo;ve led, shipped, and still think about.
+          </h2>
+        </div>
+        {CARDS.map((c, i) => (
+          <Slide key={c.href} c={c} i={i} p={progress} active={i} still />
+        ))}
+      </ThemeSection>
+    );
+  }
+
   return (
-    <ThemeSection theme="dark" id="work" anchor="work" label="Selected work" className="px-6 pb-[clamp(80px,12vw,200px)] pt-[clamp(100px,14vw,200px)]">
-      <div className="mx-auto max-w-[1296px]">
-        <p className="landing-label mb-4 text-center text-cream/60">Selected work</p>
-        <h2 className="mx-auto mb-[clamp(56px,8vw,120px)] max-w-[820px] text-center text-[clamp(30px,4.6vw,64px)] [text-wrap:balance]">
-          A few things I&rsquo;ve led, shipped, and still think about.
-        </h2>
-        <ul className="grid gap-x-[72px] gap-y-16 md:grid-cols-2 md:gap-y-12">
+    <ThemeSection theme="dark" id="work" anchor="work" label="Selected work">
+      <div ref={ref} style={{ height: `${100 + K * 120}svh` }} className="relative">
+        <div className="scene-pin bg-night">
           {CARDS.map((c, i) => (
-            <WorkCard key={c.href} c={c} i={i} reduced={reduced} />
+            <Slide key={c.href} c={c} i={i} p={progress} active={active} still={false} />
           ))}
-        </ul>
+
+          <div className="pointer-events-none absolute inset-x-0 top-[9svh] z-20 text-center">
+            <p className="landing-label text-cream/70">Selected work</p>
+            <p className="mt-1 font-serif text-[clamp(16px,1.6vw,22px)] text-cream/90">
+              A few things I&rsquo;ve led, shipped, and still think about.
+            </p>
+          </div>
+
+          <nav aria-label="Projects" className="absolute left-6 top-[30svh] z-20 hidden md:block md:left-10">
+            <ul className="space-y-3">
+              {CARDS.map((c, i) => (
+                <li key={c.href}>
+                  <button
+                    type="button"
+                    onClick={() => jump(i)}
+                    className={`landing-label flex items-center gap-3 text-left transition-colors duration-200 ${
+                      i === active ? "text-cream" : "text-cream/45 [@media(hover:hover)]:hover:text-cream/80"
+                    }`}
+                    aria-current={i === active ? "true" : undefined}
+                  >
+                    <span className={`h-5 w-[3px] rounded-full transition-colors duration-200 ${i === active ? "bg-vermilion" : "bg-transparent"}`} />
+                    <span className="text-cream/50">{String(i + 1).padStart(2, "0")}</span>
+                    {c.short}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
       </div>
     </ThemeSection>
   );
