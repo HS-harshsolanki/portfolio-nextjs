@@ -168,7 +168,7 @@ export default function ThingsIDo() {
                 viewBox="0 0 1000 120"
                 preserveAspectRatio="none"
                 aria-hidden="true"
-                className="pointer-events-none absolute -left-[4%] top-1/2 -z-10 h-[1.05em] w-[108%] -translate-y-1/2 text-vermilion"
+                className="pointer-events-none absolute -left-[4%] top-[92%] -z-10 h-[1.3em] w-[108%] -translate-y-1/2 text-vermilion"
                 fill="none"
               >
                 {prefers ? (
