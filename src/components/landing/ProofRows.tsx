@@ -59,7 +59,7 @@ function DotField({ p }: { p: MotionValue<number> }) {
 
 function StreamDot({ p, base, speed, y, hot }: { p: MotionValue<number>; base: number; speed: number; y: number; hot: boolean }) {
   const cx = useTransform(p, (v) => (base + v * speed * 360) % 360);
-  return <motion.circle cy={y} r={hot ? 5 : 3.6} fill={hot ? "#E4572E" : "#F7F7EF"} style={{ cx }} />;
+  return <motion.circle cx={base % 360} cy={y} r={hot ? 5 : 3.6} fill={hot ? "#E4572E" : "#F7F7EF"} style={{ cx }} />;
 }
 function Streams({ p }: { p: MotionValue<number> }) {
   return (
