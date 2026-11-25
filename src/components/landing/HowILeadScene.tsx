@@ -106,8 +106,8 @@ export default function HowILeadScene() {
     <ThemeSection theme="light" id="lead" label="How I lead" className="px-6 py-[clamp(72px,10vw,140px)]">
       <div ref={sectionRef} className="mx-auto max-w-[1160px]">
         <p className="landing-label mb-4 text-center text-night/55">How I lead</p>
-        <h2 className="mx-auto mb-[clamp(28px,4vw,56px)] max-w-[1000px] text-center text-[clamp(34px,5vw,76px)] leading-[1.04] tracking-[-0.03em]">
-          Decisions made early are cheap.
+        <h2 className="mx-auto mb-[clamp(28px,4vw,56px)] max-w-[1160px] text-center text-[clamp(30px,4.5vw,68px)] leading-[1.06] tracking-[-0.03em]">
+          <span className="md:whitespace-nowrap">Decisions made early are cheap.</span>
           <span className="block text-vermilion">I like cheap.</span>
         </h2>
 
