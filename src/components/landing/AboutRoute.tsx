@@ -498,7 +498,7 @@ export default function AboutRoute() {
                       {COPY.stopWord} {selected + 1} {COPY.ofWord} {stops.length}
                     </span>
                     {role.current && (
-                      <span className="rounded-full border-2 border-night bg-vermilion px-2.5 py-0.5 text-night">{COPY.currentBadge}</span>
+                      <span className="whitespace-nowrap rounded-full border-2 border-night bg-vermilion px-3 py-1 leading-none text-night">{COPY.currentBadge}</span>
                     )}
                   </p>
                   <h3 className="mt-2 font-serif text-[clamp(28px,3.6vw,40px)] leading-tight text-night">{role.company}</h3>
@@ -596,8 +596,8 @@ export default function AboutRoute() {
               />
               <span className="landing-label">{COPY.ticket.stubKicker}</span>
               <span className="font-serif text-[clamp(22px,2.6vw,28px)] leading-tight">{COPY.ticket.download}</span>
-              <span className="flex items-center gap-2">
-                <span className="landing-label rounded-full border-2 border-night px-2.5 py-0.5">{COPY.ticket.stubNote}</span>
+              <span className="flex items-end justify-between gap-3">
+                <span className="max-w-[16ch] font-sans text-[12px] leading-snug text-night/85">{COPY.ticket.stubNote}</span>
                 <motion.svg
                   width="22"
                   height="22"
