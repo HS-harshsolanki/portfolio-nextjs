@@ -129,12 +129,44 @@ export default function IntroBand({ logos }: { logos: Record<string, string> }) 
   return (
     <ThemeSection theme="dark" anchor="intro" label="Introduction">
       {/* 1) alone on the dark band */}
-      <div className="flex min-h-[100svh] items-center justify-center px-6 py-[14svh]">
+      <div className="flex min-h-[100svh] flex-col items-center justify-center px-6 py-[14svh]">
         <p className="mx-auto max-w-[1040px] text-center font-serif text-[clamp(26px,3.5vw,50px)] font-normal leading-[1.45] text-cream [text-wrap:pretty]">
           Hello, I&rsquo;m Harsh. For 13 years I&rsquo;ve designed enterprise products across banking,
           fintech and SaaS. I like hard problems, plain language, and systems that still make sense
           a year later.
         </p>
+
+        {/* the two lines are the short version: two ways to get the rest */}
+        <motion.div
+          initial={reduced ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.8 }}
+          transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1], delay: 0.2 }}
+          className="mt-10 flex flex-col items-center gap-5"
+        >
+          <p className="landing-label text-cream/55">That&rsquo;s the short version.</p>
+          <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4">
+            <a
+              href="#about"
+              className="group landing-label inline-flex items-center gap-2 rounded-full border-2 border-cream px-5 py-3 text-cream transition-[transform,background-color,color] duration-150 ease-out active:scale-[0.97] [@media(hover:hover)]:hover:bg-cream [@media(hover:hover)]:hover:text-night"
+            >
+              Ride the route
+              <span aria-hidden="true" className="inline-block transition-transform duration-200 ease-out [@media(hover:hover)]:group-hover:translate-y-[3px]">
+                ↓
+              </span>
+            </a>
+            <a
+              href="/HarshSolanki_Resume.pdf"
+              download
+              className="group landing-label inline-flex items-center gap-2 rounded-full border-2 border-vermilion bg-vermilion px-5 py-3 text-night transition-[transform,box-shadow] duration-150 ease-out active:scale-[0.97] [@media(hover:hover)]:hover:shadow-[0_0_0_4px_rgba(228,87,46,0.28)]"
+            >
+              Download résumé (PDF)
+              <span aria-hidden="true" className="inline-block transition-transform duration-200 ease-out [@media(hover:hover)]:group-hover:translate-y-[3px]">
+                ↓
+              </span>
+            </a>
+          </div>
+        </motion.div>
       </div>
 
       {/* 2) a second statement held in the middle, names drifting all around it */}

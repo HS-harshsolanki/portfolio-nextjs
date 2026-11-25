@@ -75,6 +75,20 @@ export default function LandingNav() {
             Harsh Solanki
           </a>
 
+          <div className="pointer-events-auto flex items-center gap-5 md:gap-8">
+          <a
+            href="/HarshSolanki_Resume.pdf"
+            download
+            className="landing-label group inline-flex items-center gap-1.5 border-b border-current pb-0.5 transition-opacity duration-150 [@media(hover:hover)]:hover:opacity-70"
+          >
+            Résumé
+            <span
+              aria-hidden="true"
+              className="inline-block transition-transform duration-200 ease-out [@media(hover:hover)]:group-hover:translate-y-[2px]"
+            >
+              ↓
+            </span>
+          </a>
           <button
             ref={btnRef}
             type="button"
@@ -94,6 +108,7 @@ export default function LandingNav() {
               Menu
             </span>
           </button>
+          </div>
         </div>
       </header>
 
