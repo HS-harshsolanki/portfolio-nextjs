@@ -327,6 +327,38 @@ function Creature({ reveal }: { reveal: MotionValue<number> }) {
   );
 }
 
+// Smoke from the locomotive's roof stacks: hand-inked puffs that grow, drift
+// back and fade, on a loop. Positions are animated as attributes (no filter, no
+// transform-origin tricks). Reduced motion shows two still puffs instead.
+function Smoke({ x }: { x: number }) {
+  const reduced = useReducedMotion();
+  if (reduced) {
+    return (
+      <g fill={PAPER} stroke={INK} strokeWidth={2.2} opacity={0.9}>
+        <circle cx={x + 10} cy={74} r={9} />
+        <circle cx={x + 30} cy={46} r={14} />
+      </g>
+    );
+  }
+  return (
+    <g fill={PAPER} stroke={INK} strokeWidth={2.2}>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <motion.circle
+          key={i}
+          initial={{ cx: x, cy: 98, r: 3, opacity: 0 }}
+          animate={{
+            cx: [x, x + 12, x + 34, x + 62],
+            cy: [98, 66, 30, -6],
+            r: [3, 10, 18, 26],
+            opacity: [0, 0.95, 0.7, 0],
+          }}
+          transition={{ duration: 3.6, repeat: Infinity, ease: "easeOut", delay: i * 0.72 }}
+        />
+      ))}
+    </g>
+  );
+}
+
 export default function TrainCar({
   kind,
   label,
@@ -381,6 +413,12 @@ export default function TrainCar({
         {kind === "sign" && <Sign label={label} hatch={hatch} />}
         {kind === "crate" && <Crate label={label} />}
       </g>
+      {kind === "loco" && (
+        <>
+          <Smoke x={128} />
+          <Smoke x={228} />
+        </>
+      )}
       <Trucks xs={trucks} spin={spin} />
     </svg>
   );
