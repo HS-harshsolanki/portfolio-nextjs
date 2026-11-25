@@ -37,9 +37,10 @@ export default function SkillsTrain() {
   }, []);
 
   // 18% → 86% of the scene, as in the reference's wagon timeline.
-  const x = useTransform(progress, [0.18, 0.86], [0, -(dims.vw + dims.tw)]);
-  const revStart = 0.18 + 0.68 * (dims.tw / (dims.vw + dims.tw)) - 0.03;
-  const reveal = useTransform(progress, [revStart, revStart + 0.1], [0, 1]);
+  // Rolls in from the right and stops with the last crate in view (like the reference),
+  // leaving the rest of the pinned scroll for the creature to rise and be played with.
+  const x = useTransform(progress, [0.1, 0.78], [0, -(dims.tw + dims.vw * 0.16)]);
+  const reveal = useTransform(progress, [0.7, 0.82], [0, 1]);
   const spin = useTransform(x, (v) => v / 0.262); // wheel radius ≈ 15 → degrees
 
   if (prefersReduced || reduced) {

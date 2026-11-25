@@ -346,7 +346,7 @@ export default function TrainCar({
   return (
     <svg
       viewBox="0 0 480 260"
-      className="h-auto w-[min(78vw,480px)] shrink-0 overflow-visible"
+      className="h-auto w-[min(84vw,560px)] shrink-0 overflow-visible"
       role="img"
       aria-label={label}
     >
