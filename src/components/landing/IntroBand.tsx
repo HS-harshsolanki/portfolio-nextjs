@@ -97,52 +97,31 @@ function Item({
   );
 }
 
-const STATEMENTS = [
-  "Thirteen years of making enterprise software feel a lot less like enterprise software.",
-  "Banks, contact centres, fuel cards: wherever the stakes are real and the screens are many.",
-  "I like the problems other people hand over with a sigh.",
-];
-
 export default function IntroBand({ logos }: { logos: Record<string, string> }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const list = reduced ? DRIFT.filter((d) => d.size !== "sm") : DRIFT;
 
   return (
     <ThemeSection theme="dark" anchor="intro" label="Introduction">
+      {/* 1) The statement, alone on the dark band so it is easy to read. */}
+      <div className="flex min-h-[100svh] items-center justify-center px-6 py-[14svh]">
+        <p className="mx-auto max-w-[1040px] text-center font-serif text-[clamp(26px,3.5vw,50px)] font-normal leading-[1.45] text-cream [text-wrap:pretty]">
+          Hello, I&rsquo;m Harsh. For 13 years I&rsquo;ve designed enterprise products across banking,
+          fintech and SaaS. I like hard problems, plain language, and systems that still make sense
+          a year later.
+        </p>
+      </div>
+
+      {/* 2) Then the places and problem areas drift past, nothing on top of the text. */}
       <div
         ref={ref}
-        className={`relative overflow-hidden ${reduced ? "min-h-[100svh] py-32" : "h-[220svh] md:h-[250svh]"}`}
+        aria-hidden="true"
+        className={`relative overflow-hidden ${reduced ? "min-h-[100svh]" : "h-[170svh] md:h-[150svh]"}`}
       >
-        {reduced ? (
-          <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
-            {list.map((d) => (
-              <Item key={d.t} d={d} progress={scrollYProgress} still logos={logos} />
-            ))}
-          </div>
-        ) : (
-          <div aria-hidden="true" className="absolute inset-0">
-            {list.map((d) => (
-              <Item key={d.t} d={d} progress={scrollYProgress} still={false} logos={logos} />
-            ))}
-          </div>
-        )}
-
-        <div
-          className={`relative z-[1] mx-auto flex max-w-[960px] flex-col items-center px-6 text-center ${
-            reduced ? "gap-20" : "absolute inset-x-0 top-0 h-full justify-around py-[18svh]"
-          }`}
-        >
-          {STATEMENTS.map((s, i) => (
-            <p
-              key={i}
-              className="font-serif text-[clamp(26px,4vw,52px)] font-normal leading-[1.2] text-cream [text-wrap:balance]"
-            >
-              {s}
-            </p>
-          ))}
-        </div>
+        {DRIFT.map((d) => (
+          <Item key={d.t} d={d} progress={scrollYProgress} still={!!reduced} logos={logos} />
+        ))}
       </div>
     </ThemeSection>
   );

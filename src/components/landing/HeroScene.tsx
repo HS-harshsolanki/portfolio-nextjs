@@ -69,6 +69,70 @@ function Word({
   );
 }
 
+// "trust." is earned, not typed: it starts as an empty outline, each letter inks
+// in one after another as the cards line up, then a hand-drawn ring and a tick
+// are drawn around it (scroll-linked, so scrubbing back un-trusts it).
+function TrustLetter({ ch, i, progress }: { ch: string; i: number; progress: MotionValue<number> }) {
+  const a = 0.5 + i * 0.045;
+  const b = a + 0.1;
+  const fill = useTransform(progress, [a, b], ["rgba(37,34,34,0)", "rgba(37,34,34,1)"]);
+  const outline = useTransform(progress, [a, b], ["2.5px #252222", "0px #252222"]);
+  const y = useTransform(progress, [a, b], ["0.14em", "0em"], { ease: settle });
+  const rotate = useTransform(progress, [a, b], [i % 2 ? 8 : -8, 0], { ease: settle });
+  return (
+    <motion.span
+      className="inline-block"
+      style={{ color: fill, WebkitTextStroke: outline, y, rotate }}
+    >
+      {ch}
+    </motion.span>
+  );
+}
+
+function TrustWord({ progress }: { progress: MotionValue<number> }) {
+  const ring = useTransform(progress, [0.78, 0.92], [0, 1]);
+  const tick = useTransform(progress, [0.9, 0.99], [0, 1]);
+  return (
+    <span className="relative inline-block">
+      {"trust.".split("").map((c, i) => (
+        <TrustLetter key={i} ch={c} i={i} progress={progress} />
+      ))}
+      <svg
+        viewBox="0 0 400 160"
+        className="pointer-events-none absolute -left-[8%] -top-[14%] h-[130%] w-[116%] text-vermilion"
+        fill="none"
+        aria-hidden="true"
+        focusable="false"
+        preserveAspectRatio="none"
+      >
+        <motion.path
+          d="M60 30 C 150 6, 300 4, 372 40 C 404 70, 372 128, 280 144 C 190 158, 60 150, 26 108 C 0 70, 40 40, 112 24"
+          stroke="currentColor"
+          strokeWidth="5"
+          strokeLinecap="round"
+          style={{ pathLength: ring }}
+        />
+      </svg>
+      <svg
+        viewBox="0 0 60 60"
+        className="pointer-events-none absolute -right-[16%] -top-[34%] h-[46%] w-auto text-vermilion"
+        fill="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <motion.path
+          d="M6 32 L22 50 L54 8"
+          stroke="currentColor"
+          strokeWidth="8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          style={{ pathLength: tick }}
+        />
+      </svg>
+    </span>
+  );
+}
+
 function Card({ i, progress }: { i: number; progress: MotionValue<number> }) {
   const sc = SCATTER[i];
   const x = useTransform(progress, [START, END], [`${sc.dx}vw`, "0vw"], { ease: settle });
@@ -93,8 +157,6 @@ export default function HeroScene() {
   const ref = useRef<HTMLDivElement>(null);
   const { progress, reduced } = useSceneProgress(ref, 1);
 
-  // Underline under "trust." draws after the cards have settled.
-  const draw = useTransform(progress, [0.7, 0.9], [0, 1]);
   const hint = useTransform(progress, [0, 0.06], [1, 0]);
 
   // Decorative pointer parallax on the cards (spring, small).
@@ -125,25 +187,7 @@ export default function HeroScene() {
                   <Word text={w.w} dx={w.dx} dy={w.dy} r={w.r} progress={progress} />{" "}
                 </span>
               ))}
-              <span className="relative inline-block">
-                trust.
-                <svg
-                  viewBox="0 0 300 24"
-                  className="absolute left-0 right-0 -bottom-2 md:-bottom-3 w-full h-auto text-vermilion"
-                  fill="none"
-                  aria-hidden="true"
-                  focusable="false"
-                  preserveAspectRatio="none"
-                >
-                  <motion.path
-                    d="M4 14 C 40 4, 70 22, 110 12 S 190 4, 230 14 S 280 8, 296 12"
-                    stroke="currentColor"
-                    strokeWidth="5"
-                    strokeLinecap="round"
-                    style={{ pathLength: draw }}
-                  />
-                </svg>
-              </span>
+              <TrustWord progress={progress} />
             </h1>
           </div>
 

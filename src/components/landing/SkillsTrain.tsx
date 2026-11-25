@@ -8,17 +8,17 @@ import ThemeSection from "./ThemeSection";
 
 // Labels are the real skills from skills.ts, shortened to fit a wagon.
 const CARS: { label: string; kind: CarKind }[] = [
-  { label: "Design leadership", kind: "cab" },
-  { label: "Enterprise products", kind: "box" },
-  { label: "Payments & invoicing", kind: "box" },
-  { label: "Fleet systems", kind: "box" },
-  { label: "Design systems", kind: "box" },
-  { label: "Service design", kind: "box" },
-  { label: "Compliance UX", kind: "box" },
-  { label: "User research", kind: "box" },
-  { label: "Stakeholders", kind: "box" },
-  { label: "Design engineering", kind: "box" },
-  { label: "AI-assisted design", kind: "crate" },
+  { label: "DESIGN LEADERSHIP", kind: "loco" },
+  { label: "ENTERPRISE PRODUCTS", kind: "container" },
+  { label: "PAYMENTS & INVOICING", kind: "hopper" },
+  { label: "FLEET SYSTEMS", kind: "tanker" },
+  { label: "DESIGN SYSTEMS", kind: "boxcar" },
+  { label: "SERVICE DESIGN", kind: "gondola" },
+  { label: "COMPLIANCE UX", kind: "sign" },
+  { label: "USER RESEARCH", kind: "container" },
+  { label: "STAKEHOLDERS", kind: "tanker" },
+  { label: "DESIGN ENGINEERING", kind: "hopper" },
+  { label: "AI-ASSISTED DESIGN", kind: "crate" },
 ];
 
 export default function SkillsTrain() {
@@ -38,13 +38,15 @@ export default function SkillsTrain() {
 
   // 18% → 86% of the scene, as in the reference's wagon timeline.
   const x = useTransform(progress, [0.18, 0.86], [0, -(dims.vw + dims.tw)]);
-  const spin = useTransform(x, (v) => v / 0.35); // wheel radius ≈ 20 → degrees
+  const revStart = 0.18 + 0.68 * (dims.tw / (dims.vw + dims.tw)) - 0.03;
+  const reveal = useTransform(progress, [revStart, revStart + 0.1], [0, 1]);
+  const spin = useTransform(x, (v) => v / 0.262); // wheel radius ≈ 15 → degrees
 
   if (prefersReduced || reduced) {
     return (
       <ThemeSection theme="light" id="skills" label="Skills" className="py-24">
         <h2 className="mx-auto mb-12 max-w-[900px] px-6 text-center font-serif text-[clamp(26px,3.6vw,48px)] leading-[1.2] [text-wrap:balance]">
-          Everything that rides along when I take on a hard problem.
+          Thirteen years, five employers, and a skill set wide enough to need a train.
         </h2>
         <div
           role="region"
@@ -53,7 +55,7 @@ export default function SkillsTrain() {
           className="flex overflow-x-auto px-6 pb-6"
         >
           {CARS.map((c, i) => (
-            <TrainCar key={c.label} kind={c.kind} label={c.label} index={i} spin={spinStill} />
+            <TrainCar key={c.label} kind={c.kind} label={c.label} index={i} spin={spinStill} reveal={revealStill} />
           ))}
         </div>
       </ThemeSection>
@@ -65,7 +67,7 @@ export default function SkillsTrain() {
       <div ref={ref} className="relative h-[330svh] md:h-[425svh]">
         <div className="scene-pin">
           <h2 className="absolute inset-x-0 top-[14svh] mx-auto max-w-[900px] px-6 text-center font-serif text-[clamp(24px,3.6vw,48px)] leading-[1.2] [text-wrap:balance]">
-            Everything that rides along when I take on a hard problem.
+            Thirteen years, five employers, and a skill set wide enough to need a train.
           </h2>
           <div className="absolute bottom-[14svh] left-0 right-0">
             <motion.div
@@ -74,7 +76,7 @@ export default function SkillsTrain() {
               className="absolute bottom-0 flex w-max items-end"
             >
               {CARS.map((c, i) => (
-                <TrainCar key={c.label} kind={c.kind} label={c.label} index={i} spin={spin} />
+                <TrainCar key={c.label} kind={c.kind} label={c.label} index={i} spin={spin} reveal={reveal} />
               ))}
             </motion.div>
           </div>
@@ -87,3 +89,4 @@ export default function SkillsTrain() {
 // A constant MotionValue-like for the static row (wheels at rest).
 import { motionValue } from "framer-motion";
 const spinStill = motionValue(0);
+const revealStill = motionValue(1);
