@@ -316,9 +316,9 @@ function RouteRow({
     >
       <motion.div
         style={{ clipPath }}
-        className="grid grid-cols-[52px_1fr] items-baseline gap-x-3 md:grid-cols-[48px_80px_146px_1fr]"
+        className="grid grid-cols-[64px_1fr] items-baseline gap-x-3 md:grid-cols-[64px_78px_130px_1fr]"
       >
-        <span className="landing-label text-[10px] tabular-nums">{label}</span>
+        <span className="landing-label whitespace-nowrap text-[10px] tracking-[0.03em] tabular-nums">{label}</span>
         <span className="font-serif text-[16px] font-bold leading-tight">{role.company}</span>
         <span className="col-start-2 text-[11.5px] leading-tight opacity-75 md:col-start-auto">{role.title}</span>
         <span className="col-start-2 font-serif text-[12px] italic leading-tight opacity-90 md:col-start-auto md:text-right">
@@ -558,8 +558,8 @@ function Rail({ p, onJump }: { p: MotionValue<number>; onJump: (pr: number) => v
           className={`group absolute right-0 flex -translate-y-1/2 items-center gap-1.5 py-1 ${FOCUS}`}
         >
           <span
-            className={`landing-label text-[8px] tracking-[0.1em] transition-colors duration-150 ${
-              active === i ? "text-vermilion" : "text-night/50 [@media(hover:hover)]:group-hover:text-night"
+            className={`landing-label rounded-sm bg-[#FFFDF8] px-1 text-[8px] tracking-[0.1em] opacity-0 transition-opacity duration-150 group-focus-visible:opacity-100 [@media(hover:hover)]:group-hover:opacity-100 ${
+              active === i ? "text-vermilion" : "text-night/70"
             }`}
           >
             {name}
