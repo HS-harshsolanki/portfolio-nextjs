@@ -82,7 +82,7 @@ function Line({ i, p, onPick }: { i: number; p: MotionValue<number>; onPick: (i:
         </motion.span>
         <motion.span
           style={{ opacity, x }}
-          className="block font-serif text-[clamp(30px,5.2vw,78px)] leading-[1.08] tracking-[-0.02em] transition-colors duration-200 [@media(hover:hover)]:group-hover:text-vermilion"
+          className="block font-serif text-[clamp(26px,3.8vw,58px)] leading-[1.1] tracking-[-0.02em] transition-colors duration-200 [@media(hover:hover)]:group-hover:text-vermilion"
         >
           {ITEMS[i].title}
         </motion.span>
@@ -105,7 +105,7 @@ function BigPath({
   idle: Idle;
 }) {
   const a = i / N;
-  const pathLength = useTransform(p, [a, a + (0.55 / N) * (1 + k * 0.15)], [0, 1]);
+  const pathLength = useTransform(p, [a, a + (0.32 / N) * (1 + k * 0.15)], [0, 1]);
   const has = idle.x || idle.y || idle.rotate;
   return (
     <motion.g
@@ -115,7 +115,7 @@ function BigPath({
       <motion.path
         d={d}
         stroke="#252222"
-        strokeWidth={1.1}
+        strokeWidth={0.7}
         strokeLinecap="round"
         strokeLinejoin="round"
         fill="none"
@@ -201,11 +201,11 @@ export default function ThingsIDo() {
     <ThemeSection theme="light" id="do" label="What I do">
       <div ref={ref} className="relative h-[520svh] md:h-[600svh]">
         <div className="scene-pin">
-          <p className="landing-label absolute left-0 right-0 top-[11svh] text-center text-night/55">
+          <p className="landing-label absolute left-0 right-0 top-[9svh] text-center text-night/55">
             Call me when it&rsquo;s complicated
           </p>
-          <div className="mx-auto grid h-full max-w-[1280px] grid-rows-[auto_1fr] items-center gap-4 px-6 pb-8 pt-[17svh] md:grid-cols-[1.15fr_1fr] md:grid-rows-none md:gap-10 md:px-12 md:pb-0 md:pt-[8svh]">
-            <ul className="flex flex-col gap-[clamp(6px,1.4vh,18px)]">
+          <div className="mx-auto grid h-full max-w-[1280px] grid-rows-[auto_1fr] items-center gap-4 px-6 pb-8 pt-[17svh] md:grid-cols-[1.15fr_1fr] md:grid-rows-none md:gap-10 md:px-12 md:pb-0 md:pt-[6svh]">
+            <ul className="flex flex-col gap-[clamp(8px,2.2vh,26px)]">
               {ITEMS.map((_, i) => (
                 <Line key={i} i={i} p={progress} onPick={pick} />
               ))}
