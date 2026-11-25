@@ -47,7 +47,7 @@ export default function SkillsTrain() {
     return (
       <ThemeSection theme="light" id="skills" label="Skills" className="py-24">
         <h2 className="mx-auto mb-12 max-w-[900px] px-6 text-center font-serif text-[clamp(26px,3.6vw,48px)] leading-[1.2] [text-wrap:balance]">
-          Thirteen years, five employers, and a skill set wide enough to need a train.
+          Five employers, three industries and thirteen years have left me with an unusually versatile skill set. It needs a train.
         </h2>
         <div
           role="region"
@@ -67,8 +67,8 @@ export default function SkillsTrain() {
     <ThemeSection theme="light" id="skills" label="Skills">
       <div ref={ref} className="relative h-[330svh] md:h-[425svh]">
         <div className="scene-pin">
-          <h2 className="absolute inset-x-0 top-[14svh] mx-auto max-w-[900px] px-6 text-center font-serif text-[clamp(24px,3.6vw,48px)] leading-[1.2] [text-wrap:balance]">
-            Thirteen years, five employers, and a skill set wide enough to need a train.
+          <h2 className="absolute inset-x-0 top-[12svh] mx-auto max-w-[980px] px-6 text-center font-serif text-[clamp(22px,3.1vw,44px)] font-normal leading-[1.4] [text-wrap:pretty]">
+            Five employers, three industries and thirteen years have left me with an unusually versatile skill set. It needs a train.
           </h2>
           <div className="absolute bottom-[14svh] left-0 right-0">
             <motion.div

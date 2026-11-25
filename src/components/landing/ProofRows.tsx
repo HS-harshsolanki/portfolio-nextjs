@@ -143,14 +143,14 @@ function BigChapter({ i, p, c }: { i: number; p: MotionValue<number>; c: Big }) 
     <motion.div style={{ opacity, y }} className="pointer-events-none absolute inset-0 flex items-center px-6 md:px-14">
       <div className="mx-auto grid w-full max-w-[1240px] items-center gap-8 md:grid-cols-[1.15fr_1fr] md:gap-16">
         <div>
-          <p className="landing-label mb-3 text-vermilion">{c.label}</p>
+          <p className="landing-label mb-6 text-vermilion">{c.label}</p>
           <Count
             p={local}
             to={c.to}
             fmt={c.fmt}
-            className="block font-serif text-[clamp(88px,19vw,300px)] leading-[0.9] tracking-[-0.04em] text-cream"
+            className="block font-serif text-[clamp(88px,19vw,300px)] leading-[1] tracking-[-0.04em] text-cream"
           />
-          <p className="mt-5 max-w-[34ch] font-sans text-[clamp(15px,1.4vw,19px)] leading-relaxed text-cream/75">{c.caption}</p>
+          <p className="mt-7 max-w-[34ch] font-sans text-[clamp(15px,1.4vw,19px)] leading-relaxed text-cream/75">{c.caption}</p>
         </div>
         <div className="mx-auto w-full max-w-[460px]">{c.art(local)}</div>
       </div>

@@ -4,59 +4,82 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import ThemeSection from "./ThemeSection";
 
-// The reference's intro: light serif statements on the dark band while ~20
-// greyscale logos drift past at different rates, some behind the text and some
-// in front. We have no client logos to show, so the drifters are the real
-// places and problem areas the work has touched, set as quiet type.
+// Two screens, like the reference:
+//  1) a statement alone on the dark band (nothing else on screen)
+//  2) a second statement held in the middle while ~24 names drift past around it.
+// There are no client logos to show, so the cloud is real: employer logos
+// (bp, NICE, FIS, Infosys, Cognizant; drop official SVGs in /public/logos),
+// the products I designed set as small wordmarks, and the problem areas.
+type Look = "logo" | "caps" | "serif" | "italic" | "slab" | "word";
 interface Drifter {
   t: string;
   left: number; // % of width
-  top: number; // % of height
-  from: number; // px translateY at start
-  to: number; // px translateY at end
-  o: number; // fixed opacity
-  size: "xl" | "lg" | "md" | "sm";
-  front?: boolean;
+  top: number; // % of the tall block
+  rate: number; // px of extra travel over the scroll (sign = direction)
+  o: number; // opacity
+  size: number; // 1 = base
+  look: Look;
   logo?: string;
-  ratio?: number; // logo aspect ratio
+  ratio?: number;
 }
 
 const DRIFT: Drifter[] = [
-  { t: "bp", logo: "bp", ratio: 1, left: 8, top: 4, from: 700, to: -1030, o: 1, size: "xl" },
-  { t: "NICE", logo: "nice", ratio: 2.6, left: 66, top: 10, from: 370, to: -240, o: 0.5, size: "xl", front: true },
-  { t: "FIS", logo: "fis", ratio: 2.39, left: 38, top: 18, from: 152, to: -442, o: 0.7, size: "lg" },
-  { t: "Infosys", logo: "infosys", ratio: 2.67, left: 74, top: 30, from: 520, to: -760, o: 0.6, size: "lg" },
-  { t: "Cognizant", logo: "cognizant", ratio: 4.6, left: 12, top: 34, from: 640, to: -520, o: 0.35, size: "lg", front: true },
-  { t: "Fleet", left: 52, top: 42, from: 300, to: -900, o: 0.4, size: "md" },
-  { t: "Payments", left: 82, top: 52, from: 460, to: -380, o: 0.35, size: "md" },
-  { t: "Cards", left: 4, top: 56, from: 220, to: -640, o: 0.5, size: "md" },
-  { t: "Invoicing", left: 28, top: 62, from: 580, to: -300, o: 0.3, size: "md", front: true },
-  { t: "Compliance", left: 60, top: 70, from: 240, to: -820, o: 0.45, size: "md" },
-  { t: "Design systems", left: 14, top: 76, from: 680, to: -460, o: 0.3, size: "md" },
-  { t: "Governance", left: 76, top: 82, from: 400, to: -540, o: 0.35, size: "sm" },
-  { t: "Interaction models", left: 40, top: 88, from: 560, to: -700, o: 0.3, size: "sm" },
-  { t: "Research", left: 90, top: 22, from: 260, to: -600, o: 0.3, size: "sm" },
-  { t: "Roadmaps", left: 2, top: 14, from: 340, to: -380, o: 0.3, size: "sm" },
-  { t: "Tokens", left: 56, top: 6, from: 180, to: -300, o: 0.35, size: "sm" },
-  { t: "Pricing", left: 24, top: 48, from: 420, to: -560, o: 0.3, size: "sm" },
-  { t: "Service design", left: 84, top: 64, from: 620, to: -420, o: 0.3, size: "sm" },
-  { t: "Search", left: 46, top: 28, from: 480, to: -340, o: 0.3, size: "sm" },
-  { t: "Europe & APAC", left: 6, top: 92, from: 300, to: -480, o: 0.3, size: "sm" },
+  // employers (logos where the file exists, wordmarks otherwise)
+  { t: "bp", logo: "bp", ratio: 1, look: "logo", left: 5, top: 9, rate: -260, o: 1, size: 1.3 },
+  { t: "NICE", logo: "nice", ratio: 2.6, look: "logo", left: 76, top: 14, rate: -420, o: 0.9, size: 1.2 },
+  { t: "FIS", logo: "fis", ratio: 2.39, look: "logo", left: 8, top: 38, rate: -520, o: 0.8, size: 1 },
+  { t: "Infosys", logo: "infosys", ratio: 2.67, look: "logo", left: 78, top: 48, rate: -300, o: 0.85, size: 1 },
+  { t: "Cognizant", logo: "cognizant", ratio: 4.6, look: "logo", left: 3, top: 74, rate: -380, o: 0.8, size: 1 },
+  // products I designed, as little wordmarks
+  { t: "OneFleet", look: "caps", left: 33, top: 4, rate: -160, o: 0.5, size: 1.1 },
+  { t: "bpCore", look: "slab", left: 60, top: 6, rate: -520, o: 0.55, size: 1 },
+  { t: "CXone", look: "italic", left: 22, top: 22, rate: -240, o: 0.4, size: 1.1 },
+  { t: "Fleet Manager", look: "caps", left: 80, top: 28, rate: -180, o: 0.55, size: 0.8 },
+  { t: "Search", look: "serif", left: 54, top: 90, rate: -280, o: 0.45, size: 1.2 },
+  { t: "Restriction profiles", look: "word", left: 26, top: 84, rate: -420, o: 0.5, size: 0.8 },
+  { t: "Hierarchy", look: "serif", left: 66, top: 70, rate: -200, o: 0.4, size: 0.9 },
+  // problem areas
+  { t: "Payments", look: "caps", left: 16, top: 55, rate: -340, o: 0.35, size: 0.8 },
+  { t: "Cards", look: "slab", left: 88, top: 80, rate: -480, o: 0.5, size: 0.9 },
+  { t: "Invoicing", look: "italic", left: 40, top: 62, rate: -140, o: 0.3, size: 0.9 },
+  { t: "Compliance", look: "caps", left: 70, top: 58, rate: -600, o: 0.45, size: 0.8 },
+  { t: "Pricing", look: "serif", left: 14, top: 12, rate: -560, o: 0.3, size: 0.8 },
+  { t: "Design systems", look: "word", left: 46, top: 18, rate: -320, o: 0.3, size: 0.8 },
+  { t: "Governance", look: "italic", left: 6, top: 90, rate: -200, o: 0.4, size: 0.8 },
+  { t: "Research", look: "caps", left: 88, top: 98, rate: -360, o: 0.45, size: 0.7 },
 ];
 
-const SIZE: Record<Drifter["size"], string> = {
-  xl: "text-[clamp(44px,9vw,120px)]",
-  lg: "text-[clamp(30px,5.5vw,76px)]",
-  md: "text-[clamp(20px,3vw,40px)]",
-  sm: "text-[clamp(14px,1.8vw,24px)]",
-};
+const BASE = 36; // px at 1440
 
-const LOGO_H: Record<Drifter["size"], string> = {
-  xl: "clamp(48px,7vw,104px)",
-  lg: "clamp(32px,4.4vw,64px)",
-  md: "0",
-  sm: "0",
-};
+function Wordmark({ d }: { d: Drifter }) {
+  const fs = `clamp(${BASE * d.size * 0.5}px, ${2.5 * d.size}vw, ${BASE * d.size}px)`;
+  const common = { fontSize: fs, lineHeight: 1 } as const;
+  switch (d.look) {
+    case "caps":
+      return (
+        <span style={{ ...common, fontFamily: "var(--font-lato), sans-serif", fontWeight: 900, letterSpacing: "0.14em", textTransform: "uppercase" }}>
+          {d.t}
+        </span>
+      );
+    case "slab":
+      return (
+        <span style={{ ...common, fontFamily: "var(--font-lora), serif", fontWeight: 700, letterSpacing: "-0.02em" }}>
+          <span style={{ color: "#E4572E" }}>■ </span>
+          {d.t}
+        </span>
+      );
+    case "italic":
+      return <span style={{ ...common, fontFamily: "var(--font-lora), serif", fontStyle: "italic" }}>{d.t}</span>;
+    case "word":
+      return (
+        <span style={{ ...common, fontFamily: "var(--font-lato), sans-serif", fontWeight: 700 }}>
+          <span style={{ borderBottom: "2px solid #E4572E", paddingBottom: 2 }}>{d.t}</span>
+        </span>
+      );
+    default:
+      return <span style={{ ...common, fontFamily: "var(--font-lora), serif" }}>{d.t}</span>;
+  }
+}
 
 function Item({
   d,
@@ -69,29 +92,30 @@ function Item({
   still: boolean;
   logos: Record<string, string>;
 }) {
-  const y = useTransform(progress, [0, 1], still ? [0, 0] : [d.from, d.to]);
+  const y = useTransform(progress, [0, 1], still ? [0, 0] : [-d.rate * 0.5, d.rate * 0.5]);
   const src = d.logo ? logos[d.logo] : undefined;
-  const hide = d.size === "xl" || d.size === "lg" ? "" : "hidden md:block";
+  const small = d.size < 0.9 || d.look === "word";
+  const h = `clamp(${46 * d.size * 0.6}px, ${5 * d.size}vw, ${70 * d.size}px)`;
   return (
     <motion.span
       aria-hidden="true"
-      style={{ left: `${d.left}%`, top: `${d.top}%`, opacity: d.o, y, zIndex: d.front ? 2 : 0 }}
-      className={`absolute whitespace-nowrap select-none ${hide}`}
+      style={{ left: `${d.left}%`, top: `${d.top}%`, opacity: d.o, y }}
+      className={`absolute whitespace-nowrap text-cream select-none ${small ? "hidden md:block" : ""}`}
     >
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={src}
           alt=""
-          style={{
-            height: LOGO_H[d.size],
-            width: `calc(${LOGO_H[d.size]} * ${d.ratio ?? 2})`,
-            filter: "brightness(0) invert(1)",
-          }}
+          style={{ height: h, width: `calc(${h} * ${d.ratio ?? 2})`, filter: "brightness(0) invert(1)" }}
           className="block object-contain object-left"
         />
+      ) : d.logo ? (
+        <span style={{ fontFamily: "var(--font-lora), serif", fontSize: `clamp(${46 * d.size * 0.6}px, ${6 * d.size}vw, ${86 * d.size}px)`, lineHeight: 1, fontWeight: 600 }}>
+          {d.t}
+        </span>
       ) : (
-        <span className={`font-serif leading-none text-fog ${SIZE[d.size]}`}>{d.t}</span>
+        <Wordmark d={d} />
       )}
     </motion.span>
   );
@@ -99,12 +123,12 @@ function Item({
 
 export default function IntroBand({ logos }: { logos: Record<string, string> }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = !!useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
 
   return (
     <ThemeSection theme="dark" anchor="intro" label="Introduction">
-      {/* 1) The statement, alone on the dark band so it is easy to read. */}
+      {/* 1) alone on the dark band */}
       <div className="flex min-h-[100svh] items-center justify-center px-6 py-[14svh]">
         <p className="mx-auto max-w-[1040px] text-center font-serif text-[clamp(26px,3.5vw,50px)] font-normal leading-[1.45] text-cream [text-wrap:pretty]">
           Hello, I&rsquo;m Harsh. For 13 years I&rsquo;ve designed enterprise products across banking,
@@ -113,16 +137,22 @@ export default function IntroBand({ logos }: { logos: Record<string, string> }) 
         </p>
       </div>
 
-      {/* 2) Then the places and problem areas drift past, nothing on top of the text. */}
-      <div
-        ref={ref}
-        aria-hidden="true"
-        className={`relative overflow-hidden ${reduced ? "min-h-[100svh]" : "h-[170svh] md:h-[150svh]"}`}
-      >
-        {DRIFT.map((d) => (
-          <Item key={d.t} d={d} progress={scrollYProgress} still={!!reduced} logos={logos} />
-        ))}
+      {/* 2) a second statement held in the middle, names drifting all around it */}
+      <div ref={ref} className={`relative overflow-hidden ${reduced ? "min-h-[120svh]" : "h-[230svh] md:h-[210svh]"}`}>
+        <div aria-hidden="true" className="absolute inset-0">
+          {DRIFT.map((d) => (
+            <Item key={d.t} d={d} progress={scrollYProgress} still={reduced} logos={logos} />
+          ))}
+        </div>
+        <div className={`${reduced ? "relative min-h-[100svh]" : "sticky top-0 h-svh"} z-[2] flex items-center justify-center px-6`}>
+          <p className="mx-auto max-w-[920px] text-center font-serif text-[clamp(26px,3.5vw,50px)] font-normal leading-[1.45] text-cream [text-wrap:pretty]">
+            From a desk in Pune I&rsquo;ve led design for banks, contact centres and fleets,
+            with customers and teams across Europe and APAC.
+          </p>
+        </div>
       </div>
+
+      {/* 3) the skills statement gets a screen of its own, on cream, before the train */}
     </ThemeSection>
   );
 }
