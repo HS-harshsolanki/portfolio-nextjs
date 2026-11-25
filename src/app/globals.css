@@ -143,6 +143,9 @@
 
 /* ─── Landing page (scoped) ─────────────────────────────────────────────────── */
 .landing {
+  /* the train and drifting names intentionally sit off-screen; never let them widen the page.
+     overflow-x: clip (unlike hidden) keeps position: sticky scenes working. */
+  overflow-x: clip;
   background-color: #f7f7ef;
   color: #252222;
   font-family: var(--font-lora), Georgia, serif;

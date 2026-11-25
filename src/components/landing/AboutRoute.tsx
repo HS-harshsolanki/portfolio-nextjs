@@ -1,131 +1,144 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
-import Link from "next/link";
-import { AnimatePresence, motion, useInView, useReducedMotion, type Variants } from "framer-motion";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import ThemeSection from "./ThemeSection";
-import { ItemArt, MobilePortrait, SceneBackdrop, ACC, GOLD, INK } from "./art/DeskArt";
+import { Plate } from "./art/DeskArt";
 
-// THE DESK.
-// An illustrated desk with a pinboard above it. Every pinned item and desk
-// object is a real button that opens a short note card. The résumé is just one
-// object on the desk. Desktop: absolutely positioned scene (LAYOUT below).
-// Mobile / narrow: portrait + a 2-column grid of sticker tiles.
+// THE DESK, PLATE 01.
+// A top-down flat-lay drawn as a catalogue plate: ten objects, two hands
+// sketching in a notebook, numbered callouts. Desktop pairs the plate with a
+// museum-label caption column and an index; mobile shows a cropped plate and a
+// numbered list that expands in place. The résumé is one object of ten.
 
 // ---------------------------------------------------------------------------
-// All visible copy lives here.
+// All visible copy lives here. `// DRAFT` marks invented lines (never shown).
 // ---------------------------------------------------------------------------
 interface NoteCopy {
   id: string;
-  object: string;
-  label: string;
+  numeral: string;
+  label: string; // museum label (and the plate button's accessible name)
+  index: string; // short name for the index list
+  caption: string;
   headline: string;
   body: string;
-  micro: string;
+  margin: string;
 }
 
 const COPY = {
-  eyebrow: "The desk",
-  headline: "What is pinned above my desk",
-  intro: "Poke around. Each pin opens a short note. None of them is a CV.",
-  hint1: "Pins open notes.",
-  hint2: "Try the notebook first.",
-  caption: "That is the whole board. The rest is a conversation.",
+  eyebrow: "Off the Clock",
+  headline: "The desk, from above.",
+  intro: "Ten things, from above. Pick a number.",
+  closing: "That is the desk. The record is in the folder.",
+  resumeLink: "Open the full record",
+  sectionNote: "Nothing here is a credential. It is how I think when no brief is open.",
   portraitAlt:
-    "Minimal illustration of a faceless figure seated at a desk, with a notebook, headphones and a pinboard of notes and stickers above.",
-  // Chrome strings (not in the brief's copy list).
-  counter: (n: number) => `${n} of 10 opened`, // DRAFT
-  close: "Close note", // DRAFT
-  download: "Download the résumé (PDF)",
-  readStory: "Read the full story",
+    "Top-down illustration of a desk: a notebook with two hands sketching, and nine objects arranged around it.",
+  titleBlock: "THE DESK · PLATE 01 · NOT TO SCALE",
+  indexLink: "Index", // DRAFT
   linkedin: "LinkedIn",
   email: "Email",
-  // Pinned-sticker texts (shown on the board itself).
-  stickerTag: "Dehradun", // DRAFT
-  stickerEn: "English", // DRAFT
-  stickerHi: "हिन्दी", // DRAFT
-  stickerPass: "Boarding pass", // DRAFT
-  stickerSticky: "Hmm.", // DRAFT
+  indexTitle: "Index", // DRAFT
   items: [
     {
+      id: "why-design",
+      numeral: "01",
+      label: "Field Notebook",
+      index: "Why I design", // DRAFT
+      caption: "Pencil, not pen.",
+      headline: "I like problems with consequences.",
+      body: "Design is where taste meets constraint. I am drawn to work where a decision lands on real people and real money, and where being wrong is expensive enough to make you careful.",
+      margin: "Start with the question.",
+    },
+    {
       id: "dehradun",
-      object: "map pin",
-      label: "where I'm from",
-      headline: "Dehradun, at the foot of the mountains.",
-      body: "Foothills of the Himalayas, a valley called the Doon, cooler mornings, monsoons that mean it. Litchi season. A clock tower in the centre of town. Most cities lose the comparison.", // DRAFT
-      micro: "Cooler mornings. Always.", // DRAFT
+      numeral: "02",
+      label: "Origin",
+      index: "Where I am from", // DRAFT
+      caption: "Dehradun, in the foothills.",
+      headline: "Where I learned to be unhurried.",
+      body: "I am from Dehradun. A smaller place teaches you to notice who is in the room and how they are doing. I still start there, before opening a screen or a spreadsheet.",
+      margin: "Pace is a design decision.",
     },
     {
       id: "languages",
-      object: "speech bubbles",
-      label: "two languages",
-      headline: "Two languages, one dry sense of humour.",
-      body: "I work in English and think in both. Hindi is where the jokes land properly. Translation costs roughly one laugh per sentence.", // DRAFT
-      micro: "Lost in translation, occasionally.", // DRAFT
-    },
-    {
-      id: "travel",
-      object: "boarding pass",
-      label: "travel",
-      headline: "Different cities, same human problems.",
-      body: "Government projects in Singapore. A fleet platform across six EU markets. Different rules, different languages, same human frustrations. I love travel partly for that.",
-      micro: "Boarding in ten minutes.", // DRAFT
-    },
-    {
-      id: "wince",
-      object: "red sticky note",
-      label: "makes me wince",
-      headline: "Solutions proposed before the problem.",
-      body: "I wince when a meeting jumps to a layout before anyone can say what is broken. Screens are cheap. Agreement on the problem is not.", // DRAFT
-      micro: 'Please define "intuitive".', // DRAFT
-    },
-    {
-      id: "proud",
-      object: "gold star",
-      label: "oddly proud",
-      headline: "I read the error messages.",
-      body: "Oddly proud of this: I check the unglamorous states. Empty, error, loading, offline. Users often meet them before the hero screen. They deserve good copy too.", // DRAFT
-      micro: "Edge cases are people.", // DRAFT
-    },
-    {
-      id: "why-design",
-      object: "notebook",
-      label: "why design",
-      headline: "I like fixing things that annoy people.",
-      body: "Design was the job where noticing a small irritation counted as work. I never stopped noticing. Now I get paid to do something about it, which beats muttering at doors.", // DRAFT
-      micro: "Notices the door handle.", // DRAFT
+      numeral: "03",
+      label: "Two Languages",
+      index: "Two languages", // DRAFT
+      caption: "English and Hindi.",
+      headline: "Two languages, two ways to be exact.",
+      body: "I work in English and think in both. Moving between them makes you hear what a sentence actually claims. It is useful training for interface copy and for stakeholder rooms.",
+      margin: "Translation is editing.",
     },
     {
       id: "music",
-      object: "headphones",
-      label: "music",
-      headline: "Headphones on is a working method.",
-      body: "Music runs under most of my work. Good for focus, bad for hearing my name. I have stopped apologising for the second part.", // DRAFT
-      micro: "Do not tap shoulder.", // DRAFT
+      numeral: "04",
+      label: "Listening",
+      index: "Music", // DRAFT
+      caption: "Headphones, on most days.",
+      headline: "Music is how I find the tempo.",
+      body: "I work to music, usually with a steady pulse and little vocal noise. It sets the pace of a day. Systems work and review work both go better with a rhythm underneath.",
+      margin: "Quiet is also a choice.",
     },
     {
       id: "badminton",
-      object: "racket + shuttlecock",
-      label: "badminton",
-      headline: "Fast rallies, no room for ego.",
-      body: "Badminton rewards quick decisions and honest footwork. The shuttle does not care about seniority. Neither does the net. I find that restful.", // DRAFT
-      micro: "Smash first, discuss later.", // DRAFT
+      numeral: "05",
+      label: "Badminton",
+      index: "Badminton", // DRAFT
+      caption: "Racquet, shuttle, quick feet.",
+      headline: "Footwork decides the rally.",
+      body: "I play badminton. The point is usually won before the shot, in how early you are in position. I think delivery works the same way: preparation is most of the skill.",
+      margin: "Early beats fast.",
     },
     {
       id: "cricket",
-      object: "ball + bat",
-      label: "cricket",
-      headline: "Patience, practised over five days.",
-      body: "Cricket taught me that a slow session can be the right one. Useful for roadmaps. Also for explaining lbw to anyone who stays still.", // DRAFT
-      micro: "Howzat.", // DRAFT
+      numeral: "06",
+      label: "Cricket",
+      index: "Cricket", // DRAFT
+      caption: "A bat and a long afternoon.",
+      headline: "A game that rewards patience.",
+      body: "I follow and play cricket. It is a sport of long stretches and small decisions, where one over can turn a day. It has made me comfortable with slow work and with waiting for the right ball.",
+      margin: "Leave the good ones alone.",
+    },
+    {
+      id: "travel",
+      numeral: "07",
+      label: "Travel",
+      index: "Travel", // DRAFT
+      caption: "Passport, boarding pass, notes.",
+      headline: "Other markets correct your assumptions.",
+      body: "I have worked on Singapore Government services and across six European markets. Each time, something I took as obvious turned out to be local. I now travel to be corrected as much as to see.",
+      margin: "Defaults are local.",
+    },
+    {
+      id: "wince",
+      numeral: "08",
+      label: "Pet Peeve",
+      index: "What makes me wince", // DRAFT
+      caption: "Circled in pencil.",
+      headline: "Misaligned by two pixels, defended for weeks.",
+      body: "Interfaces shipped with a known flaw because nobody owned the detail. The cost is small each time and large in total. I wince at it because the fix was usually cheaper than the meeting.",
+      margin: "Own the last mile.",
+    },
+    {
+      id: "proud",
+      numeral: "09",
+      label: "Quiet Pride",
+      index: "What I am proud of", // DRAFT
+      caption: "Unglamorous, and still standing.",
+      headline: "Work nobody notices because it works.",
+      body: "I am proudest of the parts users never mention: a form that does not fail, a rule that is consistent, a system someone else can extend without asking me. Invisible is the goal.",
+      margin: "Success is not remarked on.",
     },
     {
       id: "resume",
-      object: "folder",
-      label: "résumé",
-      headline: "The formal version, in one file.",
-      body: "Everything else here is the human version. This folder holds the formal one: titles, dates, the usual. It is short. It has no hobbies section.", // DRAFT
-      micro: "Fits on a desk.", // DRAFT
+      numeral: "10",
+      label: "The Record",
+      index: "The record", // DRAFT
+      caption: "Thirteen years, in order.",
+      headline: "The full account, without the commentary.",
+      body: "Cognizant, Infosys, FIS, NICE, bp. Thirteen years of design across payments, contact centres and enterprise systems, led at team and platform level. The folder has the dates and the detail.",
+      margin: "Every claim has a source.",
     },
   ] as NoteCopy[],
 };
@@ -133,200 +146,74 @@ const COPY = {
 const RESUME_URL = "/HarshSolanki_Resume.pdf";
 const LINKEDIN_URL = "https://www.linkedin.com/in/harshsolanki-hs/";
 const EMAIL_URL = "mailto:harsh.solanki17@gmail.com";
-const EASE = [0.23, 1, 0.32, 1] as const;
-const AUTO_OPEN_MS = 1800;
-const AUTO_OPEN_ID = "why-design";
-const TOTAL = COPY.items.length;
+const EASE = [0.25, 0.1, 0.25, 1] as const;
+const ITEMS = COPY.items;
+const LABELS: Record<string, string> = Object.fromEntries(ITEMS.map((it) => [it.id, it.label]));
 
-// HAND-TUNED positions, in % of the scene box (x, y = centre; w = width).
-// `kind` decides drop-in (pins) vs slide-up (desk objects). Nudge freely.
-interface Slot {
-  x: number;
-  y: number;
-  w: number;
-  kind: "pin" | "desk";
-  rot: number;
-}
-const LAYOUT: Record<string, Slot> = {
-  dehradun: { x: 13, y: 30, w: 11, kind: "pin", rot: -3 },
-  languages: { x: 31, y: 23, w: 17, kind: "pin", rot: 2 },
-  travel: { x: 51, y: 28, w: 17, kind: "pin", rot: -2 },
-  wince: { x: 69, y: 24, w: 11, kind: "pin", rot: 3 },
-  proud: { x: 86, y: 31, w: 10, kind: "pin", rot: -2 },
-  "why-design": { x: 11, y: 76, w: 14, kind: "desk", rot: 0 },
-  music: { x: 25, y: 72, w: 13, kind: "desk", rot: 0 },
-  badminton: { x: 72, y: 73, w: 13, kind: "desk", rot: 0 },
-  cricket: { x: 84, y: 77, w: 11, kind: "desk", rot: 0 },
-  resume: { x: 93.5, y: 77, w: 10, kind: "desk", rot: 0 },
-};
-
-// Where a note card lands in the scene (% of the scene box).
-const CARD_TOP = 8;
-const CARD_W = 34;
-const CARD_H_EST = 44;
-
-const pinVariants: Variants = {
-  hidden: { opacity: 0, y: -18, scale: 1.1 },
-  show: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.4, delay: i * 0.09, ease: EASE },
-  }),
-};
-
-const deskVariants: Variants = {
-  hidden: { opacity: 0, y: 14 },
-  show: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, delay: 0.55 + i * 0.08, ease: EASE },
-  }),
-};
-
-const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
+// Hand-tuned type colours (Grey1 is the secondary text colour on the plate).
+const GREY1 = "text-[#6E6A66]";
+const RULE = "border-[#B9B5AC]";
+const RULE60 = "border-[#B9B5AC]/60";
 
 // ---------------------------------------------------------------------------
-// Pinned stickers (HTML so the text stays crisp and >= 12px)
+// Links
 // ---------------------------------------------------------------------------
-function PinHead({ delay }: { delay: number }) {
+const linkBase =
+  "landing-label inline-flex w-fit items-center gap-2 border-b border-night pb-[3px] text-[11px] font-semibold tracking-[0.14em] text-night transition-colors duration-150 [@media(hover:hover)]:hover:border-vermilion [@media(hover:hover)]:hover:text-vermilion";
+
+function RecordLink() {
   return (
-    <span
-      aria-hidden="true"
-      className="absolute -top-2 left-1/2 z-10 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-night bg-vermilion"
-    >
-      <motion.span
-        className="absolute left-[2px] top-[2px] block h-1 w-1 rounded-full bg-cream"
-        animate={{ opacity: [0, 0.95, 0] }}
-        transition={{ duration: 2.4, delay, repeat: Infinity, repeatDelay: 5, ease: "easeInOut" }}
-      />
-    </span>
+    <a href={RESUME_URL} download className={linkBase}>
+      {COPY.resumeLink}
+      <svg aria-hidden="true" viewBox="0 0 14 10" className="h-[9px] w-[13px]" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M1 5h11M8.5 1.5 12 5 8.5 8.5" />
+      </svg>
+    </a>
   );
 }
 
-function Sticker({ id }: { id: string }) {
-  const shell = "border-2 border-night bg-cream shadow-[3px_3px_0_#252222]";
-  switch (id) {
-    case "dehradun":
-      return (
-        <span className={`flex items-center gap-1.5 rounded-md ${shell} px-2.5 py-2`}>
-          <svg aria-hidden="true" viewBox="0 0 20 24" className="h-4 w-4 shrink-0">
-            <path d="M10 22 Q2 13 2 8.5 A8 8 0 0 1 18 8.5 Q18 13 10 22 Z" fill={ACC} stroke={INK} strokeWidth="1.8" />
-            <circle cx="10" cy="8.5" r="2.6" fill="#F7F7EF" stroke={INK} strokeWidth="1.5" />
-          </svg>
-          <span className="font-serif text-[14px] font-semibold leading-none">{COPY.stickerTag}</span>
-        </span>
-      );
-    case "languages":
-      return (
-        <span className="relative block h-[3.4rem] w-full">
-          <span className={`absolute left-0 top-0 rounded-[14px_14px_14px_3px] ${shell} px-3 py-1.5 font-serif text-[14px] font-semibold leading-none`}>
-            {COPY.stickerEn}
-          </span>
-          <span className="absolute bottom-0 right-0 rotate-2 rounded-[14px_14px_3px_14px] border-2 border-night bg-vermilion px-3 py-1.5 font-serif text-[15px] font-semibold leading-none text-cream shadow-[3px_3px_0_#252222]">
-            {COPY.stickerHi}
-          </span>
-        </span>
-      );
-    case "travel":
-      return (
-        <span className={`flex items-stretch rounded-md ${shell}`}>
-          <span className="flex flex-1 items-center gap-1.5 px-2.5 py-2">
-            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0">
-              <path d="M2 14 L21 6 Q23 5.5 22.5 7.5 L14 19 L12 14 Z M12 14 L8 20" fill={ACC} stroke={INK} strokeWidth="1.6" strokeLinejoin="round" />
-            </svg>
-            <span className="landing-label text-[12px] font-bold uppercase leading-tight tracking-wide">{COPY.stickerPass}</span>
-          </span>
-          <span aria-hidden="true" className="flex w-7 items-center justify-center gap-[2px] border-l-2 border-dashed border-night px-1">
-            {[8, 12, 8, 14, 10].map((h, i) => (
-              <span key={i} className="block w-[2px] bg-night" style={{ height: h + 6 }} />
-            ))}
-          </span>
-        </span>
-      );
-    case "wince":
-      return (
-        <span
-          className="relative block aspect-square bg-vermilion p-2 shadow-[3px_3px_0_#252222]"
-          style={{ border: `2px solid ${INK}`, clipPath: "polygon(0 0,100% 0,100% 74%,74% 100%,0 100%)" }}
-        >
-          <span className="block font-serif text-[15px] font-semibold italic leading-tight text-cream">{COPY.stickerSticky}</span>
-          <svg aria-hidden="true" viewBox="0 0 60 12" className="mt-1 block w-3/4">
-            <path d="M2 6 Q8 0 14 6 T26 6 T38 6 T50 6" fill="none" stroke="#F7F7EF" strokeWidth="2.4" strokeLinecap="round" />
-          </svg>
-        </span>
-      );
-    default:
-      return (
-        <svg aria-hidden="true" viewBox="0 0 100 100" className="block h-auto w-full overflow-visible drop-shadow-[3px_3px_0_#252222]">
-          <path
-            d="M 50 6 L 62 36 L 94 38 L 69 58 L 78 90 L 50 72 L 22 90 L 31 58 L 6 38 L 38 36 Z"
-            fill={GOLD}
-            stroke={INK}
-            strokeWidth="3.4"
-            strokeLinejoin="round"
-          />
-          <path d="M 38 36 L 50 18" stroke="#F7F7EF" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
-        </svg>
-      );
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Note card body (shared by desktop card and mobile inline note)
-// ---------------------------------------------------------------------------
-function ResumeActions() {
-  const link =
-    "landing-label text-[13px] underline decoration-night/40 underline-offset-4 transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vermilion [@media(hover:hover)]:hover:text-vermilion [@media(hover:hover)]:hover:decoration-vermilion";
+function ContactRow() {
+  const cls = `landing-label text-[11px] font-medium tracking-[0.14em] ${GREY1} transition-colors duration-150 [@media(hover:hover)]:hover:text-night`;
   return (
-    <div className="mt-4 flex flex-col gap-3">
-      <a
-        href={RESUME_URL}
-        download
-        className="landing-label inline-flex w-fit items-center rounded-full border-2 border-night bg-vermilion px-5 py-2.5 text-[13px] font-bold text-cream shadow-[3px_3px_0_#252222] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vermilion [@media(hover:hover)]:hover:bg-night"
-      >
-        {COPY.download}
+    <div className="flex flex-wrap gap-x-6 gap-y-2">
+      <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={cls}>
+        {COPY.linkedin}
       </a>
-      <div className="flex flex-wrap gap-x-4 gap-y-1">
-        <Link href="/about" className={link}>
-          {COPY.readStory}
-        </Link>
-        <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={link}>
-          {COPY.linkedin}
-        </a>
-        <a href={EMAIL_URL} className={link}>
-          {COPY.email}
-        </a>
-      </div>
+      <a href={EMAIL_URL} className={cls}>
+        {COPY.email}
+      </a>
     </div>
   );
 }
 
-function NoteBody({ item, onClose, tilt }: { item: NoteCopy; onClose: () => void; tilt: number }) {
+// ---------------------------------------------------------------------------
+// Note body (desktop caption column + mobile inline)
+// ---------------------------------------------------------------------------
+function NoteMargin({ text }: { text: string }) {
   return (
-    <div
-      className="relative rounded-[6px] border-2 border-night bg-cream p-5 pt-6 text-night shadow-[6px_6px_0_#252222]"
-      style={{ transform: `rotate(${tilt}deg)` }}
-    >
-      <PinHead delay={0} />
-      <button
-        type="button"
-        onClick={onClose}
-        aria-label={COPY.close}
-        className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full border-2 border-night bg-cream transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vermilion [@media(hover:hover)]:hover:bg-vermilion [@media(hover:hover)]:hover:text-cream"
-      >
-        <svg aria-hidden="true" viewBox="0 0 12 12" className="h-3 w-3">
-          <path d="M2 2 L10 10 M10 2 L2 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        </svg>
-      </button>
-      <p className="landing-label pr-9 text-[12px] font-bold uppercase tracking-[0.14em] text-vermilion">{item.label}</p>
-      <h3 className="mt-2 font-serif text-[20px] font-semibold leading-snug md:text-[22px]">{item.headline}</h3>
-      <p className="mt-2.5 text-[14px] leading-relaxed text-night/80">{item.body}</p>
-      <p className="mt-3 -rotate-1 font-serif text-[15px] italic text-vermilion">
-        <span aria-hidden="true">~ </span>
-        {item.micro}
-      </p>
-      {item.id === "resume" && <ResumeActions />}
+    <p className={`mt-5 flex items-baseline gap-3 font-serif text-[15px] italic leading-snug ${GREY1}`}>
+      <span aria-hidden="true" className="relative top-[-4px] block h-px w-3 shrink-0 bg-[#B9B5AC]" />
+      {text}
+    </p>
+  );
+}
+
+function NoteBody({ item, mobile }: { item: NoteCopy; mobile?: boolean }) {
+  return (
+    <div>
+      {!mobile && <p className={`font-serif text-[15px] italic leading-snug ${GREY1}`}>{item.caption}</p>}
+      <p className="landing-label mt-3 text-[10.5px] font-semibold tracking-[0.14em] text-vermilion">{item.label}</p>
+      <h3 className="mt-2.5 font-serif text-[22px] font-normal leading-[1.25] tracking-[-0.01em] text-night md:text-[24px]">
+        {item.headline}
+      </h3>
+      <p className={`mt-3 font-serif text-[16px] leading-[1.7] ${GREY1}`}>{item.body}</p>
+      <NoteMargin text={item.margin} />
+      {item.id === "resume" && (
+        <div className="mt-6 flex flex-col gap-4">
+          <RecordLink />
+          <ContactRow />
+        </div>
+      )}
     </div>
   );
 }
@@ -337,29 +224,18 @@ function NoteBody({ item, onClose, tilt }: { item: NoteCopy; onClose: () => void
 export default function AboutRoute() {
   const reduced = !!useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
-  const sceneRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(sceneRef, { once: true, amount: 0.35 });
 
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [hoverId, setHoverId] = useState<string | null>(null);
   const [opened, setOpened] = useState<string[]>([]);
-  const [acted, setActed] = useState(false);
-  const [pulse, setPulse] = useState(false);
-  const actedRef = useRef(false);
-  const pulsedRef = useRef(false);
+  const [everSelected, setEverSelected] = useState(false);
 
-  const items = COPY.items;
-  const openItem = items.find((it) => it.id === openId) ?? null;
-  const nonResumeOpened = opened.filter((id) => id !== "resume").length;
-  const allNine = nonResumeOpened >= TOTAL - 1;
+  const selected = ITEMS.find((it) => it.id === selectedId) ?? null;
+  const allOpened = opened.length >= ITEMS.length;
 
-  const markActed = useCallback(() => {
-    if (actedRef.current) return;
-    actedRef.current = true;
-    setActed(true);
-  }, []);
-
-  const openNote = useCallback((id: string) => {
-    setOpenId(id);
+  const select = useCallback((id: string) => {
+    setEverSelected(true);
+    setSelectedId((prev) => (prev === id ? null : id));
     setOpened((prev) => (prev.includes(id) ? prev : [...prev, id]));
   }, []);
 
@@ -370,62 +246,38 @@ export default function AboutRoute() {
     });
   }, []);
 
-  const closeNote = useCallback(
+  const clear = useCallback(
     (refocus: boolean) => {
-      if (refocus && openId) {
-        const id = openId;
+      if (refocus && selectedId) {
+        const id = selectedId;
         requestAnimationFrame(() => focusItem(id));
       }
-      setOpenId(null);
+      setSelectedId(null);
     },
-    [focusItem, openId],
+    [focusItem, selectedId],
   );
 
-  const toggle = (id: string) => {
-    markActed();
-    if (openId === id) closeNote(false);
-    else openNote(id);
-  };
-
-  // Esc closes.
+  // Esc returns to the default state.
   useEffect(() => {
-    if (!openId) return;
+    if (!selectedId) return;
     const onKey = (e: globalThis.KeyboardEvent) => {
-      if (e.key === "Escape") closeNote(true);
+      if (e.key === "Escape") clear(true);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [openId, closeNote]);
+  }, [selectedId, clear]);
 
-  // Any user input cancels the idle auto-open.
+  // Mobile: keep the expanded note in view.
   useEffect(() => {
-    const onInput = () => markActed();
-    window.addEventListener("pointerdown", onInput);
-    window.addEventListener("keydown", onInput);
-    return () => {
-      window.removeEventListener("pointerdown", onInput);
-      window.removeEventListener("keydown", onInput);
-    };
-  }, [markActed]);
-
-  // After 1.8s of nothing, open the notebook once (desktop scene only: the
-  // scene is display:none on mobile so it never reports in view there).
-  useEffect(() => {
-    if (!inView || reduced || acted) return;
+    if (!selectedId) return;
     const t = window.setTimeout(() => {
-      if (!actedRef.current) openNote(AUTO_OPEN_ID);
-    }, AUTO_OPEN_MS);
+      const el = rootRef.current?.querySelector<HTMLElement>(`[data-mnote="${selectedId}"]`);
+      if (el && el.offsetParent !== null) el.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
+    }, 80);
     return () => window.clearTimeout(t);
-  }, [inView, reduced, acted, openNote]);
+  }, [selectedId, reduced]);
 
-  // Nine non-résumé notes read: pulse the folder once.
-  useEffect(() => {
-    if (allNine && !pulsedRef.current) {
-      pulsedRef.current = true;
-      setPulse(true);
-    }
-  }, [allNine]);
-
+  // Arrow keys move between objects in numerical order.
   const onArrowKeys = (e: KeyboardEvent<HTMLDivElement>) => {
     const keys = ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"];
     if (!keys.includes(e.key)) return;
@@ -441,236 +293,185 @@ export default function AboutRoute() {
     all[(idx + dir + all.length) % all.length]?.focus();
   };
 
-  const onSceneClick = (e: MouseEvent<HTMLDivElement>) => {
-    if (!openId) return;
-    if ((e.target as HTMLElement).closest("button,a,[data-note]")) return;
-    closeNote(false);
+  const plateCommon = {
+    selectedId,
+    hoverId,
+    onHover: setHoverId,
+    onSelect: select,
+    everSelected,
+    reduced,
+    labels: LABELS,
+    ariaLabel: COPY.portraitAlt,
+    titleBlock: COPY.titleBlock,
   };
 
-  const hintText = allNine
-    ? COPY.caption
-    : !acted && inView && opened.length === 0
-      ? COPY.hint2
-      : COPY.hint1;
-
-  // ---- desktop card placement ----
-  const slot = openId ? LAYOUT[openId] : null;
-  const cardLeft = slot ? (slot.x < 50 ? 57 : 9) : 9;
-  const originX = slot ? clamp(((slot.x - cardLeft) / CARD_W) * 100, -30, 130) : 50;
-  const originY = slot ? clamp(((slot.y - CARD_TOP) / CARD_H_EST) * 100, -30, 140) : 50;
-
-  const renderResumeRing = (id: string) =>
-    id === "resume" && pulse && !reduced ? (
-      <motion.span
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-2 rounded-[14px] border-[3px] border-vermilion"
-        initial={{ opacity: 0.9, scale: 0.96 }}
-        animate={{ opacity: 0, scale: 1.2 }}
-        transition={{ duration: 0.9, ease: EASE }}
-      />
-    ) : null;
-
-  let pinIndex = 0;
-  let deskIndex = 0;
+  const fadeIn = {
+    initial: { opacity: 0, y: reduced ? 0 : 6 },
+    animate: { opacity: 1, y: 0, transition: { duration: reduced ? 0.12 : 0.32, delay: reduced ? 0 : 0.06, ease: EASE } },
+    exit: { opacity: 0, transition: { duration: reduced ? 0.12 : 0.14, ease: EASE } },
+  };
 
   return (
     <ThemeSection theme="light" id="about" label="About" className="px-5 py-20 md:px-10 md:py-28">
       <div ref={rootRef} onKeyDown={onArrowKeys} className="mx-auto max-w-[1180px]">
         {/* header */}
         <header className="max-w-[720px]">
-          <p className="landing-label text-[13px] font-bold uppercase tracking-[0.18em] text-vermilion">{COPY.eyebrow}</p>
-          <h2 className="mt-3 font-serif text-[clamp(30px,4.6vw,56px)] font-semibold leading-[1.06] tracking-tight">
+          <p className={`landing-label text-[12px] font-semibold tracking-[0.18em] ${GREY1}`}>{COPY.eyebrow}</p>
+          <h2 className="mt-3 font-serif text-[clamp(30px,4.6vw,56px)] font-normal leading-[1.06] tracking-tight">
             {COPY.headline}
           </h2>
-          <p className="mt-4 max-w-[560px] text-[16px] leading-relaxed text-night/75 md:text-[17px]">{COPY.intro}</p>
         </header>
 
-        {/* ===================== DESKTOP SCENE ===================== */}
-        <div
-          ref={sceneRef}
-          onClick={onSceneClick}
-          onPointerMove={markActed}
-          className="relative mt-10 hidden aspect-[16/9] w-full overflow-hidden rounded-[18px] border-2 border-night bg-cream shadow-[8px_8px_0_#252222] md:block"
-        >
-          <SceneBackdrop blink={!reduced} />
-          <span className="sr-only">{COPY.portraitAlt}</span>
+        {/* ===================== DESKTOP: plate + caption column ===================== */}
+        <div className="mt-10 hidden lg:grid lg:grid-cols-[1fr_312px]">
+          <Plate variant="desktop" {...plateCommon} />
 
-          {items.map((it) => {
-            const s = LAYOUT[it.id];
-            const isPin = s.kind === "pin";
-            const idx = isPin ? pinIndex++ : deskIndex++;
-            const isOpen = openId === it.id;
-            return (
-              <motion.div
-                key={it.id}
-                className="absolute"
-                style={{ left: `${s.x}%`, top: `${s.y}%`, width: `${s.w}%`, x: "-50%", y: "-50%" }}
-              >
-                <motion.div
-                  custom={idx}
-                  variants={isPin ? pinVariants : deskVariants}
-                  initial={reduced ? "show" : "hidden"}
-                  animate={inView || reduced ? "show" : "hidden"}
-                >
-                  <motion.button
-                    type="button"
-                    data-item={it.id}
-                    aria-expanded={isOpen}
-                    aria-controls="desk-note"
-                    aria-label={`${it.label}, ${it.object}`}
-                    onClick={() => toggle(it.id)}
-                    whileHover={
-                      reduced
-                        ? undefined
-                        : isPin
-                          ? { rotate: [0, -3, 3, -1.5, 0], transition: { duration: 0.45 } }
-                          : { y: -4, transition: { duration: 0.22 } }
-                    }
-                    className="group relative block w-full rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vermilion"
-                  >
-                    {isPin && <PinHead delay={0.6 + idx * 0.7} />}
-                    {isPin ? (
-                      <span className="block" style={{ transform: `rotate(${s.rot}deg)` }}>
-                        <Sticker id={it.id} />
+          <aside className={`flex flex-col border-l ${RULE} pl-8`}>
+            {/* selected note / default state */}
+            <div aria-live="polite" className="relative min-h-[330px]">
+              <AnimatePresence mode="wait" initial={false}>
+                {selected ? (
+                  <motion.div key={selected.id} {...fadeIn}>
+                    <div className="flex items-start justify-between">
+                      <span className="font-serif text-[72px] font-light leading-none text-night" aria-hidden="true">
+                        {selected.numeral}
                       </span>
-                    ) : (
-                      <ItemArt id={it.id} idle={!reduced && inView} />
-                    )}
-                    {renderResumeRing(it.id)}
-                    <span
-                      aria-hidden="true"
-                      className={`landing-label pointer-events-none absolute left-1/2 top-full z-20 mt-1.5 -translate-x-1/2 whitespace-nowrap rounded bg-night px-2 py-0.5 text-[12px] font-bold text-cream opacity-0 transition-opacity duration-150 group-focus-visible:opacity-100 [@media(hover:hover)]:group-hover:opacity-100 ${isOpen ? "!opacity-0" : ""}`}
-                    >
-                      {it.label}
-                    </span>
-                  </motion.button>
-                </motion.div>
-              </motion.div>
-            );
-          })}
+                      <button
+                        type="button"
+                        onClick={() => clear(true)}
+                        className={`landing-label mt-1 text-[11px] font-medium tracking-[0.14em] ${GREY1} underline decoration-[#B9B5AC] underline-offset-4 transition-colors duration-150 [@media(hover:hover)]:hover:text-night`}
+                      >
+                        {COPY.indexLink}
+                      </button>
+                    </div>
+                    <div className="mt-3 h-px w-full bg-night" />
+                    <NoteBody item={selected} />
+                  </motion.div>
+                ) : (
+                  <motion.div key="default" {...fadeIn}>
+                    <p className={`font-serif text-[24px] font-normal italic leading-[1.3] tracking-[-0.01em] ${GREY1}`}>
+                      {COPY.intro}
+                    </p>
+                    <div className="mt-8 flex flex-col gap-4">
+                      <RecordLink />
+                      <ContactRow />
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
 
-          {/* note card region (live) */}
-          <div id="desk-note" aria-live="polite" className="pointer-events-none absolute inset-0 z-30">
-            <AnimatePresence mode="wait">
-              {openItem && slot && (
-                <motion.div
-                  key={openItem.id}
-                  data-note
-                  className="pointer-events-auto absolute"
-                  style={{
-                    left: `${cardLeft}%`,
-                    top: `${CARD_TOP}%`,
-                    width: `${CARD_W}%`,
-                    minWidth: 260,
-                    maxWidth: 400,
-                    transformOrigin: `${originX}% ${originY}%`,
-                  }}
-                  initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.8 }}
-                  animate={
-                    reduced
-                      ? { opacity: 1, transition: { duration: 0.15 } }
-                      : { opacity: 1, scale: 1, transition: { type: "spring", duration: 0.45, bounce: 0.2 } }
-                  }
-                  exit={{ opacity: 0, scale: reduced ? 1 : 0.96, transition: { duration: 0.15 } }}
-                >
-                  <NoteBody item={openItem} onClose={() => closeNote(true)} tilt={reduced ? 0 : slot.x < 50 ? 1 : -1} />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+            {/* index, always visible */}
+            <nav aria-label={COPY.indexTitle} className="mt-6">
+              <ol className={`border-b ${RULE60}`}>
+                {ITEMS.map((it) => {
+                  const active = selectedId === it.id;
+                  const hovered = hoverId === it.id;
+                  return (
+                    <li key={it.id} className={`border-t ${RULE60}`}>
+                      <button
+                        type="button"
+                        data-row={it.id}
+                        aria-current={active ? "true" : undefined}
+                        onClick={() => select(it.id)}
+                        onPointerEnter={(e) => {
+                          if (e.pointerType === "mouse") setHoverId(it.id);
+                        }}
+                        onPointerLeave={(e) => {
+                          if (e.pointerType === "mouse") setHoverId(null);
+                        }}
+                        className={`landing-label relative flex h-7 w-full items-center gap-4 text-left text-[11px] font-medium tracking-[0.12em] transition-colors duration-150 ${
+                          active || hovered ? "text-night" : "text-[#6E6A66]/70"
+                        }`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="absolute -left-[17px] top-1/2 block h-3 w-[2px] bg-vermilion"
+                          style={{
+                            opacity: active ? 1 : 0,
+                            transform: `translateY(-50%) scaleY(${active ? 1 : 0.6})`,
+                            transition: "opacity 180ms cubic-bezier(0.25,0.1,0.25,1), transform 180ms cubic-bezier(0.25,0.1,0.25,1)",
+                          }}
+                        />
+                        <span className="w-5 shrink-0">{it.numeral}</span>
+                        <span>{it.index}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
+              <p
+                className={`mt-4 min-h-[22px] font-serif text-[14px] italic ${GREY1} transition-opacity duration-300`}
+                style={{ opacity: allOpened ? 1 : 0 }}
+                aria-hidden={!allOpened}
+              >
+                {COPY.closing}
+              </p>
+            </nav>
+          </aside>
         </div>
 
-        {/* ===================== MOBILE ===================== */}
-        <div className="mt-8 md:hidden">
-          <MobilePortrait blink={!reduced} label={COPY.portraitAlt} />
-          <div aria-live="polite" className="mt-6 grid grid-cols-2 gap-3">
-            {items.map((it, i) => {
-              const isOpen = openId === it.id;
-              const rowEnd = i % 2 === 1 || i === items.length - 1;
-              const rowStart = i - (i % 2);
-              const openIdx = openId ? items.findIndex((x) => x.id === openId) : -1;
-              const noteInRow = openItem && openIdx >= rowStart && openIdx <= i && rowEnd;
+        {/* ===================== MOBILE: cropped plate + numbered list ===================== */}
+        <div className="mt-8 lg:hidden">
+          <Plate variant="mobile" {...plateCommon} />
+
+          <ul className={`mt-6 border-b ${RULE}`}>
+            {ITEMS.map((it) => {
+              const open = selectedId === it.id;
               return (
-                <div key={it.id} className="contents">
+                <li key={it.id} className={`border-t ${RULE}`}>
                   <button
                     type="button"
-                    data-item={it.id}
-                    aria-expanded={isOpen}
-                    aria-controls="tile-note"
-                    onClick={() => toggle(it.id)}
-                    className={`relative flex min-h-[72px] items-center gap-3 rounded-[10px] border-2 border-night p-3 text-left transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vermilion ${
-                      isOpen ? "bg-vermilion/10 shadow-[3px_3px_0_#E4572E]" : "bg-cream shadow-[3px_3px_0_#252222]"
-                    }`}
+                    data-row={it.id}
+                    aria-expanded={open}
+                    onClick={() => select(it.id)}
+                    className="relative flex min-h-[48px] w-full items-center gap-4 text-left"
                   >
-                    <span className="block w-12 shrink-0">
-                      <ItemArt id={it.id} />
+                    <span
+                      aria-hidden="true"
+                      className="absolute -left-3 top-1/2 block h-3 w-[2px] bg-vermilion"
+                      style={{ opacity: open ? 1 : 0, transform: "translateY(-50%)", transition: "opacity 180ms ease" }}
+                    />
+                    <span className={`landing-label w-6 shrink-0 text-[10.5px] font-semibold tracking-[0.14em] ${open ? "text-vermilion" : "text-night"}`}>
+                      {it.numeral}
                     </span>
-                    <span className="landing-label text-[13px] font-bold leading-tight">{it.label}</span>
-                    {renderResumeRing(it.id)}
+                    <span className={`landing-label flex-1 text-[11px] font-medium tracking-[0.12em] ${open ? "text-night" : GREY1}`}>
+                      {it.index}
+                    </span>
+                    <svg aria-hidden="true" viewBox="0 0 12 12" className="h-3 w-3 shrink-0 text-night" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round">
+                      <path d="M1.5 6h9" />
+                      {!open && <path d="M6 1.5v9" />}
+                    </svg>
                   </button>
-                  {noteInRow && openItem && (
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={openItem.id}
-                        id="tile-note"
-                        data-note
-                        className="col-span-2"
-                        initial={{ opacity: 0, y: reduced ? 0 : 8 }}
-                        animate={{ opacity: 1, y: 0, transition: { duration: 0.3, ease: EASE } }}
-                        exit={{ opacity: 0, transition: { duration: 0.15 } }}
-                      >
-                        <NoteBody item={openItem} onClose={() => closeNote(true)} tilt={0} />
-                      </motion.div>
+                  <div aria-live="polite">
+                    <AnimatePresence initial={false}>
+                      {open && (
+                        <motion.div
+                          key={it.id}
+                          data-mnote={it.id}
+                          initial={{ opacity: 0, y: reduced ? 0 : 6 }}
+                          animate={{ opacity: 1, y: 0, transition: { duration: reduced ? 0.12 : 0.32, ease: EASE } }}
+                          exit={{ opacity: 0, transition: { duration: reduced ? 0.12 : 0.14, ease: EASE } }}
+                          className="pb-6 pt-1"
+                        >
+                          <NoteBody item={it} mobile />
+                        </motion.div>
+                      )}
                     </AnimatePresence>
-                  )}
-                </div>
+                  </div>
+                </li>
               );
             })}
-          </div>
+          </ul>
+          {allOpened && <p className={`mt-4 font-serif text-[14px] italic ${GREY1}`}>{COPY.closing}</p>}
         </div>
 
-        {/* counter + hint / caption */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-          <p className="landing-label text-[12px] font-bold uppercase tracking-[0.14em] text-night/70">
-            {COPY.counter(opened.length)}
-          </p>
-          <p role="status" className={`font-serif text-[15px] italic ${allNine ? "text-vermilion" : "text-night/60"}`}>
-            {hintText}
-          </p>
-        </div>
-
-        {/* always-visible download + links */}
-        <div className="mt-8 flex flex-col gap-4 border-t-2 border-night/15 pt-6 sm:flex-row sm:items-center sm:gap-8">
-          <a
-            href={RESUME_URL}
-            download
-            className="landing-label inline-flex w-fit items-center rounded-full border-2 border-night bg-vermilion px-6 py-3 text-[14px] font-bold text-cream shadow-[4px_4px_0_#252222] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vermilion [@media(hover:hover)]:hover:bg-night"
-          >
-            {COPY.download}
-          </a>
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
-            {[
-              { label: COPY.readStory, href: "/about", internal: true },
-              { label: COPY.linkedin, href: LINKEDIN_URL, internal: false },
-              { label: COPY.email, href: EMAIL_URL, internal: false },
-            ].map((l) => {
-              const cls =
-                "landing-label text-[14px] font-bold underline decoration-night/40 underline-offset-4 transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vermilion [@media(hover:hover)]:hover:text-vermilion [@media(hover:hover)]:hover:decoration-vermilion";
-              return l.internal ? (
-                <Link key={l.label} href={l.href} className={cls}>
-                  {l.label}
-                </Link>
-              ) : (
-                <a
-                  key={l.label}
-                  href={l.href}
-                  className={cls}
-                  {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                >
-                  {l.label}
-                </a>
-              );
-            })}
+        {/* section note + always-visible record link */}
+        <div className={`mt-10 flex flex-col gap-5 border-t ${RULE} pt-6 sm:flex-row sm:items-center sm:justify-between`}>
+          <p className={`max-w-[520px] font-serif text-[14px] italic leading-relaxed ${GREY1}`}>{COPY.sectionNote}</p>
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+            <RecordLink />
+            <ContactRow />
           </div>
         </div>
       </div>
