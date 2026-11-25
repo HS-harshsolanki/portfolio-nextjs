@@ -1,54 +1,125 @@
 // What is "inside" each train car on the landing page. Everything here comes
 // from work already on the site (skills.ts, the case studies, the experience
 // list); nothing is new.
+export interface CarSkill {
+  text: string;
+  /** one line on where/how this was used, grounded in the experience and project data */
+  proof?: string;
+}
 export interface CarSkills {
   tagline: string;
-  items: string[];
+  items: CarSkill[];
 }
 
 export const TRAIN_SKILLS: Record<string, CarSkills> = {
   "DESIGN LEADERSHIP": {
     tagline: "Where design stops delivering screens and starts shaping the roadmap.",
-    items: ["Roadmap co-authorship", "Success metrics with PMs", "Scope before engineering starts", "Mentoring designers", "Cross-team alignment"],
+    items: [
+      { text: "Roadmap co-authorship", proof: "OneFleet at bp: design moved from delivery into roadmap co-authorship." },
+      { text: "Success metrics with PMs", proof: "OneFleet at bp: success metrics defined alongside PMs, before build." },
+      { text: "Scope before engineering starts", proof: "OneFleet at bp: scope shaped before engineering began, when trade-offs cost least." },
+      { text: "Mentoring designers" },
+      { text: "Cross-team alignment", proof: "At NICE: one interaction model agreed across teams before any screen design." },
+    ],
   },
   "ENTERPRISE PRODUCTS": {
     tagline: "Software with a lot of users, a lot of rules and real consequences.",
-    items: ["BFSI platforms", "Fintech", "SaaS", "Contact-centre software", "Fleet portals"],
+    items: [
+      { text: "BFSI platforms", proof: "At FIS: commercial loan origination for global banking clients." },
+      { text: "Public-sector services", proof: "At Cognizant: Singapore Government work, a top-3 digital initiative." },
+      { text: "Field-engineer tooling", proof: "At Infosys: designed for 10K+ field engineers on the KONE account." },
+      { text: "Contact-centre software", proof: "At NICE CXone: agent desktop, workforce management, QA and analytics." },
+      { text: "Fleet portals", proof: "At bp: OneFleet serves 500K+ commercial customers across six EU markets." },
+    ],
   },
   "PAYMENTS & INVOICING": {
     tagline: "Money moves. The interface shouldn't wobble.",
-    items: ["Fuel cards", "EU payments", "Invoicing", "Restriction profiles", "Pricing and fees"],
+    items: [
+      { text: "Fuel cards", proof: "At bp: fuel card management on OneFleet, across six EU markets." },
+      { text: "EU payments", proof: "At bp: led designers across payments, cards, pricing and invoicing." },
+      { text: "Invoicing", proof: "At bp: invoices reconciled against VAT rules that vary by market." },
+      { text: "Restriction profiles", proof: "At bp: write a rule once, assign it to one card or many." },
+      { text: "Pricing and fees", proof: "At bp: pricing was one of four verticals under one design team." },
+    ],
   },
   "FLEET SYSTEMS": {
     tagline: "Many vehicles, many drivers, one calm screen.",
-    items: ["OneFleet portal", "Fleet manager app", "Transactions", "Hierarchy and access", "Search that tells the truth"],
+    items: [
+      { text: "OneFleet portal", proof: "At bp: Design Lead across four verticals, ~12M transactions a month." },
+      { text: "Fleet manager app", proof: "At bp ANZ: mobile-first app, after seven SME fleet manager interviews." },
+      { text: "Transactions", proof: "Fleet Manager app: browse, filter by date, type and driver, open any transaction." },
+      { text: "Hierarchy and access", proof: "Restriction profiles at bp: rules flow down the hierarchy; exceptions stay labelled." },
+      { text: "Search that tells the truth", proof: "Search at bp: a private match shows it exists and reveals nothing else." },
+    ],
   },
   "DESIGN SYSTEMS": {
     tagline: "One set of rules the whole portfolio can lean on.",
-    items: ["bpCore", "Design tokens", "Governance model", "Component libraries", "Variable fonts and auto layout"],
+    items: [
+      { text: "bpCore", proof: "bpCore: architected from first principles, adopted across web and mobile." },
+      { text: "Design tokens", proof: "bpCore: tokens named by purpose, so one change propagates everywhere." },
+      { text: "Governance model", proof: "bpCore: teams propose and ship components without a central bottleneck." },
+      { text: "Component libraries", proof: "At NICE: a governed component library tripled team capacity, no extra headcount." },
+      { text: "Variable fonts and auto layout" },
+    ],
   },
   "SERVICE DESIGN": {
     tagline: "The screen is only the last stretch of the service.",
-    items: ["Journey mapping", "Service blueprints", "Information architecture", "Competitor research", "Pain-point synthesis"],
+    items: [
+      { text: "Journey mapping", proof: "Fleet Manager app: mapped the micro and small fleet journey across five phases." },
+      { text: "Service blueprints", proof: "Restriction profiles at bp: a blueprint from decision to card sync." },
+      { text: "Information architecture", proof: "At FIS: workflows resequenced around underwriter decisions, not the regulatory checklist." },
+      { text: "Competitor research", proof: "At bp ANZ: three competing fuel-card apps reviewed; none combined rewards, control, simplicity." },
+      { text: "Pain-point synthesis", proof: "Fleet Manager app: four friction themes distilled from the portal and interviews." },
+    ],
   },
   "COMPLIANCE UX": {
     tagline: "For when “close enough” isn't allowed.",
-    items: ["Regulatory workflows", "Progressive disclosure", "Audit trails", "Error-proofing", "Commercial loan origination"],
+    items: [
+      { text: "Regulatory workflows", proof: "At FIS: every field and audit requirement kept; zero compliance errors post-launch." },
+      { text: "Progressive disclosure", proof: "At FIS: each step surfaces only what the decision needs." },
+      { text: "Audit trails", proof: "Restriction profiles at bp: rule source labels and an audit trail page." },
+      { text: "Error-proofing", proof: "Restriction profiles at bp: current, new and effective rules, clashes marked." },
+      { text: "Commercial loan origination", proof: "At FIS: redesigned 40-step origination workflows for global banks." },
+    ],
   },
   "USER RESEARCH": {
     tagline: "Watching beats asking.",
-    items: ["Contextual inquiry", "Usability testing", "Interview synthesis", "Six-market research in Europe", "Customer feedback loops"],
+    items: [
+      { text: "Contextual inquiry", proof: "At NICE: observed agents on live calls, not in labs." },
+      { text: "Usability testing", proof: "At FIS: tested throughout with practising loan officers, not proxies." },
+      { text: "Interview synthesis", proof: "At bp ANZ: seven SME fleet managers described the same four needs." },
+      { text: "Six-market research in Europe", proof: "At bp: contextual inquiry with fleet managers across six European markets." },
+      { text: "Customer feedback loops", proof: "At bp: annual customer survey themes backed the restriction profiles work." },
+    ],
   },
   STAKEHOLDERS: {
     tagline: "Decisions land when everyone can see the trade-off.",
-    items: ["Product and engineering partnership", "Executive storytelling", "Decision records", "Trade-off framing", "Commercial alignment"],
+    items: [
+      { text: "Product and engineering partnership", proof: "bpCore: designers and two engineers; handoff friction down 60%." },
+      { text: "Executive storytelling" },
+      { text: "Decision records" },
+      { text: "Trade-off framing", proof: "Search and restriction profiles at bp: each decision names its cost." },
+      { text: "Commercial alignment", proof: "At bp: the $7M+ attribution method was agreed with product and commercial first." },
+    ],
   },
   "DESIGN ENGINEERING": {
     tagline: "Close enough to the code to argue about edge cases.",
-    items: ["Figma variables", "Prototyping in code", "Token pipelines", "Developer hand-off", "Accessibility checks"],
+    items: [
+      { text: "Figma variables" },
+      { text: "Prototyping in code", proof: "At bp: search and restriction profiles built as interactive prototypes." },
+      { text: "Token pipelines", proof: "bpCore: one token source drives both Figma and code." },
+      { text: "Developer hand-off", proof: "bpCore: handoff friction down 60%, measured in fewer spec clarification cycles." },
+      { text: "Accessibility checks", proof: "Search at bp: keyboard model for the grouped panel follows W3C APG." },
+    ],
   },
   "AI-ASSISTED DESIGN": {
     tagline: "A faster pencil, not a replacement for judgement.",
-    items: ["Prototyping with prompts", "Research synthesis", "Content drafts", "Design QA", "Workflow automation"],
+    items: [
+      { text: "Prototyping with prompts" },
+      { text: "Research synthesis" },
+      { text: "Content drafts" },
+      { text: "Design QA" },
+      { text: "Workflow automation" },
+    ],
   },
 };
