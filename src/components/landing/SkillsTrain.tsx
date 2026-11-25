@@ -125,16 +125,17 @@ export default function SkillsTrain() {
     return () => window.removeEventListener("resize", m);
   }, []);
 
-  // Rolls in from the right and stops with the last crate in view (like the reference),
-  // leaving the rest of the pinned scroll for the creature to rise and be played with.
-  const travel = dims.tw + dims.vw * 0.16;
+  // The reading point sits at the screen centre. The train rolls in from the right and
+  // stops with the LAST car (the crate) centred on it, whatever the screen width, so the
+  // final car always opens and the creature has room to rise.
+  const cw = dims.tw / CARS.length;
+  const focusX = dims.vw * 0.5;
+  const travel = dims.vw + dims.tw - cw * 0.5 - focusX;
   const x = useTransform(progress, [0.1, 0.78], [0, -travel]);
   const reveal = useTransform(progress, [0.7, 0.82], [0, 1]);
   const spin = useTransform(x, (v) => v / 0.262); // wheel radius ≈ 15 → degrees
 
-  // The "reading point": whichever car crosses it opens, with its sub-skills flying out of it.
-  const cw = dims.tw / CARS.length;
-  const focusX = dims.vw * 0.55;
+  // Whichever car crosses the reading point opens, with its sub-skills flying out of it.
   const lastIdx = useRef<number | null>(null);
   useMotionValueEvent(x, "change", (xv) => {
     const pos = (focusX - dims.vw - xv) / cw;
