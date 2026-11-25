@@ -4,14 +4,15 @@ import { useRef } from "react";
 import {
   motion,
   useReducedMotion,
-  useScroll,
   useTransform,
   type MotionValue,
 } from "framer-motion";
+import { useSceneProgress } from "@/hooks/useSceneProgress";
 import ThemeSection from "./ThemeSection";
 
-// Each item is scrubbed by scroll (its icon draws as the row passes through the
-// viewport, like a playhead), then keeps a slow idle loop so the page feels alive.
+// A pinned "slot list": the six things I'm brought in for are set huge. As you
+// scroll (or click a line) one lights up, its drawing is inked in large on the
+// right and keeps moving, and its one-line story appears underneath.
 type Idle = { x?: number[]; y?: number[]; rotate?: number[] };
 
 const ITEMS: { title: string; body: string; paths: string[]; idle: Idle[] }[] = [
@@ -56,97 +57,166 @@ const ITEMS: { title: string; body: string; paths: string[]; idle: Idle[] }[] = 
   },
 ];
 
-function DrawPath({
+const N = ITEMS.length;
+const E = 0.0001;
+
+function Line({ i, p, onPick }: { i: number; p: MotionValue<number>; onPick: (i: number) => void }) {
+  const a = i / N;
+  const b = (i + 1) / N;
+  const opacity = useTransform(
+    p,
+    [Math.max(0, a - 0.03), a + E * 2 > 0 ? Math.max(a + 0.01, E) : 0.01, b - 0.01, b + 0.03],
+    [i === 0 ? 1 : 0.2, 1, 1, i === N - 1 ? 1 : 0.2]
+  );
+  const x = useTransform(p, [Math.max(0, a - 0.03), Math.max(a + 0.01, E), b - 0.01, b + 0.03], [i === 0 ? 28 : 0, 28, 28, i === N - 1 ? 28 : 0]);
+  return (
+    <li>
+      <button
+        type="button"
+        onClick={() => onPick(i)}
+        className="group flex w-full items-baseline gap-4 text-left"
+        aria-label={ITEMS[i].title}
+      >
+        <motion.span style={{ opacity }} className="landing-label w-7 shrink-0 text-vermilion">
+          0{i + 1}
+        </motion.span>
+        <motion.span
+          style={{ opacity, x }}
+          className="block font-serif text-[clamp(30px,5.2vw,78px)] leading-[1.08] tracking-[-0.02em] transition-colors duration-200 [@media(hover:hover)]:group-hover:text-vermilion"
+        >
+          {ITEMS[i].title}
+        </motion.span>
+      </button>
+    </li>
+  );
+}
+
+function BigPath({
   d,
+  k,
   i,
   p,
   idle,
-  still,
 }: {
   d: string;
+  k: number;
   i: number;
   p: MotionValue<number>;
   idle: Idle;
-  still: boolean;
 }) {
-  const pathLength = useTransform(p, [i * 0.1, 0.55 + i * 0.1], [0, 1]);
-  const hasIdle = !still && (idle.x || idle.y || idle.rotate);
+  const a = i / N;
+  const pathLength = useTransform(p, [a, a + (0.55 / N) * (1 + k * 0.15)], [0, 1]);
+  const has = idle.x || idle.y || idle.rotate;
   return (
     <motion.g
-      animate={hasIdle ? { x: idle.x ?? 0, y: idle.y ?? 0, rotate: idle.rotate ?? 0 } : undefined}
-      transition={{ duration: 2.6 + i * 0.35, repeat: Infinity, ease: "easeInOut", delay: 0.4 + i * 0.2 }}
+      animate={has ? { x: idle.x ?? 0, y: idle.y ?? 0, rotate: idle.rotate ?? 0 } : undefined}
+      transition={{ duration: 2.4 + k * 0.35, repeat: Infinity, ease: "easeInOut", delay: 0.3 + k * 0.2 }}
     >
       <motion.path
         d={d}
         stroke="#252222"
-        strokeWidth={1.6}
+        strokeWidth={1.1}
         strokeLinecap="round"
         strokeLinejoin="round"
         fill="none"
-        style={{ pathLength: still ? 1 : pathLength }}
+        style={{ pathLength }}
       />
     </motion.g>
   );
 }
 
-function Thing({ it, still }: { it: (typeof ITEMS)[number]; still: boolean }) {
-  const ref = useRef<HTMLLIElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.95", "start 0.5"] });
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [0, 1]);
-  const y = useTransform(scrollYProgress, [0, 1], [48, 0]);
-  const iconScale = useTransform(scrollYProgress, [0, 1], [0.8, 1]);
-  const iconRotate = useTransform(scrollYProgress, [0, 1], [-12, 0]);
-  const textX = useTransform(scrollYProgress, [0.2, 1], [24, 0]);
+function Stage({ i, p }: { i: number; p: MotionValue<number> }) {
+  const a = i / N;
+  const b = (i + 1) / N;
+  const it = ITEMS[i];
+  const opacity = useTransform(
+    p,
+    [Math.max(0, a - 0.02), Math.max(a + 0.025, E), b - 0.02, b + 0.01],
+    [i === 0 ? 1 : 0, 1, 1, i === N - 1 ? 1 : 0]
+  );
+  const y = useTransform(p, [Math.max(0, a - 0.02), Math.max(a + 0.025, E), b - 0.02, b + 0.01], [i === 0 ? 0 : 30, 0, 0, i === N - 1 ? 0 : -30]);
   return (
-    <motion.li
-      ref={ref}
-      style={still ? undefined : { opacity, y }}
-      className="group flex items-start gap-6"
-    >
-      <motion.svg
-        viewBox="0 0 34 34"
-        width={76}
-        height={76}
-        fill="none"
+    <motion.div style={{ opacity, y }} className="absolute inset-0 flex flex-col items-start justify-center gap-6 md:items-center">
+      <span
         aria-hidden="true"
-        style={still ? undefined : { scale: iconScale, rotate: iconRotate }}
-        className="shrink-0 overflow-visible transition-transform duration-300 ease-out [@media(hover:hover)]:group-hover:scale-110"
+        className="pointer-events-none absolute -right-2 top-1/2 -translate-y-1/2 select-none font-serif text-[clamp(160px,26vw,420px)] leading-none text-transparent opacity-[0.12]"
+        style={{ WebkitTextStroke: "2px #252222" }}
       >
-        {it.paths.map((d, i) => (
-          <DrawPath key={i} d={d} i={i} p={scrollYProgress} idle={it.idle[i] ?? {}} still={still} />
+        0{i + 1}
+      </span>
+      <svg viewBox="0 0 34 34" fill="none" aria-hidden="true" className="relative w-[min(56vw,380px)] overflow-visible">
+        {it.paths.map((d, k) => (
+          <BigPath key={k} d={d} k={k} i={i} p={p} idle={it.idle[k] ?? {}} />
         ))}
         <motion.circle
           cx={30}
           cy={4}
-          r={2}
+          r={1.2}
           fill="#E4572E"
-          animate={still ? undefined : { scale: [1, 1.9, 1], opacity: [1, 0.5, 1] }}
+          animate={{ scale: [1, 2.2, 1], opacity: [1, 0.5, 1] }}
           transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
           style={{ transformBox: "fill-box", transformOrigin: "center" }}
         />
-      </motion.svg>
-      <motion.div style={still ? undefined : { x: textX }}>
-        <h3 className="mb-2 text-[clamp(22px,2.2vw,30px)]">{it.title}</h3>
-        <p className="max-w-[44ch] font-sans text-[15px] leading-relaxed text-night/75">{it.body}</p>
-      </motion.div>
-    </motion.li>
+      </svg>
+      <p className="relative max-w-[30ch] font-sans text-[clamp(16px,1.5vw,20px)] leading-relaxed text-night/80 md:text-center">
+        {it.body}
+      </p>
+    </motion.div>
   );
 }
 
 export default function ThingsIDo() {
-  const still = !!useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const prefers = useReducedMotion();
+  const { progress, reduced } = useSceneProgress(ref, 1);
+
+  const pick = (i: number) => {
+    const el = ref.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const travel = el.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: top + ((i + 0.5) / N) * travel, behavior: prefers ? "auto" : "smooth" });
+  };
+
+  if (prefers || reduced) {
+    return (
+      <ThemeSection theme="light" id="do" label="What I do" className="px-6 py-24">
+        <div className="mx-auto max-w-[1100px]">
+          <p className="landing-label mb-4 text-night/60">What I do</p>
+          <h2 className="mb-12 text-[clamp(30px,4.4vw,60px)]">Call me when it&rsquo;s complicated.</h2>
+          <ul className="grid gap-x-16 gap-y-10 md:grid-cols-2">
+            {ITEMS.map((it) => (
+              <li key={it.title}>
+                <h3 className="mb-2 text-[clamp(24px,2.4vw,32px)]">{it.title}</h3>
+                <p className="max-w-[44ch] font-sans text-[15px] leading-relaxed text-night/75">{it.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </ThemeSection>
+    );
+  }
+
   return (
-    <ThemeSection theme="light" id="do" label="What I do" className="px-6 py-[clamp(80px,12vw,160px)]">
-      <div className="mx-auto max-w-[1100px]">
-        <p className="landing-label mb-4 text-center text-night/60">What I do</p>
-        <h2 className="mx-auto mb-16 max-w-[760px] text-center font-serif text-[clamp(28px,4vw,52px)] [text-wrap:balance]">
-          Call me when it&rsquo;s complicated.
-        </h2>
-        <ul className="grid gap-x-16 gap-y-14 md:grid-cols-2">
-          {ITEMS.map((it) => (
-            <Thing key={it.title} it={it} still={still} />
-          ))}
-        </ul>
+    <ThemeSection theme="light" id="do" label="What I do">
+      <div ref={ref} className="relative h-[520svh] md:h-[600svh]">
+        <div className="scene-pin">
+          <p className="landing-label absolute left-0 right-0 top-[11svh] text-center text-night/55">
+            Call me when it&rsquo;s complicated
+          </p>
+          <div className="mx-auto grid h-full max-w-[1280px] grid-rows-[auto_1fr] items-center gap-4 px-6 pb-8 pt-[17svh] md:grid-cols-[1.15fr_1fr] md:grid-rows-none md:gap-10 md:px-12 md:pb-0 md:pt-[8svh]">
+            <ul className="flex flex-col gap-[clamp(6px,1.4vh,18px)]">
+              {ITEMS.map((_, i) => (
+                <Line key={i} i={i} p={progress} onPick={pick} />
+              ))}
+            </ul>
+            <div className="relative h-full min-h-[320px] md:min-h-0">
+              {ITEMS.map((_, i) => (
+                <Stage key={i} i={i} p={progress} />
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </ThemeSection>
   );
