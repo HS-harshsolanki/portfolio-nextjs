@@ -17,6 +17,7 @@ const ramp = (y: number, a: number, b: number) => clamp01((y - a) / Math.max(1, 
 interface Anchors {
   heroPinEnd: number;
   introEnd: number;
+  proofStart: number;
   proofEnd: number;
   workEnd: number;
   vh: number;
@@ -43,6 +44,7 @@ export default function ScrollBackdrop() {
     a.current = {
       heroPinEnd: hero.b - vh,
       introEnd: intro.b,
+      proofStart: proof.t,
       proofEnd: proof.b,
       workEnd: work.b,
       vh,
@@ -72,11 +74,11 @@ export default function ScrollBackdrop() {
     // intro/train: ink → cream across the end of the intro
     const toCream1 = ramp(y, m.introEnd - 1.05 * vh, m.introEnd - 0.2 * vh);
     // before the work wall: cream → ink
-    const toInk2 = ramp(y, m.proofEnd - 0.9 * vh, m.proofEnd - 0.3 * vh);
+    const toInk2 = ramp(y, m.proofStart - 0.8 * vh, m.proofStart + 0.1 * vh);
     // after the work wall: ink → cream
     const toCream2 = ramp(y, m.workEnd - 0.5 * vh, m.workEnd);
     if (y < m.introEnd - 1.05 * vh) return toInk1;
-    if (y < m.proofEnd - 0.9 * vh) return 1 - toCream1;
+    if (y < m.proofStart - 0.8 * vh) return 1 - toCream1;
     if (y < m.workEnd - 0.5 * vh) return toInk2;
     return 1 - toCream2;
   });
