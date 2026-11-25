@@ -162,7 +162,8 @@ export default function SkillsTrain() {
       aria-label={`${c.label}: scroll to this car`}
       aria-current={active === i ? "true" : undefined}
       onClick={() => jump(i)}
-      animate={{ y: active === i ? -14 : 0, opacity: active === null || active === i ? 1 : 0.42 }}
+      animate={{ scale: active === i ? 1.04 : 1, opacity: active === null || active === i ? 1 : 0.42 }}
+      style={{ transformOrigin: "50% 100%" }}
       transition={{ type: "spring", duration: 0.5, bounce: 0.28 }}
       className="block shrink-0 cursor-pointer rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vermilion"
     >

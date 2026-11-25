@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
@@ -13,6 +12,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { leadership } from "@/data/leadership";
+import StepArt from "./art/StepArt";
 import ThemeSection from "./ThemeSection";
 
 // "Decisions made early are cheap" as something you can feel: a cost-of-change
@@ -30,12 +30,6 @@ const STAGES = [
 ];
 const LAST = STAGES.length - 1;
 
-const SHOTS = [
-  { src: "/images/work/fm-requirements.png", w: 1148, h: 1300, alt: "Fleet manager app: requirements from the first research round (design artefact)." },
-  { src: "/images/work/rs-create-products.png", w: 2880, h: 1800, alt: "OneFleet: the product-rules step of creating a restriction profile (prototype screen, sample data)." },
-  { src: "/images/work/sr-journey-grouped.png", w: 2880, h: 1800, alt: "OneFleet search panel with results grouped by entity (prototype screen, sample data)." },
-  { src: "/images/work/rs-list.png", w: 2880, h: 1800, alt: "OneFleet restriction profiles list (prototype screen, sample data)." },
-];
 
 const LATE = [
   { title: "Now it's rework", body: "By build, every change touches design, code and tests. This is where I protect what was already decided." },
@@ -98,7 +92,6 @@ export default function HowILeadScene() {
   const step = STAGES[stage].step;
   const lead = step >= 0 ? leadership[step] : null;
   const late = step < 0 ? LATE[-step - 1] : null;
-  const shot = step >= 0 ? SHOTS[step % SHOTS.length] : null;
   const cur = stage / LAST;
 
   return (
@@ -228,12 +221,12 @@ export default function HowILeadScene() {
                 <p className="landing-label mb-3 text-vermilion">
                   {String(stage + 1).padStart(2, "0")} · {STAGES[stage].name}
                 </p>
-                {lead && shot ? (
+                {lead ? (
                   <>
                     <h3 className="mb-3 text-[clamp(26px,2.8vw,38px)] leading-[1.1]">{lead.title}</h3>
                     <p className="mb-5 max-w-[46ch] font-sans text-[15px] leading-relaxed text-night/75">{lead.body}</p>
-                    <div className="overflow-hidden rounded-[10px] bg-white shadow-[0_30px_50px_-28px_rgba(0,0,0,0.5)]">
-                      <Image src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} sizes="(min-width:768px) 420px, 92vw" className="h-auto max-h-[220px] w-full object-cover object-top" />
+                    <div className="overflow-hidden rounded-[12px] border-2 border-night bg-cream p-2 shadow-[5px_5px_0_#252222]">
+                      <StepArt key={step} step={step as 0 | 1 | 2 | 3} />
                     </div>
                   </>
                 ) : (
