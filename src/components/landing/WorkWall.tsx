@@ -30,6 +30,17 @@ interface Card {
   stat?: { value: string; label: string };
 }
 
+// Each project gets its own mood colour for the blurred backdrop.
+const TINT: Record<string, string> = {
+  "/work/onefleet": "#2f7d4f",
+  "/work/search": "#3f6fb0",
+  "/work/restriction-profiles": "#8a5a2b",
+  "/work/fleet-manager": "#1f8a55",
+  "/work/nice-cxone": "#2a4fb8",
+  "/work/fis": "#b4532a",
+  "/work/bpcore": "#1f8f58",
+};
+
 const SHORT: Record<string, string> = {
   "/work/onefleet": "OneFleet",
   "/work/search": "Search",
@@ -74,7 +85,14 @@ function Backdrop({ c }: { c: Card }) {
           sizes="100vw"
           quality={40}
           className="scale-125 object-cover"
-          style={{ filter: "blur(70px) brightness(0.62) saturate(1.35)" }}
+          style={{ filter: "blur(70px) brightness(0.55) saturate(1.5)" }}
+        />
+        <div className="absolute inset-0 bg-night/45" />
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `radial-gradient(70% 70% at 78% 24%, ${TINT[c.href] ?? "#E4572E"}aa, transparent), radial-gradient(60% 70% at 12% 90%, ${TINT[c.href] ?? "#E4572E"}66, transparent)`,
+          }}
         />
       </div>
     );
@@ -84,7 +102,7 @@ function Backdrop({ c }: { c: Card }) {
       className="absolute inset-0 bg-night"
       style={{
         backgroundImage:
-          "radial-gradient(60% 60% at 72% 28%, rgba(228,87,46,0.38), transparent), radial-gradient(55% 60% at 18% 82%, rgba(247,247,239,0.14), transparent)",
+          `radial-gradient(65% 65% at 76% 26%, ${TINT[c.href] ?? "#E4572E"}b0, transparent), radial-gradient(55% 60% at 16% 86%, ${TINT[c.href] ?? "#E4572E"}55, transparent)`,
       }}
     />
   );
