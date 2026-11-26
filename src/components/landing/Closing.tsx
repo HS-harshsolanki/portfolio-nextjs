@@ -1,46 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import ThemeSection from "./ThemeSection";
-
-// "Thread": the site's own mascot. A one-eyed blob that peeks over the footer.
-// Its pupil follows the cursor with a spring (decorative, so a spring is right).
-function Thread() {
-  const reduced = useReducedMotion();
-  const ref = useRef<SVGSVGElement>(null);
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const sx = useSpring(mx, { stiffness: 100, damping: 10 });
-  const sy = useSpring(my, { stiffness: 100, damping: 10 });
-  const px = useTransform(sx, (v) => v * 9);
-  const py = useTransform(sy, (v) => v * 9);
-
-  useEffect(() => {
-    if (reduced) return;
-    const onMove = (e: PointerEvent) => {
-      const r = ref.current?.getBoundingClientRect();
-      if (!r) return;
-      const dx = e.clientX - (r.left + r.width / 2);
-      const dy = e.clientY - (r.top + r.height * 0.45);
-      const d = Math.hypot(dx, dy) || 1;
-      const k = Math.min(1, d / 220);
-      mx.set((dx / d) * k);
-      my.set((dy / d) * k);
-    };
-    window.addEventListener("pointermove", onMove);
-    return () => window.removeEventListener("pointermove", onMove);
-  }, [reduced, mx, my]);
-
-  return (
-    <svg ref={ref} viewBox="0 0 220 150" className="h-auto w-[min(60vw,260px)] overflow-visible" aria-hidden="true">
-      <path d="M10 150 C10 60 50 8 110 8 S210 60 210 150 Z" fill="#F7F7EF" stroke="#252222" strokeWidth={4} strokeLinejoin="round" />
-      <path d="M210 120 c20 -4 24 -30 8 -38" fill="none" stroke="#E4572E" strokeWidth={5} strokeLinecap="round" className="origin-[210px_120px] animate-[wag_1.1s_ease-in-out_infinite] motion-reduce:animate-none" />
-      <circle cx={110} cy={74} r={30} fill="#fff" stroke="#252222" strokeWidth={4} />
-      <motion.circle cx={110} cy={74} r={12} fill="#252222" style={{ x: px, y: py }} />
-    </svg>
-  );
-}
+import Thread from "./about/Thread";
 
 export default function Closing() {
   return (
