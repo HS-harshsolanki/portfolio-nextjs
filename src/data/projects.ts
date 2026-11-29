@@ -3,6 +3,15 @@ import type { Project } from "@/types";
 export const projects: Project[] = [
   {
     id: "onefleet",
+    image: {
+      src: "/images/work/rs-create-products.png",
+      alt: "OneFleet: the product-rules step of creating a restriction profile (prototype screen, sample data).",
+      width: 2880,
+      height: 1800,
+      fit: "cover",
+    },
+    evidence:
+      "$7M+ estimated cost impact (bp business estimate) from the roadmap work I co-led. 20% faster task completion and 35% faster decisions on core workflows, measured through usability benchmarks and Mixpanel.",
     slug: "onefleet",
     num: "01",
     pageUrl: "/work/onefleet",
@@ -11,11 +20,11 @@ export const projects: Project[] = [
     company: "bp",
     period: "2022–Present",
     tags: ["UX Leadership", "Design System", "EU Payments", "Fleet Operations"],
-    primaryStat: { value: "$7M+", label: "Revenue Impact" },
+    primaryStat: { value: "$7M+", label: "Est. Cost Impact (bp)" },
     stats: [
       { value: "500K+", label: "Customers" },
       { value: "~12M",  label: "Txn / Month" },
-      { value: "$7M+",  label: "Revenue Impact" },
+      { value: "$7M+",  label: "Est. Cost Impact (bp)" },
       { value: "20%",   label: "Faster Task Completion" },
     ],
     role: "Design Lead · UX Strategy & Platform",
@@ -40,13 +49,13 @@ export const projects: Project[] = [
       },
       {
         heading: "Design upstream, not downstream",
-        body: "Moved design from a delivery function into roadmap co-authorship. That meant defining success metrics alongside PMs, shaping scope before engineering began, and making trade-off decisions at the point where they were cheapest to make — not after screens were built.",
+        body: "Moved design from a delivery function into roadmap co-authorship. That meant defining success metrics alongside PMs, shaping scope before engineering began, and making trade-off decisions while they were least costly to change, not after screens were built.",
       },
     ],
-    outcome: "$7M+ revenue impact. 20% faster task completion across core workflows.",
+    outcome: "$7M+ estimated cost impact (bp business estimate). 20% faster task completion and 35% faster decisions on core workflows, measured through usability benchmarks and Mixpanel.",
     outcomeBody:
-      "The platform now processes approximately 12M transactions monthly across 500K+ commercial customers. 20% improvement in task completion time on core fleet management workflows. $7M+ in attributed revenue impact — a figure that reflects improved self-service completion rates and reduced support dependency. Internal decision cycles shortened by 35% as design became embedded in planning rather than reactive to it. bpCore was adopted across web and mobile product surfaces, eliminating component rebuilds across teams.",
-    chips: ["500K+ Customers", "~12M Txn/Mo", "$7M+ Revenue", "20% Task Speed ↑", "35% Decision Cycle ↓"],
+      "The platform now processes approximately 12M transactions monthly across 500K+ commercial customers. 20% faster task completion and 35% faster decisions on core workflows, measured through usability benchmarks and Mixpanel. $7M+ estimated cost impact (bp business estimate) from the roadmap work I co-led, with design embedded in planning rather than reactive to it. bpCore was adopted across web and mobile product surfaces, eliminating component rebuilds across teams.",
+    chips: ["500K+ Customers", "~12M Txn/Mo", "$7M+ Est. Cost Impact", "20% Task Speed ↑", "35% Decisions Faster"],
     tools: ["Figma", "Design Tokens", "User Research", "Usability Testing", "IA / Service Design", "Stakeholder Management", "OKR Alignment"],
   },
   {
@@ -107,12 +116,11 @@ export const projects: Project[] = [
     company: "FIS",
     period: "2018–2019",
     tags: ["Compliance UX", "Workflow Architecture", "Progressive Disclosure", "BFSI"],
-    primaryStat: { value: "0", label: "Compliance Errors" },
+    primaryStat: { value: "20%", label: "Training Time ↓" },
     stats: [
       { value: "10%",    label: "Form Completion ↑" },
       { value: "20%",    label: "Training Time ↓" },
       { value: "Global", label: "Banking Clients" },
-      { value: "0",      label: "Compliance Errors Post-Launch" },
     ],
     role: "Senior UX Designer",
     teamSize: "2 designers + compliance stakeholders",
@@ -139,10 +147,10 @@ export const projects: Project[] = [
         body: "Ran usability testing throughout with practising loan officers — not proxy users or internal stakeholders. Compliance officers reviewed every iteration for regulatory integrity. The design process required both validations to proceed: usability and compliance sign-off were equally non-negotiable.",
       },
     ],
-    outcome: "Zero compliance errors post-launch. 20% faster operator proficiency.",
+    outcome: "20% less operator training time. 10% better form completion.",
     outcomeBody:
-      "Zero compliance errors recorded post-launch across all client deployments — the most significant outcome given the regulatory stakes of the domain. 10% improvement in form completion rates across complex multi-step workflows. 20% reduction in operator training time, attributed to a workflow sequence that followed the mental model of experienced underwriters rather than the structure of the regulatory checklist. Deployed to global banking clients across multiple markets.",
-    chips: ["Global Banks", "0 Compliance Errors", "10% Completion ↑", "20% Training ↓"],
+      "10% improvement in form completion rates across complex multi-step workflows. 20% reduction in operator training time, attributed to a workflow sequence that followed the mental model of experienced underwriters rather than the structure of the regulatory checklist. Deployed to global banking clients across multiple markets.",
+    chips: ["Global Banks", "10% Completion ↑", "20% Training ↓"],
     tools: ["Figma", "Axure", "User Interviews", "Compliance Mapping", "Progressive Disclosure", "Usability Testing"],
   },
   {
@@ -155,10 +163,10 @@ export const projects: Project[] = [
     company: "bp",
     period: "2022–Present",
     tags: ["Design System Architecture", "Token System", "Governance", "Multi-Platform"],
-    primaryStat: { value: "60%", label: "Handoff Friction ↓" },
+    primaryStat: { value: "~10%", label: "Less platform customisation" },
     stats: [
       { value: "2",     label: "Platforms (Web + Mobile)" },
-      { value: "60%",   label: "Handoff Friction Reduction" },
+      { value: "~10%",  label: "Less platform customisation" },
       { value: "Day 1", label: "Designers ship on baseline" },
       { value: "1",     label: "Source of truth" },
     ],
@@ -187,10 +195,10 @@ export const projects: Project[] = [
         body: "Built contribution workflows that let product teams propose, review, and ship components without waiting on a central bottleneck. Adoption was incentivised rather than mandated — teams joined the system because it made their work faster, not because they were required to.",
       },
     ],
-    outcome: "One system. Two platforms. 60% less handoff friction.",
+    outcome: "One system. Two platforms. About 10% less platform customisation.",
     outcomeBody:
-      "Adopted across web and mobile product surfaces. Handoff friction between design and engineering reduced by 60% — measured by reduction in spec clarification cycles and rework after handoff. New designers reach production-ready output on their first day, onboarding against a documented baseline rather than implicit conventions. The token architecture means brand or spacing changes propagate through both Figma and code from a single source of truth.",
-    chips: ["Web + Mobile", "60% Handoff Friction ↓", "Governance Model", "Day 1 Baseline"],
+      "Adopted across web and mobile product surfaces. Platform customisation fell by about 10% as teams designed with the system rather than around it. New designers reach production-ready output on their first day, onboarding against a documented baseline rather than implicit conventions. The token architecture means brand or spacing changes propagate through both Figma and code from a single source of truth.",
+    chips: ["Web + Mobile", "~10% Less Customisation", "Governance Model", "Day 1 Baseline"],
     tools: ["Figma", "Design Tokens", "Style Dictionary", "Storybook", "Component Architecture", "Documentation"],
   },
 ];

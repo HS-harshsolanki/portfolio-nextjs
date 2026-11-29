@@ -1,0 +1,54 @@
+/* Section 06: dark band, family desk look. Panels sit on the 1010 body grid. */
+.stack { display: grid; gap: var(--blk); }
+
+.count { display: grid; gap: var(--g-md); }
+.fig { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px var(--g-md); font: 500 clamp(40px, 5.5vw, 72px) / 1.05 var(--serif); font-variant-numeric: tabular-nums; }
+.fig b { font-weight: 500; }
+.fig small { font: italic 400 16px / 1.4 var(--serif); color: var(--fg-60); }
+.bar { position: relative; width: 100%; height: 28px; border: 2px solid var(--cream); border-radius: 8px; overflow: hidden; }
+.fill { position: absolute; inset: 0 auto 0 0; background: var(--verm); transform-origin: left center; }
+.rest { position: absolute; top: 0; bottom: 0; right: 0; background-image: repeating-linear-gradient(135deg, rgba(247, 247, 239, 0.3) 0 1px, transparent 1px 6px); }
+
+.demo { padding: 24px; }
+.demoGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--g-lg); }
+.rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.rule { width: 100%; min-height: 44px; display: grid; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 12px; border: 2px solid var(--hair); background: transparent; color: inherit; cursor: pointer; font: inherit; transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease; }
+.rule:active { transform: scale(0.98); }
+.rule:focus-visible, .run:focus-visible { outline: 2px solid var(--verm); outline-offset: 3px; }
+@media (hover: hover) { .rule:hover { border-color: var(--cream); } }
+.ruleOn, .ruleOn:hover { border-color: var(--verm); background: rgba(247, 247, 239, 0.06); }
+.ruleTitle { font: 500 clamp(18px, 1.6vw, 21px) / 1.25 var(--serif); }
+.ruleBody { font: 400 15px / 1.5 var(--serif); color: var(--fg-60); max-width: 46ch; }
+
+.stage { display: grid; align-content: start; gap: 14px; min-width: 0; }
+.stageRule { margin: 0; font: italic 400 16px / 1.4 var(--serif); color: var(--fg-60); }
+.run { justify-self: start; border-color: var(--cream); }
+.run:disabled { opacity: 0.6; cursor: default; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.check { display: flex; align-items: center; gap: 10px; font: 400 16px / 1.3 var(--serif); color: var(--fg-60); transition: color 0.2s ease; }
+.checkOn { color: var(--cream); }
+.tick { width: 22px; height: 22px; display: inline-grid; place-items: center; border: 2px solid var(--hair); border-radius: 50%; font: 700 12px / 1 var(--label); }
+.checkOn .tick { background: var(--verm); border-color: var(--verm); color: var(--ink); }
+.result { margin: 0; animation: verdictIn 0.3s ease both; min-height: 3em; padding-left: 12px; border-left: 3px solid var(--hair); font: 400 16px / 1.5 var(--serif); transition: border-color 0.2s ease; }
+.blocked { border-left-color: var(--verm); }
+.pass { border-left-color: var(--cream); }
+
+.closing { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--g-lg); }
+.proof { display: grid; align-content: start; gap: var(--g-sm); padding-top: var(--g-md); border-top: 2px solid var(--hair); }
+.tests { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px var(--g-md); }
+.tests b { font: 500 clamp(48px, 6vw, 80px) / 1 var(--serif); font-variant-numeric: tabular-nums; }
+.tests small { font: italic 400 16px / 1.4 var(--serif); color: var(--fg-60); }
+.lede { margin: 0; font: 400 16px / 1.55 var(--serif); color: var(--fg-60); max-width: 46ch; }
+.notes { display: grid; align-content: start; gap: var(--g-md); padding-top: var(--g-md); border-top: 2px solid var(--hair); }
+.notes p { margin: 0; font: 400 16px / 1.55 var(--serif); color: var(--fg-60); max-width: 46ch; }
+
+@media (min-width: 761px) {
+  .demoGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .closing { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .run { justify-self: stretch; justify-content: center; min-height: 44px; }
+  .demo { padding: 20px 16px; }
+}
+@keyframes verdictIn { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .result { animation: none; } }

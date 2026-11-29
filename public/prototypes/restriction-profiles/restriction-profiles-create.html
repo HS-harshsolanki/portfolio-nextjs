@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fleet Portal – Create a restriction profile</title>
+<!--
+  Create restriction profile, built as a portal journey (same pattern as "Order a new card": cards/create).
+  Content and options come from the live prototype at web_app …/restriction-profiles/create (5 steps), re-expressed with
+  design-system components only:
+    Stepper (variant 3-status, falls back to "simple" on mobile) · Heading · Paragraph · TextInput · TextArea · Radio ·
+    Checkbox · Select · Accordion · Badge · Pill · ButtonGroup · Button (primary / secondary) · Alert · FormSummary · Modal · Toast
+  Step 6 "Check your profile" mirrors the card journey's "Check your order" (cardSummaryCheckYourOrder).
+  All data is placeholder. On save the new profile is handed to restriction-profiles.html via sessionStorage.
+-->
+<style>
+@font-face{font-family:Roboto;font-weight:300;src:url("fonts/Roboto-Light.ttf") format("truetype")}
+@font-face{font-family:Roboto;font-weight:400;src:url("fonts/Roboto-Regular.ttf") format("truetype")}
+@font-face{font-family:Roboto;font-weight:500;src:url("fonts/Roboto-Medium.ttf") format("truetype")}
+:root{
+  --bg-1:#FFFFFF;--bg-2:#FAFAFA;--bg-3:#F2F2F2;--bg-4:#EDEDED;
+  --fg:#111111;--g3:#E8E8E8;--g4:#DEDEDE;--g5:#CCCCCC;--grey300:#b5b5b5;
+  --t1:#111111;--t-def:rgba(17,17,17,.84);--t-grey:rgba(17,17,17,.64);--t-ph:rgba(17,17,17,.60);
+  --link:#002bbc;--focus:#304ffe;--green:#2f5d50;--success:#2f5d50;
+  --danger:#e64949;--danger-l:#ffedf0;--warn:#ffc000;--warn-l:#ffebb2;--info:#218dcc;--info-l:#ecfafe;--success-l:#e6fff2;
+  --r-sm:3px;--r-base:5px;--r-xl:12px;--r-pill:999px;
+  --sh-lg:0 20px 30px 0 rgba(35,35,35,.2);--sh-base:0 12px 16px 0 rgba(35,35,35,.2);
+  --side-w:320px;--top-h:72px;--col:518px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:Roboto,sans-serif;color:var(--t-def);background:var(--bg-1);font-size:14px;line-height:1.5;letter-spacing:.1px;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+svg{display:block;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* ---------- shell (AppLayout, same as app.html) ---------- */
+#app{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr);grid-template-rows:var(--top-h) 1fr;min-height:100vh}
+#brand{grid-column:1;grid-row:1;display:flex;align-items:center;gap:3px;padding:0 20px;border-bottom:1px solid var(--bg-4);background:var(--bg-1);position:sticky;top:0;z-index:50}
+#topbar{grid-column:2;grid-row:1;display:flex;align-items:center;gap:20px;padding:0 28px 0 40px;border-bottom:1px solid var(--bg-4);background:var(--bg-1);position:sticky;top:0;z-index:50}
+.nav-arrows{display:flex;gap:20px;margin-right:auto}
+.nav-arrows button{width:24px;height:24px;display:grid;place-items:center;border-radius:50%}
+.nav-arrows button:hover{background:var(--bg-3)}
+.topsearch{width:min(570px,45vw);height:40px;border:1px solid var(--g4);padding:0 14px;font-size:14px;color:var(--t1)}
+#side{grid-column:1;grid-row:2;position:sticky;top:var(--top-h);height:calc(100vh - var(--top-h));display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--bg-4);background:var(--bg-1);z-index:5}
+.acct,.user{display:flex;align-items:center;gap:14px;width:calc(100% - 32px);margin:0 16px;padding:0 20px;text-align:left;height:82px}
+.acct{border-bottom:1px solid var(--bg-4);font-size:16px;font-weight:500;color:var(--t1)}
+.user{border-top:1px solid var(--bg-4);font-size:15px}
+.acct .ud,.user .ud{margin-left:auto;color:var(--t1)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--bg-4);display:grid;place-items:center;font-size:12px;position:relative;flex:none}
+.av .on{position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:#5b7f74;border:2px solid #fff}
+#nav{padding:14px 16px}
+.navi{display:flex;align-items:center;gap:14px;height:44px;padding:0 16px;margin-bottom:1px;border-radius:var(--r-base);font-size:14px}
+.navi:hover{background:var(--bg-3)}
+.navi[aria-current=page]{background:var(--bg-4);color:var(--t1)}
+.navi svg{color:var(--t-grey)}
+.navi--gap{margin-top:20px}
+main{grid-column:2;grid-row:2;min-width:0;display:flex;flex-direction:column;background:var(--bg-1)}
+
+/* ---------- Breadcrumb ---------- */
+.crumb{display:flex;align-items:center;gap:10px;padding:0 30px;height:50px;background:var(--bg-2);font-size:14px;color:var(--t-grey)}
+.crumb a:hover{text-decoration:underline}
+.crumb [aria-current]{color:var(--t1);font-weight:500}
+
+/* ---------- Stepper (DS molecules/Stepper, variant 3-status) ---------- */
+.stepper{padding:14px 30px 0}
+.st__simple{font-size:14px;margin:12px 0 14px;color:var(--t-def)}
+.st__simple b{margin-left:12px;font-weight:500;color:var(--t1)}
+.st__bar{position:relative;height:5px;background:var(--g3)}
+.st__fill{position:absolute;inset:0 auto 0 0;background:var(--success);transition:width .25s ease-out}
+.st__seps{position:absolute;inset:0;display:grid;justify-items:end;z-index:1}
+.st__seps i{width:8px;height:5px;background:var(--bg-1)}.st__seps i:last-child{display:none}
+@media (prefers-reduced-motion:reduce){.st__fill{transition:none}}
+
+/* ---------- journey column ---------- */
+.journey{width:min(var(--col),100% - 48px);margin:0 auto;padding:56px 0 64px}
+.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:22px;font-size:14px;color:var(--t1)}
+.back:hover{text-decoration:underline}
+h1{font-size:36px;font-weight:300;line-height:44px;color:var(--t1);letter-spacing:.2px}
+.meta{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:18px;font-weight:300;color:var(--t-def)}
+.lead{margin-top:14px;font-size:15px;color:var(--t-def)}
+.sec{padding:40px 0;border-top:1px solid var(--bg-4)}
+.sec:first-of-type{margin-top:40px}
+.sec h2{font-size:18px;font-weight:400;line-height:26px;color:var(--t1);margin-bottom:6px}
+.sec .sub{font-size:14px;color:var(--t-grey);margin-bottom:18px}
+.sec h2+.field,.sec h2+.radios{margin-top:16px}
+
+/* TextInput / TextArea / Select (FormField) */
+.field{display:grid;gap:8px;margin-top:22px}
+.field:first-child{margin-top:0}
+.field>label,.field>.lab{font-size:14px;color:var(--t1)}
+.field .opt{color:var(--t-grey)}
+.inp,.ta,.slc{width:100%;height:40px;border:1px solid var(--g4);border-radius:0;padding:0 16px;font-size:14px;color:var(--t1);background:var(--bg-1)}
+.ta{height:auto;min-height:96px;padding:10px 16px;resize:vertical;line-height:1.5}
+.inp::placeholder,.ta::placeholder{color:var(--t-ph)}
+.inp:hover,.ta:hover,.slc:hover{border-color:var(--g5)}
+.inp:focus,.ta:focus,.slc:focus{outline:0;border-color:var(--fg)}
+.slcw{position:relative}.slcw svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none}
+.slc{appearance:none;padding-right:40px;cursor:pointer}
+.hint{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--t-grey)}
+.err{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#c62828}
+.field.is-err .inp,.field.is-err .slc,.field.is-err .ta{border-color:var(--danger)}
+.pre{position:relative}.pre span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--t-grey)}.pre .inp{padding-left:30px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px 16px}
+.grid2 .field{margin-top:0!important;align-content:start}
+.field .bg{justify-self:start}
+.pre span{line-height:1}
+.lim{margin-top:22px;font-size:14px;color:var(--t1)}.lim span{color:var(--t-grey)}
+
+/* Radio + Checkbox (DS atoms) */
+.radios{display:grid;gap:18px}
+.rd,.cb{display:flex;align-items:flex-start;gap:14px;cursor:pointer;font-size:16px;color:var(--t1)}
+.rd input,.cb input{position:absolute;opacity:0;pointer-events:none}
+.rd i{width:28px;height:28px;border-radius:50%;border:1px solid var(--g5);flex:none;display:grid;place-items:center;background:#fff}
+.rd input:checked+i{border-color:var(--fg)}
+.rd input:checked+i::after{content:'';width:14px;height:14px;border-radius:50%;background:var(--fg)}
+.rd input:focus-visible+i,.cb input:focus-visible+i{outline:2px solid var(--focus);outline-offset:2px}
+.rd small,.cb small{display:block;margin-top:2px;font-size:13px;color:var(--t-grey);line-height:1.45}
+.rd>span,.cb>span{padding-top:2px}
+.cb i{width:24px;height:24px;border:1px solid var(--g5);flex:none;display:grid;place-items:center;background:#fff;border-radius:2px;margin-top:1px}
+.cb input:checked+i{background:var(--fg);border-color:var(--fg)}
+.cb input:checked+i::after{content:'';width:10px;height:6px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.cb.is-dis{cursor:not-allowed;color:var(--t-ph)}.cb.is-dis i{background:var(--bg-3);border-color:var(--g4)}
+.cb.is-dis input:checked+i{background:var(--g5);border-color:var(--g5)}
+
+/* Accordion (product rules, site panels) */
+.acc{border:1px solid var(--g4);margin-top:12px}
+.acc+.acc{margin-top:-1px}
+.acc__h{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:12px 16px;text-align:left;font-size:15px;color:var(--t1)}
+.acc__h:hover{background:var(--bg-2)}
+.acc__h .acc__t{flex:1;min-width:0}
+.acc__h .acc__t small{display:block;font-size:12.5px;color:var(--t-grey);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acc__h>svg:last-child{transition:transform .15s}
+.acc__h[aria-expanded=true]>svg:last-child{transform:rotate(180deg)}
+.acc__b{padding:4px 16px 20px;border-top:1px solid var(--bg-4)}
+.acc__b .field:first-child{margin-top:16px}
+.acc__foot{display:flex;justify-content:flex-end;margin-top:16px}
+@media (prefers-reduced-motion:reduce){.acc__h>svg:last-child{transition:none}}
+
+/* Badge */
+.badge{display:inline-block;padding:5px 9px;border-radius:2px;font-size:10px;letter-spacing:.8px;text-transform:uppercase;white-space:nowrap;line-height:1.2}
+.badge--decline{background:var(--danger-l);color:#9e2b2b}
+.badge--allow{background:var(--success-l);color:#0c6b39}
+.badge--alert{background:var(--warn-l);color:#5a4300}
+.hlb--l3{background:#ffedf0;color:#9e3232}.hlb--acc{background:#e1f5fd;color:#005997}.hlb--card{background:var(--bg-4);color:#333}
+
+/* ButtonGroup (segmented) */
+.bg{display:inline-flex;border:1px solid var(--g5);border-radius:var(--r-base);overflow:hidden}
+.bg button{height:34px;padding:0 14px;font-size:13px;color:var(--t-def);background:#fff}
+.bg button+button{border-left:1px solid var(--g5)}
+.bg button[aria-pressed=true]{background:var(--fg);color:#fff}
+.bg button:hover:not([aria-pressed=true]){background:var(--bg-3)}
+.bg--sm button{height:28px;padding:0 10px;font-size:12px}
+
+/* ListGroup (site rules) */
+.lg{list-style:none;margin-top:16px;border-top:1px solid var(--bg-4)}
+.lg li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:14px;min-height:48px;border-bottom:1px solid var(--bg-4);font-size:14px;color:var(--t1)}
+.none{font-size:13px;color:var(--t-grey)}
+.addrow{display:grid;grid-template-columns:1fr auto auto;gap:8px}
+.addrow .inp{height:36px}
+.sitetypes{display:grid;gap:10px;margin-top:14px}
+.sitetypes>div{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--t1)}
+
+/* days */
+.days{display:grid;gap:14px;margin-top:14px}
+.times{display:flex;align-items:center;gap:12px;margin-top:12px}
+.times .inp{width:150px}
+
+/* Alert */
+.alert{display:flex;gap:12px;padding:14px 16px;border-left:4px solid var(--info);background:var(--info-l);font-size:13.5px;color:var(--t-def);margin-top:18px}
+.alert--warn{border-color:var(--warn);background:#fff8e1}
+.alert--danger{border-color:var(--danger);background:var(--danger-l)}
+.alert b{font-weight:500;color:var(--t1)}
+.alert ul{margin:6px 0 0 18px}
+.hier{display:grid;gap:8px;margin-top:10px}
+.hier>div{display:flex;align-items:center;gap:10px;font-size:13px}
+.hier .badge{min-width:70px;text-align:center}
+
+/* Button */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 20px;border:1px solid var(--g5);border-radius:2px;background:#fff;font-size:14px;color:var(--t1);white-space:nowrap}
+.btn:hover{background:var(--bg-3)}
+.btn--sm{height:32px;padding:0 14px;font-size:13px}
+.btn--primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn--primary:hover{background:#244a3f}
+.btn--danger{background:var(--danger);border-color:var(--danger);color:#fff}.btn--danger:hover{background:#cf3b3b}
+.btn--block{width:100%}
+.btn--link{border:0;background:none;height:auto;padding:0;color:var(--link);text-decoration:underline;text-underline-offset:2px;font-size:13px}
+.btn--link:hover{background:none}
+.btn--add{margin-top:16px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.acts{display:grid;gap:10px;margin-top:8px;padding-top:40px;border-top:1px solid var(--bg-4)}
+
+/* FormSummary (review) */
+.sum{border-top:1px solid var(--bg-4);padding:26px 0}
+.sum__h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.sum__h h2{font-size:18px;font-weight:400;color:var(--t1)}
+.sum dl{display:grid;grid-template-columns:170px 1fr;gap:10px 16px;font-size:14px}
+.sum dt{color:var(--t-grey)}.sum dd{color:var(--t1)}
+.sum dd .badge{margin-right:6px}
+
+/* footer, modal, toast */
+.foot{margin-top:auto;background:#ededed;padding:32px 40px 36px;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:20px;font-size:13px;color:var(--t-grey)}
+.foot b{display:block;font-size:15px;font-weight:500;color:var(--t1);margin-bottom:6px}
+.foot a{display:block;margin-bottom:10px}.foot a:hover{text-decoration:underline}
+.mbd{position:fixed;inset:0;background:rgba(17,17,17,.45);z-index:90;display:grid;place-items:center;padding:20px}
+.modal{width:min(460px,100%);background:#fff;border-radius:var(--r-base);box-shadow:var(--sh-lg);padding:28px}
+.modal h3{font-size:20px;font-weight:400;color:var(--t1);margin-bottom:10px}
+.modal__acts{display:flex;justify-content:flex-end;gap:12px;margin-top:24px}
+#toast{position:fixed;left:calc(var(--side-w) + 24px);bottom:24px;background:#111;color:#fff;font-size:13px;padding:12px 16px;border-radius:var(--r-base);z-index:100;box-shadow:var(--sh-base);max-width:520px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="brand" aria-label="Fleet Portal"></div>
+  <header id="topbar">
+    <div class="nav-arrows">
+      <button aria-label="Back" onclick="history.back()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button aria-label="Forward" onclick="history.forward()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="m6 3 5 5-5 5"/></svg></button>
+    </div>
+    <label class="sr" for="topsearch">Search accounts</label><input class="topsearch" id="topsearch" placeholder="Search here" autocomplete="off">
+  </header>
+  <aside id="side">
+    <div>
+      <button class="acct" type="button"><span class="av">G</span><span>ACC-000123</span><svg class="ud" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor"><path d="m4 5.5 3-3 3 3M4 8.5l3 3 3-3"/></svg></button>
+      <nav id="nav" aria-label="Main">
+        <a class="navi" href="app.html#/home"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor"><rect x="2.5" y="2.5" width="6" height="6"/><rect x="11.5" y="2.5" width="6" height="6"/><rect x="2.5" y="11.5" width="6" height="6"/><rect x="11.5" y="11.5" width="6" height="6"/></svg>Dashboard</a>
+        <a class="navi" href="app.html#/transactions"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor"><path d="M4 2.5h12v15l-2.2-1.4L12 17.5l-2-1.4-2 1.4-1.8-1.4L4 17.5z"/><path d="M7 6.5h6M7 10h6"/></svg>All transactions</a>
+        <a class="navi" href="restriction-profiles.html" aria-current="page"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor"><path d="M10 2.5 3.5 5v4.6c0 4 2.8 6.9 6.5 7.9 3.7-1 6.5-3.9 6.5-7.9V5z"/><path d="m7.3 10 1.9 1.9 3.6-3.8"/></svg>Restriction profiles</a>
+        <a class="navi navi--gap" href="app.html#/p/colleagues"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor"><circle cx="7.5" cy="6.5" r="3"/><path d="M2 16c.4-3 2.5-5 5.5-5s4.5 1.4 5 3.5"/><circle cx="15" cy="13.5" r="1.6"/></svg>Colleagues</a>
+        <a class="navi" href="app.html#/p/exchange-rates"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor"><path d="M6 17V4M3 7l3-3 3 3M14 3v13M11 13l3 3 3-3"/></svg>Reports</a>
+        <a class="navi" href="app.html#/p/list-prices"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor"><path d="M3 5h2M3 10h2M3 15h2M8 5h9M8 10h9M8 15h9"/></svg>Settings</a>
+      </nav>
+    </div>
+    <div class="user"><span class="av">AB<i class="on"></i></span><span>Sam Example</span><svg class="ud" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor"><path d="m4 5.5 3-3 3 3M4 8.5l3 3 3-3"/></svg></div>
+  </aside>
+
+  <main id="main">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="app.html#/home">ACC-000123</a><span aria-hidden="true">/</span><a href="restriction-profiles.html" data-leave>Restriction profiles</a><span aria-hidden="true">/</span><span aria-current="page">New profile</span></nav>
+    <div class="stepper" id="stepper" aria-label="Progress"></div>
+    <div class="journey" id="journey"></div>
+    <footer class="foot">
+      <div><b>Fleet Portal</b>© 2026 Fleet Portal</div>
+      <div><a href="app.html#/p/legal-notice">Legal notice</a><a href="app.html#/p/privacy-statement">Privacy statement</a></div>
+      <div><a href="app.html#/p/contact-us">Contact us</a></div>
+    </footer>
+  </main>
+</div>
+<div class="mbd" id="mbd" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" id="modal"></div></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#brand').innerHTML=`<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="6" fill="#2f5d50"/><path d="M8 14h12M14 8v12" stroke="#fff" stroke-width="2"/></svg><span style="font-weight:500;font-size:14px;color:#2f5d50">Fleet Portal</span>`;
+
+/* ---------- options (from web_app …/restriction-profiles/create) ---------- */
+const CATEGORIES={'Diesel':['Diesel Products','Ad Blue','Ultimate Diesel','BioDiesel','HVO'],'Motor Spirit':['Unleaded','Super Unleaded','E10'],'Vehicle Wash':['Basic Wash','Full Valet'],
+  'Lubricants':['Engine Oil','Transmission Fluid'],'Vehicle Products':['AdBlue 10L','Screen Wash'],'EV Charging':['AC Charging','DC Fast Charge'],'Loyalty':['Loyalty Points']};
+const SITE_TYPES=[['motorway','Motorway'],['nonMotorway','Non-motorway'],['truckStop','Truck stops'],['bunker','Bunker sites'],['ev','EV charging'],['thirdParty','Third party']];
+const NETWORKS=[['own','Own network'],['partnerA','Partner network A'],['partnerB','Partner network B'],['thirdParty','Third party']];
+const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const COUNTRIES=['United Kingdom','Ireland','France','Germany','Netherlands','Belgium','Austria','Spain','Italy','Poland'];
+const IAGS=['UK Commercial Fleet (REF-4054)','Fleet Services North (REF-6854)','Fleet Services South (REF-7554)','Managed Customer Fleet (REF-8254)','Business Mobility Fleet (REF-9054)'];
+const ACCOUNTS=['Sample Logistics Manchester (9002100)','Sample Logistics Leeds (9002113)','Sample Logistics York (9002126)','Demo Plumbing Vans (9002139)','Demo Taxis Group (9002152)','Haulage Fleet North (9002230)'];
+const STEPS=[['Profile details'],['Products and services'],['Spend limits'],['Sites and locations'],['Days and times'],['Check your profile']];
+
+/* ---------- form state ---------- */
+let uid=0;const newRule=()=>({id:'r'+(++uid),category:'',product:'',status:'allow',open:true});
+const F={name:'',desc:'',scope:'L3',target:'',violation:'Reject',alert:true,rules:[newRule()],fallback:'accept',
+  spend:{daily:'',weekly:'',monthly:'',annual:''},
+  sites:{countries:[],regions:[],specific:[],types:Object.fromEntries(SITE_TYPES.map(([k])=>[k,'any'])),netMode:'include',nets:[]},
+  days:Object.fromEntries(DAYS.map(d=>[d,d!=='Saturday'&&d!=='Sunday'])),from:'06:00',to:'22:00'};
+let step=1,maxStep=1,errors={},openPanel={countries:true};
+const dirty=()=>F.name||F.desc||F.target||F.rules.some(r=>r.category);
+
+/* ---------- small builders ---------- */
+const DOWN='<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" aria-hidden="true"><path d="m3 5 4 4 4-4"/></svg>';
+const X='<svg width="9" height="9" viewBox="0 0 8 8" stroke="currentColor" aria-hidden="true"><path d="m1 1 6 6M7 1 1 7"/></svg>';
+const ERR='<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.8v3.8M8 10.8v.3"/></svg>';
+const field=(id,label,ctrl,{hint='',opt=false,count=null}={})=>`<div class="field${errors[id]?' is-err':''}" id="f-${id}"><label for="${id}">${label}${opt?' <span class="opt">- optional</span>':''}</label>${ctrl}
+  ${errors[id]?`<p class="err" id="${id}-err">${ERR}${esc(errors[id])}</p>`:''}${hint||count?`<p class="hint"><span id="${id}-hint">${hint}</span>${count?`<span id="${id}-cnt">${count}</span>`:''}</p>`:''}</div>`;
+const desc=id=>[errors[id]?id+'-err':'',id+'-hint'].filter(Boolean).join(' ');
+const select=(id,opts,val,ph,attrs='')=>`<div class="slcw"><select class="slc" id="${id}" ${attrs} aria-describedby="${desc(id)}"${errors[id]?' aria-invalid="true"':''}>${ph?`<option value="">${ph}</option>`:''}${opts.map(o=>{const [v,l]=Array.isArray(o)?o:[o,o];return `<option value="${esc(v)}" ${v===val?'selected':''}>${esc(l)}</option>`;}).join('')}</select>${DOWN}</div>`;
+const radio=(name,val,cur,title,sub)=>`<label class="rd"><input type="radio" name="${name}" value="${val}" ${val===cur?'checked':''}><i></i><span>${title}${sub?`<small>${sub}</small>`:''}</span></label>`;
+
+/* ---------- Stepper ---------- */
+function renderStepper(){
+  const n=STEPS.length,pct=Math.min(100,(step/n)*100);
+  $('#stepper').innerHTML=`<p class="st__simple">${esc(STEPS[step-1][0])}<b>Step ${step} of ${n}</b></p>
+    <div class="st__bar" role="progressbar" aria-label="${esc(STEPS[step-1][0])}, step ${step} of ${n}" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${step}"><div class="st__fill" style="width:${pct}%"></div><div class="st__seps" style="grid-template-columns:repeat(${n},1fr)">${STEPS.map(()=>'<i></i>').join('')}</div></div>`;
+}
+
+/* ---------- steps ---------- */
+function stepBasic(){
+  const opts=F.scope==='L3'?IAGS:ACCOUNTS;
+  return `<h1>Create a restriction profile</h1>
+    <p class="meta"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 5.5V10l3 2"/></svg>This typically takes 3–5 minutes</p>
+    <section class="sec"><h2>Give this profile a name</h2><p class="sub">Use a name colleagues will recognise when assigning cards.</p>
+      ${field('name','Profile name',`<input class="inp" id="name" maxlength="50" value="${esc(F.name)}" placeholder="e.g. Fuel Only UK" autocomplete="off" aria-required="true" aria-describedby="${desc('name')}"${errors.name?' aria-invalid="true"':''}>`,{count:`${F.name.length} / 50`})}
+      ${field('desc','Description',`<textarea class="ta" id="desc" maxlength="200" rows="3" placeholder="Describe what this profile allows and restricts…" aria-describedby="${desc('desc')}">${esc(F.desc)}</textarea>`,{opt:true,count:`${F.desc.length} / 200`})}
+    </section>
+    <section class="sec"><h2>Who should this profile apply to?</h2>
+      <div class="radios" role="radiogroup" aria-label="Scope">
+        ${radio('scope','L3',F.scope,'Account group  (L3)','Applies across all accounts and cards within the L3. Use it for company-wide policies.')}
+        ${radio('scope','Account',F.scope,'Account','Applies to one account and its cards only.')}
+      </div>
+      ${field('target',F.scope==='L3'?'Which account group?':'Which account?',select('target',opts,F.target,F.scope==='L3'?'Select an L3':'Select an account','aria-required="true"'))}
+    </section>`;
+}
+function ruleHtml(r,i){
+  const st=F.violation==='Reject'?'decline':r.status,lab={decline:'Decline',allow:'Allow',alert:'Alert'}[st];
+  const title=r.category?esc(r.category):'New rule',sub=r.category?esc(r.product||'All products'):'Choose a category';
+  return `<div class="acc"><button type="button" class="acc__h" data-acc="${r.id}" aria-expanded="${r.open}" aria-controls="b-${r.id}"><span class="acc__t">Rule ${i+1}: ${title}<small>${sub}</small></span><span class="badge badge--${st}">${lab}</span>${DOWN}</button>
+    ${r.open?`<div class="acc__b" id="b-${r.id}">
+      <div class="grid2" style="margin-top:16px">
+        ${field(r.id+'-cat','Category',select(r.id+'-cat',Object.keys(CATEGORIES),r.category,'Select a category',`data-rule="${r.id}" data-k="category"`))}
+        ${field(r.id+'-prod','Product',select(r.id+'-prod',r.category?CATEGORIES[r.category]:[],r.product,'All products',`data-rule="${r.id}" data-k="product" ${r.category?'':'disabled'}`))}
+      </div>
+      <p class="lim">Limits <span>- optional</span></p>
+      <div class="grid2" style="margin-top:12px">
+        ${[['volDay','Volume per day','L'],['valDay','Value per day','£'],['volTx','Volume per transaction','L'],['valTx','Value per transaction','£']].map(([k,l,u])=>
+          field(r.id+'-'+k,l,`<div class="pre"><span aria-hidden="true">${u==='£'?'£':''}</span><input class="inp" id="${r.id}-${k}" inputmode="decimal" placeholder="${u==='L'?'No limit (litres)':'No limit'}" value="${esc(r[k]||'')}" data-rule="${r.id}" data-k="${k}" style="${u==='L'?'padding-left:16px':''}"></div>`)).join('')}
+      </div>
+      ${F.violation==='Accept'?`<div class="field"><span class="lab" id="${r.id}-st-l">When this rule is triggered</span><div class="bg" role="group" aria-labelledby="${r.id}-st-l"><button type="button" data-st="${r.id}" data-v="allow" aria-pressed="${r.status==='allow'}">Allow</button><button type="button" data-st="${r.id}" data-v="alert" aria-pressed="${r.status==='alert'}">Allow and alert me</button></div></div>`
+        :`<p class="hint" style="margin-top:16px">Purchases that break this rule are declined, because violations are set to Reject.</p>`}
+      ${F.rules.length>1?`<div class="acc__foot"><button type="button" class="btn btn--link" data-rmrule="${r.id}">Remove rule</button></div>`:''}
+    </div>`:''}</div>`;
+}
+function stepProducts(){
+  return `<h1>Products and services</h1><p class="lead">Choose which fuel and products cards can buy, and what happens when a card breaks a rule.</p>
+    <section class="sec"><h2>What happens when a card breaks a rule?</h2>
+      <div class="radios" role="radiogroup" aria-label="Violation handling">
+        ${radio('violation','Reject',F.violation,'Reject the purchase','The transaction is blocked. The driver can’t complete the purchase.')}
+        ${radio('violation','Accept',F.violation,'Accept the purchase','The transaction goes through. You can choose to be alerted.')}
+      </div>
+      <div class="field"><label class="cb${F.violation==='Reject'?' is-dis':''}"><input type="checkbox" id="alert" ${F.alert?'checked':''} ${F.violation==='Reject'?'disabled aria-describedby="alert-h"':''}><i></i><span>Alert me when a restriction is triggered<small id="alert-h">${F.violation==='Reject'?'Only available when purchases are accepted.':'You’ll get a notification each time.'}</small></span></label></div>
+    </section>
+    <section class="sec"><h2>Product rules</h2><p class="sub">Add a rule for each product category you want to limit.</p>
+      ${F.rules.map(ruleHtml).join('')}
+      <button type="button" class="btn btn--add" data-addrule><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg>Add another rule</button>
+      ${field('fallback','Products not listed above',select('fallback',[['accept','Accept all other products'],['reject','Reject all other products']],F.fallback,''))}
+    </section>`;
+}
+function stepSpend(){
+  return `<h1>Spend limits</h1><p class="lead">Set the most a card can spend in each period. Leave a field blank for no limit.</p>
+    <section class="sec"><div class="grid2">
+      ${[['daily','Daily limit'],['weekly','Weekly limit'],['monthly','Monthly limit'],['annual','Annual limit']].map(([k,l])=>
+        field('sp-'+k,l,`<div class="pre"><span aria-hidden="true">£</span><input class="inp" id="sp-${k}" inputmode="decimal" placeholder="No limit" value="${esc(F.spend[k])}" data-spend="${k}" aria-describedby="${desc('sp-'+k)}"></div>`,{opt:true})).join('')}
+    </div>${errors.spend?`<p class="err" style="margin-top:14px">${ERR}${esc(errors.spend)}</p>`:''}</section>`;
+}
+function tagPanel(key,title,singular,ph,list){
+  const S=F.sites[key],nA=S.filter(t=>t.mode==='include').length,nB=S.length-nA;
+  const sum=!S.length?`All ${title.toLowerCase()}`:`${nA} allowed · ${nB} blocked`;
+  const rows=S.length?`<ul class="lg" aria-label="${esc(title)} rules">${S.map(t=>`<li><span>${esc(t.value)}</span><span class="badge badge--${t.mode==='include'?'allow':'decline'}">${t.mode==='include'?'Allowed':'Blocked'}</span><button type="button" class="btn btn--link" data-rmtag="${key}" data-v="${esc(t.value)}" aria-label="Remove ${esc(t.value)}">Remove</button></li>`).join('')}</ul>`:`<p class="none" style="margin-top:16px">No ${title.toLowerCase()} added, so all are allowed.</p>`;
+  return accPanel(key,title,sum,`${rows}
+    <div class="field"><label for="add-${key}">Add ${singular}</label><div class="addrow"><input class="inp" id="add-${key}" placeholder="${ph}" ${list?`list="dl-${key}"`:''} autocomplete="off">
+      <button type="button" class="btn btn--sm" data-addtag="${key}" data-mode="include">Allow</button><button type="button" class="btn btn--sm" data-addtag="${key}" data-mode="exclude">Block</button></div></div>
+    ${list?`<datalist id="dl-${key}">${list.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>`:''}`);
+}
+const accPanel=(key,title,sum,body)=>`<div class="acc"><button type="button" class="acc__h" data-panel="${key}" aria-expanded="${!!openPanel[key]}" aria-controls="p-${key}"><span class="acc__t">${title}<small>${sum}</small></span>${DOWN}</button>${openPanel[key]?`<div class="acc__b" id="p-${key}">${body}</div>`:''}</div>`;
+function stepSites(){
+  const T=F.sites.types,nT=Object.values(T).filter(v=>v!=='any').length,nets=F.sites.nets;
+  return `<h1>Sites and locations</h1><p class="lead">Choose where cards can be used. A purchase must meet every rule you set here.</p>
+    <section class="sec">
+      ${tagPanel('countries','Countries','a country','Type a country, e.g. France',COUNTRIES)}
+      ${tagPanel('regions','Regions','a region','Type a region, e.g. North England',null)}
+      ${accPanel('types','Site types',nT?`${nT} site type${nT>1?'s':''} restricted`:'All site types',`<div class="sitetypes">${SITE_TYPES.map(([k,l])=>`<div><span id="stl-${k}">${l}</span><div class="bg bg--sm" role="group" aria-labelledby="stl-${k}">${[['any','Any'],['include','Allow'],['exclude','Block']].map(([v,t])=>`<button type="button" data-stype="${k}" data-v="${v}" aria-pressed="${T[k]===v}">${t}</button>`).join('')}</div></div>`).join('')}</div>`)}
+      ${tagPanel('specific','Specific sites','a site','Site ID or name, e.g. 7D05C',null)}
+      ${accPanel('networks','Networks',nets.length?`${nets.length} network${nets.length>1?'s':''} ${F.sites.netMode==='include'?'allowed':'blocked'}`:'All networks',`
+        <div class="radios" role="radiogroup" aria-label="Network rule" style="margin-top:16px">${radio('netmode','include',F.sites.netMode,'Only allow the networks I select')}${radio('netmode','exclude',F.sites.netMode,'Block the networks I select')}</div>
+        <div class="radios" style="margin-top:20px;gap:14px">${NETWORKS.map(([k,l])=>`<label class="cb"><input type="checkbox" data-net="${k}" ${nets.includes(k)?'checked':''}><i></i><span>${l}</span></label>`).join('')}</div>`)}
+      <div class="alert" role="note"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.2v3.8M8 5v.3"/></svg><div><b>Rules are combined with the levels above</b>
+        <div class="hier"><div><span class="badge hlb--l3">L3</span>Allow UK · Allow France · Block Germany</div><div><span class="badge hlb--acc">Account</span>Allow England only · Own network sites only</div><div><span class="badge hlb--card">This profile</span>${esc(siteSummary())}</div></div>
+        <p style="margin-top:8px">Lower levels take priority over the rules they inherit.</p></div></div>
+    </section>`;
+}
+function siteSummary(){const s=F.sites,p=[];const c=k=>s[k].length;
+  if(c('countries'))p.push(`${c('countries')} countr${c('countries')>1?'ies':'y'}`);if(c('regions'))p.push(`${c('regions')} region${c('regions')>1?'s':''}`);
+  if(c('specific'))p.push(`${c('specific')} site${c('specific')>1?'s':''}`);const t=Object.values(s.types).filter(v=>v!=='any').length;if(t)p.push(`${t} site type${t>1?'s':''}`);
+  if(s.nets.length)p.push(`${s.nets.length} network${s.nets.length>1?'s':''}`);return p.length?p.join(' · '):'All sites allowed';}
+function stepTime(){
+  return `<h1>Days and times</h1><p class="lead">Choose when cards can be used.</p>
+    <section class="sec"><h2 id="days-l">Allowed days</h2><p class="sub">Cards can only be used on the days you select.</p>
+      <div class="days" role="group" aria-labelledby="days-l">${DAYS.map(d=>`<label class="cb"><input type="checkbox" data-day="${d}" ${F.days[d]?'checked':''}><i></i><span>${d}</span></label>`).join('')}</div>
+      ${errors.days?`<p class="err" style="margin-top:10px">${ERR}${esc(errors.days)}</p>`:''}
+    </section>
+    <section class="sec"><h2>Allowed time window</h2><p class="sub">Purchases outside this window are declined.</p>
+      <div class="times"><label class="sr" for="t-from">From</label><input class="inp" type="time" id="t-from" value="${F.from}">to<label class="sr" for="t-to">To</label><input class="inp" type="time" id="t-to" value="${F.to}"></div>
+      ${errors.time?`<p class="err" style="margin-top:10px">${ERR}${esc(errors.time)}</p>`:''}
+    </section>`;
+}
+function stepReview(){
+  const sp=F.spend,money=v=>v?'£'+Number(v).toLocaleString('en-GB'):'No limit',days=DAYS.filter(d=>F.days[d]);
+  const rules=F.rules.filter(r=>r.category);
+  const box=(n,title,rows)=>`<section class="sum"><div class="sum__h"><h2>${title}</h2><button type="button" class="btn btn--link" data-go="${n}" aria-label="Change ${title.toLowerCase()}">Change</button></div><dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></section>`;
+  return `<h1>Check your profile</h1><p class="lead">Nothing is saved until you create the profile.</p><div style="margin-top:32px">
+    ${box(1,'Basic info',[['Profile name',esc(F.name)],['Description',esc(F.desc)||'—'],['Applies to',`<span class="badge ${F.scope==='L3'?'hlb--l3':'hlb--acc'}">${F.scope==='L3'?'L3':'Account'}</span>${esc(F.target)}`]])}
+    ${box(2,'Products',[['When a rule is broken',F.violation==='Reject'?'Reject the purchase':'Accept the purchase'+(F.alert?' and alert me':'')],['Rules',rules.length?rules.map(r=>`${esc(r.category)} · ${esc(r.product||'All products')}`).join('<br>'):'No product rules'],['Other products',F.fallback==='accept'?'Accepted':'Rejected']])}
+    ${box(3,'Spend limits',[['Daily',money(sp.daily)],['Weekly',money(sp.weekly)],['Monthly',money(sp.monthly)],['Annual',money(sp.annual)]])}
+    ${box(4,'Sites',[['Restrictions',esc(siteSummary())]])}
+    ${box(5,'Days and times',[['Days',days.length===7?'Every day':days.map(d=>d.slice(0,3)).join(', ')],['Time',`${F.from} – ${F.to}`]])}
+  </div>`;
+}
+const STEP_FN=[stepBasic,stepProducts,stepSpend,stepSites,stepTime,stepReview];
+
+function render(focusFirst){
+  renderStepper();
+  const last=step===STEPS.length;
+  $('#journey').innerHTML=(step>1?`<button type="button" class="back" data-back><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 2.5 4.5 7 9 11.5"/></svg>Back</button>`:'')
+    +STEP_FN[step-1]()
+    +`<div class="acts"><button type="button" class="btn btn--primary btn--block" id="next">${last?'Create profile':'Continue'}</button><button type="button" class="btn btn--block" data-leave>Leave without saving</button></div>`;
+  document.title='Fleet Portal – '+STEPS[step-1][0]+' – Create a restriction profile';
+  if(focusFirst){const h=$('#journey h1');h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo({top:0});}
+}
+
+/* ---------- validation ---------- */
+function validate(n){errors={};
+  if(n===1){if(!F.name.trim())errors.name='Enter a profile name';if(!F.target)errors.target=F.scope==='L3'?'Select an account group':'Select an account';}
+  if(n===3){const v=Object.values(F.spend).filter(Boolean);if(v.some(x=>isNaN(+x)||+x<0))errors.spend='Limits must be positive numbers';
+    const {daily:d,weekly:w,monthly:m}=F.spend;if(!errors.spend&&d&&w&&+d>+w)errors.spend='The daily limit can’t be more than the weekly limit';if(!errors.spend&&w&&m&&+w>+m)errors.spend='The weekly limit can’t be more than the monthly limit';}
+  if(n===5){if(!DAYS.some(d=>F.days[d]))errors.days='Select at least one day';if(F.from>=F.to)errors.time='The end time must be after the start time';}
+  return !Object.keys(errors).length;}
+function goTo(n){step=n;maxStep=Math.max(maxStep,n);errors={};render(true);}
+
+/* ---------- events ---------- */
+const J=$('#journey');
+document.addEventListener('click',e=>{const t=e.target;
+  const go=t.closest('[data-go]');if(go&&!go.disabled){goTo(+go.dataset.go);return;}
+  if(t.closest('[data-leave]')){e.preventDefault();if(dirty())confirmLeave();else location.href='restriction-profiles.html';return;}
+});
+J.addEventListener('click',e=>{const t=e.target;
+  if(t.closest('[data-back]')){goTo(step-1);return;}
+  if(t.closest('#next')){
+    if(step===STEPS.length){save();return;}
+    if(!validate(step)){render();const f=$('.is-err .inp,.is-err .slc,.err',J);(f&&f.matches('input,select')?f:$('#journey h1')).focus();return;}
+    goTo(step+1);return;}
+  const a=t.closest('[data-acc]');if(a){const r=F.rules.find(x=>x.id===a.dataset.acc);r.open=!r.open;render();$(`[data-acc="${r.id}"]`).focus();return;}
+  if(t.closest('[data-addrule]')){F.rules.forEach(r=>r.open=false);const r=newRule();F.rules.push(r);render();$(`#${r.id}-cat`).focus();return;}
+  const rm=t.closest('[data-rmrule]');if(rm){F.rules=F.rules.filter(r=>r.id!==rm.dataset.rmrule);render();$('[data-addrule]').focus();toast('Rule removed');return;}
+  const st=t.closest('[data-st]');if(st){F.rules.find(r=>r.id===st.dataset.st).status=st.dataset.v;render();$(`[data-st="${st.dataset.st}"][data-v="${st.dataset.v}"]`).focus();return;}
+  const p=t.closest('[data-panel]');if(p){const k=p.dataset.panel;openPanel[k]=!openPanel[k];render();$(`[data-panel="${k}"]`).focus();return;}
+  const at=t.closest('[data-addtag]');if(at){const k=at.dataset.addtag,inp=$('#add-'+k),v=inp.value.trim();if(!v){inp.focus();return;}
+    F.sites[k]=F.sites[k].filter(x=>x.value.toLowerCase()!==v.toLowerCase()).concat({value:v,mode:at.dataset.mode});render();$('#add-'+k).focus();return;}
+  const rt=t.closest('[data-rmtag]');if(rt){const k=rt.dataset.rmtag;F.sites[k]=F.sites[k].filter(x=>x.value!==rt.dataset.v);render();$('#add-'+k).focus();return;}
+  const sty=t.closest('[data-stype]');if(sty){F.sites.types[sty.dataset.stype]=sty.dataset.v;render();$(`[data-stype="${sty.dataset.stype}"][data-v="${sty.dataset.v}"]`).focus();return;}
+});
+J.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='name'){F.name=t.value;$('#name-cnt').textContent=`${t.value.length} / 50`;}
+  else if(t.id==='desc'){F.desc=t.value;$('#desc-cnt').textContent=`${t.value.length} / 200`;}
+  else if(t.dataset.spend)F.spend[t.dataset.spend]=t.value.trim();
+  else if(t.dataset.rule&&t.tagName==='INPUT')F.rules.find(r=>r.id===t.dataset.rule)[t.dataset.k]=t.value.trim();});
+J.addEventListener('change',e=>{const t=e.target;
+  if(t.name==='scope'){F.scope=t.value;F.target='';delete errors.target;render();$(`input[name=scope][value=${t.value}]`).focus();}
+  else if(t.id==='target'){F.target=t.value;if(t.value&&errors.target){delete errors.target;render();$('#target').focus();}}
+  else if(t.name==='violation'){F.violation=t.value;render();$(`input[name=violation][value=${t.value}]`).focus();}
+  else if(t.id==='alert')F.alert=t.checked;
+  else if(t.dataset.rule&&t.tagName==='SELECT'){const r=F.rules.find(x=>x.id===t.dataset.rule);r[t.dataset.k]=t.value;if(t.dataset.k==='category')r.product='';render();$('#'+t.id).focus();}
+  else if(t.id==='fallback')F.fallback=t.value;
+  else if(t.name==='netmode'){F.sites.netMode=t.value;render();$(`input[name=netmode][value=${t.value}]`).focus();}
+  else if(t.dataset.net){const k=t.dataset.net;F.sites.nets=t.checked?F.sites.nets.concat(k):F.sites.nets.filter(x=>x!==k);render();$(`[data-net="${k}"]`).focus();}
+  else if(t.dataset.day){F.days[t.dataset.day]=t.checked;if(errors.days){delete errors.days;render();$(`[data-day="${t.dataset.day}"]`).focus();}}
+  else if(t.id==='t-from'||t.id==='t-to'){F[t.id==='t-from'?'from':'to']=t.value;}});
+J.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id&&e.target.id.startsWith('add-')){e.preventDefault();$(`[data-addtag="${e.target.id.slice(4)}"][data-mode=include]`).click();}});
+
+/* ---------- save / leave ---------- */
+function save(){
+  const rules=F.rules.filter(r=>r.category).map(r=>r.product||r.category);
+  const sp=F.spend.daily?['£'+F.spend.daily+' / day']:F.spend.weekly?['£'+F.spend.weekly+' / week']:[];
+  const days=DAYS.filter(d=>F.days[d]);
+  const summary=[...(rules.length?rules:['All products']),...sp,...(days.length<7?[days.length===5&&!F.days.Saturday&&!F.days.Sunday?'Weekdays':days.map(d=>d.slice(0,3)).join(', ')]:[])].slice(0,4);
+  const p={id:'P-'+(1400+Math.floor(Math.random()*500)),name:F.name.trim(),rules:summary,level:F.scope==='L3'?'l3':'acc',scope:F.target.replace(/\s*\(.*\)$/,''),status:'active',cards:0,updated:'2026-11-23',by:'S. Example'};
+  try{sessionStorage.setItem('rp.created',JSON.stringify(p));}catch(e){}
+  location.href='restriction-profiles.html';
+}
+let lastFocus=null;
+function confirmLeave(){lastFocus=document.activeElement;
+  $('#modal').innerHTML=`<h3 id="m-title">Leave without saving?</h3><p>The profile you started won’t be saved.</p><div class="modal__acts"><button type="button" class="btn" data-m="stay">Keep editing</button><button type="button" class="btn btn--danger" data-m="leave">Leave without saving</button></div>`;
+  $('#mbd').hidden=false;$('[data-m=stay]').focus();
+  $('#modal').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;if(b.dataset.m==='leave')location.href='restriction-profiles.html';else closeModal();};}
+function closeModal(){$('#mbd').hidden=true;lastFocus&&lastFocus.focus();}
+$('#mbd').addEventListener('mousedown',e=>{if(e.target.id==='mbd')closeModal();});
+document.addEventListener('keydown',e=>{if($('#mbd').hidden)return;if(e.key==='Escape'){e.preventDefault();closeModal();}
+  if(e.key==='Tab'){const f=$$('#modal button'),i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}}});
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600);}
+
+render();
+</script>
+</body>
+</html>

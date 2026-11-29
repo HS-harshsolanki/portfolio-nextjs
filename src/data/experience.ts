@@ -5,9 +5,9 @@ export const experience: ExperienceRole[] = [
     id: "bp",
     company: "bp",
     title: "Design Lead, EU Fleet",
-    location: "London",
+    location: "Pune",
     period: "Dec 2022 – Present",
-    highlight: "$7M+ attributed revenue · 500K+ customers",
+    highlight: "$7M+ estimated cost impact · 500K+ customers",
     current: true,
   },
   {

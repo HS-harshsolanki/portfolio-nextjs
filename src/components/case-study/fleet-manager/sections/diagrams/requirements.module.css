@@ -1,0 +1,67 @@
+/* 07 Define: requirements dial. Animates transform, opacity, stroke-dashoffset and pathLength only. */
+.frame { position: relative; margin: 0; padding: 28px; border: 2px solid var(--ink); border-radius: 16px; background: var(--surface); background-image: var(--hatch); box-shadow: 6px 6px 0 var(--ink); color: var(--ink); min-width: 0; }
+.h { margin: 0 0 6px; font: 600 22px / 1.25 var(--serif); text-align: left; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.frame button:focus-visible { outline: 3px solid var(--verm-text); outline-offset: 3px; }
+
+.wrap { container-type: inline-size; }
+.stage { position: relative; max-width: 920px; margin: 0 auto; aspect-ratio: 920 / 760; }
+.svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.hubT { font: 600 22px var(--serif); fill: var(--cream); }
+.hubS { font: italic 400 15px var(--serif); fill: var(--on-dk-60); }
+
+.wedge { cursor: pointer; transition: transform 0.3s var(--ease); }
+.wedge[data-on="true"] { transform: translate(var(--px), var(--py)); }
+.fill { fill: var(--f); stroke: none; transition: fill 0.3s var(--ease); }
+.wedge[data-on="true"] .fill { fill: var(--verm); }
+.edge { stroke: var(--ink); stroke-width: 2.2px; }
+.wnum { font: 700 16px var(--label); fill: var(--ink); pointer-events: none; }
+.lead { stroke: var(--ink); stroke-width: 1.6px; }
+.leadOn { stroke: var(--verm); stroke-width: 2.4px; }
+.dotG { transform-box: fill-box; transform-origin: center; transition: transform 0.3s var(--ease); }
+.dotG[data-on="true"] { transform: scale(1.4); }
+.dot { fill: var(--ink); transition: fill 0.3s var(--ease); }
+.dotG[data-on="true"] .dot { fill: var(--verm); }
+
+.hubBar { display: none; }
+.list { list-style: none; margin: 0; padding: 0; }
+.item { position: absolute; left: calc(var(--x) / 920 * 100%); top: calc(var(--y) / 760 * 100%); width: calc((920 - var(--x) - 8) / 920 * 100%); }
+.row { display: block; width: 100%; min-height: 44px; padding: 6px 12px; border: 2px solid transparent; border-radius: 10px; background: transparent; color: var(--ink); text-align: left; cursor: pointer; font: inherit; transition: border-color 0.3s var(--ease), background 0.3s var(--ease), box-shadow 0.3s var(--ease); }
+.row[aria-pressed="true"] { border-color: var(--ink); background: var(--cream); box-shadow: 3px 3px 0 var(--ink); }
+@media (hover: hover) { .row:hover:not([aria-pressed="true"]) { border-color: var(--hair); } }
+.num { display: none; }
+.rt { display: block; font: 600 18px / 1.25 var(--serif); }
+.rd { display: block; font: 400 15px / 1.4 var(--serif); color: var(--ink); opacity: 0.72; }
+
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 14px; }
+.pills { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill { min-height: 44px; }
+.readout { font: 700 13px / 1 var(--label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--verm-text); }
+.capRow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 12px; }
+.cap { margin: 0; flex: 1; min-width: 200px; font: italic 400 15px / 1.4 var(--serif); color: var(--fg-60); }
+
+/* Under 900px of stage width the dial gives way to a numbered vertical list. CSS only. */
+@container (max-width: 899px) {
+  .stage { aspect-ratio: auto; max-width: none; }
+  .svg { display: none; }
+  .hubBar { display: grid; gap: 2px; margin-bottom: 14px; padding: 16px 20px; border-radius: 14px; background: var(--ink); color: var(--cream); }
+  .hbT { font: 600 20px / 1.25 var(--serif); }
+  .hbS { font: italic 400 15px / 1.4 var(--serif); color: var(--on-dk-60); }
+  .list { position: relative; }
+  .list::before { content: ""; position: absolute; left: 14px; top: 14px; bottom: 14px; border-left: 2px solid var(--ink); }
+  .item { position: relative; left: auto; top: auto; width: auto; padding-left: 40px; margin: 0 0 4px; }
+  .num { display: grid; place-items: center; position: absolute; left: 0; top: 14px; width: 28px; height: 28px; border: 2px solid var(--ink); border-radius: 50%; background: var(--fill); color: var(--ink); font: 700 13px / 1 var(--label); transition: background 0.3s var(--ease); }
+  .row[aria-pressed="true"] + .num { background: var(--verm); }
+  .row { min-height: 56px; padding: 8px 12px; }
+  .rt { font-size: 17px; }
+}
+@media (max-width: 760px) {
+  .frame { padding: 16px; box-shadow: 4px 4px 0 var(--ink); }
+  .h { font-size: 20px; }
+  .pills { width: 100%; }
+  .pills .pill { flex: 1; }
+  .capRow { flex-direction: column; align-items: stretch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wedge, .fill, .dotG, .dot, .row, .num { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+}

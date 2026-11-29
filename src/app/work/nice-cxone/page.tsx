@@ -2,59 +2,35 @@ import Link from "next/link";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { SHOW_DRAFT_CASES } from "@/lib/drafts";
 import { getCaseStudyNav } from "@/lib/case-study-nav";
+import { Cap, SectionDivider, MetaItem, PrincipleRow, OutcomeRow as BaseOutcomeRow, ScrollTable } from "@/components/case-study/primitives";
 
-export const metadata: Metadata = {
+const OutcomeRow = (props: React.ComponentProps<typeof BaseOutcomeRow>) => (
+  <BaseOutcomeRow {...props} compact />
+);
+
+// Drafts are hidden in production, so their metadata must not leak onto the 404 either.
+const DRAFT_METADATA: Metadata = {
+  robots: { index: false, follow: false },
   title: "NICE CXone — Harsh Solanki",
   description:
     "Redesigning the operational UX of an enterprise CCaaS platform — unifying fragmented workflows across agent desktop, WFM, and QA modules, and building an interaction system that holds under the pressure of live customer operations at scale.",
 };
 
+export function generateMetadata(): Metadata {
+  return SHOW_DRAFT_CASES ? DRAFT_METADATA : {};
+}
+
 // ─── Primitives ────────────────────────────────────────────────────────────
-
-function Cap({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary mb-4">
-      {children}
-    </p>
-  );
-}
-
-function SectionDivider() {
-  return <hr className="border-t border-border-light my-10" />;
-}
-
-function MetaItem({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary mb-1.5">
-        {label}
-      </p>
-      <p className="text-[13px] text-ink-primary leading-snug">{value}</p>
-    </div>
-  );
-}
 
 function FindingCard({ index, title, body }: { index: string; title: string; body: string }) {
   return (
     <div>
-      <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary mb-3">{index}</p>
-      <p className="text-[13px] font-medium text-ink-primary mb-2 leading-snug">{title}</p>
-      <p className="text-[12px] text-ink-secondary leading-relaxed">{body}</p>
-    </div>
-  );
-}
-
-function PrincipleRow({ title, body, tag }: { title: string; body: string; tag?: string }) {
-  return (
-    <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr_88px] gap-x-8 gap-y-1.5 py-4 -mx-5 px-5 border-b border-border-light last:border-b-0 items-start hover:bg-[#FAFAFA] transition-colors duration-150">
-      <p className="text-[13px] font-medium text-ink-primary leading-snug">{title}</p>
-      <p className="text-[13px] text-ink-secondary leading-relaxed">{body}</p>
-      {tag && (
-        <p className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary lg:text-right pt-0.5">
-          {tag}
-        </p>
-      )}
+      <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary mb-3">{index}</p>
+      <p className="text-xs font-medium text-ink-primary mb-2 leading-snug">{title}</p>
+      <p className="text-xs text-ink-secondary leading-relaxed">{body}</p>
     </div>
   );
 }
@@ -71,26 +47,16 @@ function Artifact({
   structure?: React.ReactNode;
 }) {
   return (
-    <div className={`border border-border-light bg-[#FAFAFA] ${height} flex flex-col`}>
+    <div className={`border border-border-light bg-surface-hover ${height} flex flex-col`}>
       <div className="border-b border-border-light px-5 py-2.5 flex items-center justify-between">
-        <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary">{label}</p>
-        {sublabel && <p className="text-[10px] text-ink-tertiary tracking-[0.04em]">{sublabel}</p>}
+        <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary">{label}</p>
+        {sublabel && <p className="text-2xs text-ink-secondary tracking-[0.04em]">{sublabel}</p>}
       </div>
       <div className="flex-1 flex items-start justify-start p-5">
         {structure ?? (
-          <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary m-auto">Diagram</p>
+          <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary m-auto">Diagram</p>
         )}
       </div>
-    </div>
-  );
-}
-
-function OutcomeRow({ area, signal, outcome }: { area: string; signal: string; outcome: string }) {
-  return (
-    <div className="grid grid-cols-1 lg:grid-cols-[160px_190px_1fr] gap-x-8 gap-y-1 py-4 -mx-5 px-5 border-b border-border-light last:border-b-0 items-start hover:bg-[#FAFAFA] transition-colors duration-150">
-      <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary pt-0.5">{area}</p>
-      <p className="text-[13px] font-medium text-ink-primary leading-snug">{signal}</p>
-      <p className="text-[13px] text-ink-secondary leading-relaxed">{outcome}</p>
     </div>
   );
 }
@@ -109,12 +75,12 @@ function EcosystemMap() {
       {layers.map((layer) => (
         <div key={layer.label} className="grid grid-cols-[96px_1fr] gap-px">
           <div className="bg-[#F4F4F4] flex items-center px-3 py-3.5">
-            <p className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary">{layer.label}</p>
+            <p className="text-2xs font-medium tracking-[0.1em] uppercase text-ink-secondary">{layer.label}</p>
           </div>
           <div className="flex gap-px">
             {layer.nodes.map((n) => (
               <div key={n} className="flex-1 bg-white border border-border-light flex items-center justify-center py-3.5 px-2">
-                <p className="text-[11px] text-ink-secondary text-center leading-tight">{n}</p>
+                <p className="text-2xs text-ink-secondary text-center leading-tight">{n}</p>
               </div>
             ))}
           </div>
@@ -141,8 +107,8 @@ function WorkflowAudit() {
       <div className="grid grid-cols-6 gap-px bg-border-light">
         {steps.map((s) => (
           <div key={s.step} className={`${stateStyle[s.state]} flex flex-col items-center justify-center py-5 px-2 text-center`}>
-            <p className="text-[11px] font-medium text-ink-primary mb-1.5">{s.step}</p>
-            <p className="text-[10px] tracking-wide uppercase text-ink-tertiary">
+            <p className="text-2xs font-medium text-ink-primary mb-1.5">{s.step}</p>
+            <p className="text-2xs tracking-wide uppercase text-ink-primary">
               {s.modules} {s.modules === 1 ? "module" : "modules"}
             </p>
           </div>
@@ -156,7 +122,7 @@ function WorkflowAudit() {
         ].map((l) => (
           <div key={l.label} className="flex items-center gap-1.5">
             <div className={`w-2.5 h-2.5 ${l.cls} border border-border-light shrink-0`} />
-            <p className="text-[10px] text-ink-tertiary">{l.label}</p>
+            <p className="text-2xs text-ink-secondary">{l.label}</p>
           </div>
         ))}
       </div>
@@ -176,14 +142,14 @@ function StakeholderMap() {
     <div className="divide-y divide-border-light">
       <div className="grid grid-cols-3 gap-x-8 py-2.5">
         {["User Role", "Engagement", "Primary Need"].map((h) => (
-          <p key={h} className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary">{h}</p>
+          <p key={h} className="text-2xs font-medium tracking-[0.1em] uppercase text-ink-secondary">{h}</p>
         ))}
       </div>
       {groups.map((g) => (
-        <div key={g.role} className="grid grid-cols-3 gap-x-8 py-3 items-start hover:bg-[#FAFAFA] -mx-5 px-5 transition-colors duration-150">
-          <p className="text-[13px] font-medium text-ink-primary">{g.role}</p>
-          <p className="text-[12px] text-ink-secondary leading-snug">{g.freq}</p>
-          <p className="text-[12px] text-ink-secondary leading-snug">{g.primary}</p>
+        <div key={g.role} className="grid grid-cols-3 gap-x-8 py-3 items-start hover:bg-surface-hover -mx-5 px-5 transition-colors duration-150">
+          <p className="text-xs font-medium text-ink-primary">{g.role}</p>
+          <p className="text-xs text-ink-secondary leading-snug">{g.freq}</p>
+          <p className="text-xs text-ink-secondary leading-snug">{g.primary}</p>
         </div>
       ))}
     </div>
@@ -199,24 +165,26 @@ function InteractionPatternMap() {
     { pattern: "Contextual Actions", modules: ["Agent Desktop", "QA", "Admin"] },
   ];
   return (
+    <ScrollTable>
     <div className="divide-y divide-border-light">
       <div className="grid grid-cols-[160px_1fr_72px] gap-x-6 py-2.5">
         {["Pattern", "Applied Across", "Status"].map((h) => (
-          <p key={h} className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary">{h}</p>
+          <p key={h} className="text-2xs font-medium tracking-[0.1em] uppercase text-ink-secondary">{h}</p>
         ))}
       </div>
       {patterns.map((p) => (
-        <div key={p.pattern} className="grid grid-cols-[160px_1fr_72px] gap-x-6 py-3 items-center -mx-5 px-5 hover:bg-[#FAFAFA] transition-colors duration-150">
-          <p className="text-[13px] font-medium text-ink-primary">{p.pattern}</p>
+        <div key={p.pattern} className="grid grid-cols-[160px_1fr_72px] gap-x-6 py-3 items-center -mx-5 px-5 hover:bg-surface-hover transition-colors duration-150">
+          <p className="text-xs font-medium text-ink-primary">{p.pattern}</p>
           <div className="flex flex-wrap gap-1.5">
             {p.modules.map((m) => (
-              <span key={m} className="text-[11px] border border-border-light px-2 py-0.5 text-ink-secondary">{m}</span>
+              <span key={m} className="text-2xs border border-border-light px-2 py-0.5 text-ink-secondary">{m}</span>
             ))}
           </div>
-          <p className="text-[10px] font-medium tracking-[0.08em] uppercase text-ink-tertiary">Unified</p>
+          <p className="text-2xs font-medium tracking-[0.08em] uppercase text-ink-secondary">Unified</p>
         </div>
       ))}
     </div>
+    </ScrollTable>
   );
 }
 
@@ -237,37 +205,37 @@ function BeforeAfterWorkflow() {
   return (
     <div className="grid grid-cols-2 gap-px bg-border-light">
       <div className="bg-[#F7F7F7] p-6">
-        <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary mb-5">
+        <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary mb-5">
           Before — Fragmented Workflow
         </p>
         <ol className="space-y-2.5 mb-6">
           {before.map((step, i) => (
             <li key={i} className="flex gap-3 items-start">
-              <span className="text-[10px] text-ink-tertiary font-medium pt-0.5 w-4 shrink-0 tabular-nums">{i + 1}</span>
-              <p className="text-[12px] text-ink-secondary leading-snug">{step}</p>
+              <span className="text-2xs text-ink-secondary font-medium pt-0.5 w-4 shrink-0 tabular-nums">{i + 1}</span>
+              <p className="text-xs text-ink-secondary leading-snug">{step}</p>
             </li>
           ))}
         </ol>
         <div className="border-t border-border-light pt-3">
-          <p className="text-[11px] text-ink-tertiary">
+          <p className="text-2xs text-ink-secondary">
             5 context switches &nbsp;·&nbsp; 4 modules &nbsp;·&nbsp; ~3 min overhead per call
           </p>
         </div>
       </div>
       <div className="bg-white p-6">
-        <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-secondary mb-5">
+        <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary mb-5">
           After — Unified Workspace
         </p>
         <ol className="space-y-2.5 mb-6">
           {after.map((step, i) => (
             <li key={i} className="flex gap-3 items-start">
-              <span className="text-[10px] text-ink-secondary font-medium pt-0.5 w-4 shrink-0 tabular-nums">{i + 1}</span>
-              <p className="text-[12px] text-ink-primary leading-snug">{step}</p>
+              <span className="text-2xs text-ink-secondary font-medium pt-0.5 w-4 shrink-0 tabular-nums">{i + 1}</span>
+              <p className="text-xs text-ink-primary leading-snug">{step}</p>
             </li>
           ))}
         </ol>
         <div className="border-t border-border-light pt-3">
-          <p className="text-[11px] text-ink-secondary">
+          <p className="text-2xs text-ink-secondary">
             1 persistent workspace &nbsp;·&nbsp; context preserved &nbsp;·&nbsp; auto-logged on submit
           </p>
         </div>
@@ -279,6 +247,8 @@ function BeforeAfterWorkflow() {
 // ─── Page ──────────────────────────────────────────────────────────────────
 
 export default function NiceCXoneCaseStudy() {
+  // Draft: hidden in production (see src/lib/drafts.ts).
+  if (!SHOW_DRAFT_CASES) notFound();
   const { prev, next } = getCaseStudyNav("/work/nice-cxone");
   return (
     <div className="min-h-screen bg-surface-primary">
@@ -320,14 +290,14 @@ export default function NiceCXoneCaseStudy() {
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-3 mb-8">
             <div className="space-y-3">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Enterprise contact centers are among the most operationally
                 demanding software environments in existence. Agents handle
                 dozens of live interactions per shift — switching channels,
                 navigating multiple applications, and escalating complex
                 cases — often without pause.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 CXone is a cloud-based CCaaS platform serving mid-market to
                 enterprise clients. It spans omnichannel routing, workforce
                 management, analytics, and quality assurance — used by
@@ -336,7 +306,7 @@ export default function NiceCXoneCaseStudy() {
               </p>
             </div>
             <div className="space-y-3">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 The cognitive load in this environment is compressive. Agents
                 must hold customer context, navigate administrative workflows,
                 follow compliance scripts, and resolve issues — all in real
@@ -344,7 +314,7 @@ export default function NiceCXoneCaseStudy() {
                 degrades service quality, increases handle time, and drives
                 agent attrition at measurable scale.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Designing for this context means designing for operational
                 pressure, not ideal conditions. Every pattern must function
                 under time constraints, interruptions, and high emotional stakes.
@@ -362,7 +332,7 @@ export default function NiceCXoneCaseStudy() {
           <h2 className="text-2xl lg:text-[1.75rem] font-light text-ink-primary mb-4 leading-snug tracking-[-0.02em]">
             Accumulated product debt across six functional modules
           </h2>
-          <p className="text-[13px] text-ink-secondary leading-relaxed max-w-2xl mb-7">
+          <p className="text-xs text-ink-secondary leading-relaxed max-w-2xl mb-7">
             CXone had expanded rapidly through acquisitions and feature
             development cycles. Each module carried its own interaction logic,
             visual language, and navigation model. Agents moving between
@@ -378,10 +348,10 @@ export default function NiceCXoneCaseStudy() {
               { n: "05", t: "Design Debt",                       b: "Components built independently across teams. No shared token system, no pattern library, no design review process crossing module boundaries." },
               { n: "06", t: "Escalation Friction",               b: "Case hand-off required manual status tracking. Agents lost context on transfer; supervisors had limited real-time visibility into in-flight work." },
             ].map((item) => (
-              <div key={item.n} className="bg-surface-primary p-5 hover:bg-[#FAFAFA] transition-colors duration-150">
-                <p className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary mb-2.5">{item.n}</p>
-                <p className="text-[13px] font-medium text-ink-primary mb-1.5 leading-snug">{item.t}</p>
-                <p className="text-[12px] text-ink-secondary leading-relaxed">{item.b}</p>
+              <div key={item.n} className="bg-surface-primary p-5 hover:bg-surface-hover transition-colors duration-150">
+                <p className="text-2xs font-medium tracking-[0.1em] uppercase text-ink-secondary mb-2.5">{item.n}</p>
+                <p className="text-xs font-medium text-ink-primary mb-1.5 leading-snug">{item.t}</p>
+                <p className="text-xs text-ink-secondary leading-relaxed">{item.b}</p>
               </div>
             ))}
           </div>
@@ -397,13 +367,13 @@ export default function NiceCXoneCaseStudy() {
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-3 mb-8">
             <div className="space-y-3">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Research began with a structured workflow audit across agent
                 desktop, supervisor console, and administration modules —
                 mapping actual task flows, not documented ones, to identify
                 where agents diverged from intended paths.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Contextual observation revealed patterns survey data had missed:
                 use of browser history as navigation, copy-pasting between
                 screens to preserve context, and self-made cheat sheets for
@@ -411,13 +381,13 @@ export default function NiceCXoneCaseStudy() {
               </p>
             </div>
             <div className="space-y-3">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Stakeholder interviews with operations managers, workforce
                 planners, and IT administrators surfaced a second layer of
                 friction — configuration overhead, governance gaps, and the
                 long-term cost of maintaining customisations across deployments.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Scenario-based usability sessions with experienced agents
                 produced quantifiable findings on error rates, completion
                 times, and recovery behaviours.
@@ -426,7 +396,7 @@ export default function NiceCXoneCaseStudy() {
           </div>
           <div className="border border-border-light mb-5">
             <div className="border-b border-border-light px-5 py-2.5">
-              <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary">
+              <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary">
                 Stakeholder Map — User Roles &amp; Primary Needs
               </p>
             </div>
@@ -434,7 +404,7 @@ export default function NiceCXoneCaseStudy() {
           </div>
           <div className="border border-border-light mb-5">
             <div className="border-b border-border-light px-5 py-2.5">
-              <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary">
+              <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary">
                 Workflow Audit — Call Handling · Module Fragmentation by Stage
               </p>
             </div>
@@ -462,7 +432,7 @@ export default function NiceCXoneCaseStudy() {
           <h2 className="text-2xl lg:text-[1.75rem] font-light text-ink-primary mb-4 leading-snug tracking-[-0.02em]">
             One interaction model across six modules
           </h2>
-          <p className="text-[13px] text-ink-secondary leading-relaxed max-w-2xl mb-8">
+          <p className="text-xs text-ink-secondary leading-relaxed max-w-2xl mb-8">
             The most significant design leverage in a platform of this scale is
             not at the screen level — it is at the system level. Fixing
             individual screens without addressing the underlying interaction
@@ -476,7 +446,7 @@ export default function NiceCXoneCaseStudy() {
           <div className="border border-border-light mb-6">
             <div className="border-b border-border-light px-5 py-2.5 grid grid-cols-1 lg:grid-cols-[220px_1fr_88px] gap-x-8">
               {["Design Principle", "Operational Rationale", "Layer"].map((h) => (
-                <p key={h} className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary">{h}</p>
+                <p key={h} className="text-2xs font-medium tracking-[0.1em] uppercase text-ink-secondary">{h}</p>
               ))}
             </div>
             <div className="px-5">
@@ -489,7 +459,7 @@ export default function NiceCXoneCaseStudy() {
           </div>
           <div className="border border-border-light">
             <div className="border-b border-border-light px-5 py-2.5">
-              <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary">
+              <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary">
                 Interaction Pattern Coverage — Unified Across Modules
               </p>
             </div>
@@ -507,37 +477,37 @@ export default function NiceCXoneCaseStudy() {
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-3 mb-8">
             <div className="space-y-3">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 The agent desktop redesign started with the cognitive model, not
                 the layout. Mapping what an agent needs before, during, and
                 after a call allowed the layout to be structured around task
                 progression rather than feature availability.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Primary surfaces — call controls, customer context, disposition
                 — were consolidated into a persistent workspace. Secondary
                 functions were accessible on demand but removed from the primary
                 visual field.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Form design was restructured to follow task sequence rather than
                 data model — fields grouped by what an agent needs to know, not
                 by what the database stores.
               </p>
             </div>
             <div className="space-y-3">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Navigation was simplified from a deep module-based hierarchy to
                 a task-oriented model. Any primary workflow reachable in three
                 or fewer interactions from a cold start.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Typography and density were calibrated for operational
                 readability: contrast under variable call center lighting,
                 density that respected cognitive limits without hiding
                 critical data.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 The supervisor view was rebuilt around a real-time operational
                 model — queue health, agent states, and escalation needs
                 visible at a glance without drilling into individual records.
@@ -546,7 +516,7 @@ export default function NiceCXoneCaseStudy() {
           </div>
           <div className="border border-border-light">
             <div className="border-b border-border-light px-5 py-2.5">
-              <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary">
+              <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary">
                 Workflow Redesign — Inbound Call Handling
               </p>
             </div>
@@ -562,7 +532,7 @@ export default function NiceCXoneCaseStudy() {
           <h2 className="text-2xl lg:text-[1.75rem] font-light text-ink-primary mb-4 leading-snug tracking-[-0.02em]">
             Constraints that shaped every decision at the system level
           </h2>
-          <p className="text-[13px] text-ink-secondary leading-relaxed max-w-2xl mb-7">
+          <p className="text-xs text-ink-secondary leading-relaxed max-w-2xl mb-7">
             Enterprise product design operates under a different constraint set
             than consumer. Solutions must be governable, configurable, and
             defensible at the organisational level — not just usable at the
@@ -576,9 +546,9 @@ export default function NiceCXoneCaseStudy() {
               { title: "Engineering Constraints",            body: "The technical architecture imposed real constraints per release window. Design decisions were made with explicit awareness of implementation cost, and trade-offs were documented and communicated." },
               { title: "Governance & Compliance",            body: "Enterprise clients require audit trails, permission models, and approval workflows. UX patterns surfaced governance affordances without subordinating operational efficiency to administrative overhead." },
             ].map((item) => (
-              <div key={item.title} className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-x-8 gap-y-1 px-5 py-4 hover:bg-[#FAFAFA] transition-colors duration-150">
-                <p className="text-[13px] font-medium text-ink-primary leading-snug">{item.title}</p>
-                <p className="text-[13px] text-ink-secondary leading-relaxed">{item.body}</p>
+              <div key={item.title} className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-x-8 gap-y-1 px-5 py-4 hover:bg-surface-hover transition-colors duration-150">
+                <p className="text-xs font-medium text-ink-primary leading-snug">{item.title}</p>
+                <p className="text-xs text-ink-secondary leading-relaxed">{item.body}</p>
               </div>
             ))}
           </div>
@@ -592,7 +562,7 @@ export default function NiceCXoneCaseStudy() {
           <h2 className="text-2xl lg:text-[1.75rem] font-light text-ink-primary mb-4 leading-snug tracking-[-0.02em]">
             Operational outcomes across agent, supervisor, and delivery teams
           </h2>
-          <p className="text-[13px] text-ink-secondary leading-relaxed max-w-2xl mb-7">
+          <p className="text-xs text-ink-secondary leading-relaxed max-w-2xl mb-7">
             Outcomes were tracked across usability benchmarking, early-access
             telemetry, and structured retrospectives with QA, training, and
             engineering leads. Work shipped incrementally across multiple release
@@ -601,7 +571,7 @@ export default function NiceCXoneCaseStudy() {
           <div className="border border-border-light divide-y divide-border-light">
             <div className="grid grid-cols-1 lg:grid-cols-[160px_190px_1fr] gap-x-8 px-5 py-2.5">
               {["Area", "Signal", "Outcome"].map((h) => (
-                <p key={h} className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary">{h}</p>
+                <p key={h} className="text-2xs font-medium tracking-[0.1em] uppercase text-ink-secondary">{h}</p>
               ))}
             </div>
             <div className="px-5">
@@ -625,13 +595,13 @@ export default function NiceCXoneCaseStudy() {
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-6">
             <div className="space-y-4 border-t border-border-light pt-6">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Enterprise UX problems are organisational problems wearing a
                 design costume. The fragmentation we observed in the product
                 was a direct reflection of how it was built — siloed teams,
                 independent roadmaps, no cross-functional review process.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Design systems work in enterprise contexts only when they carry
                 organisational backing. A component library without a governance
                 model is a suggestion, not a standard. Part of the work was
@@ -640,7 +610,7 @@ export default function NiceCXoneCaseStudy() {
                 guidelines, and getting engineering and PM alignment on the
                 pattern library as a product dependency — not a design artifact.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 I learned to prioritise operational research over attitudinal
                 research in this context. What agents say they need and what
                 they actually do under load are reliably different. The real
@@ -648,7 +618,7 @@ export default function NiceCXoneCaseStudy() {
               </p>
             </div>
             <div className="space-y-4 border-t border-border-light pt-6">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Working within engineering and roadmap constraints forced a
                 discipline I now value: finding the highest-leverage design move
                 within a bounded scope. Not every problem can be solved in a
@@ -656,14 +626,14 @@ export default function NiceCXoneCaseStudy() {
                 sequencing legible to stakeholders — is a core leadership
                 responsibility.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 If I were approaching this again, I would invest more in
                 cross-module journey mapping earlier in the process. We
                 identified workflow fragmentation primarily through observation;
                 a more systematic mapping exercise would have produced a sharper
                 prioritisation framework faster.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 What this work reinforced above all: the goal is not beautiful
                 screens. The goal is operational confidence — giving people the
                 information and controls they need to do their jobs well, under
@@ -693,7 +663,7 @@ export default function NiceCXoneCaseStudy() {
             ) : (
               <Link
                 href="/#work"
-                className="inline-flex items-center gap-1.5 text-[12px] text-ink-tertiary hover:text-ink-primary transition-colors duration-200"
+                className="inline-flex items-center gap-1.5 text-xs text-ink-secondary hover:text-ink-primary transition-colors duration-200"
               >
                 <span>←</span>
                 <span>Back to work</span>

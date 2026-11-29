@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fleet Portal – Restriction profiles</title>
+<!--
+  Restriction profiles list, rebuilt on a neutral design system, with the same shell as app.html.
+  Components used (shared/design_system): AppLayout · Sidebar/NavMenu · Hero · Button · Tile · TextInput · Select · Pill
+  · Table · Badge (active / light, plus the L2/L3/Account hierarchy badges from app.html) · Tooltip · Pagination · Modal · Toast.
+  All data is placeholder.
+-->
+<style>
+@font-face{font-family:Roboto;font-weight:300;src:url("fonts/Roboto-Light.ttf") format("truetype")}
+@font-face{font-family:Roboto;font-weight:400;src:url("fonts/Roboto-Regular.ttf") format("truetype")}
+@font-face{font-family:Roboto;font-weight:500;src:url("fonts/Roboto-Medium.ttf") format("truetype")}
+:root{
+  --bg-1:#FFFFFF;--bg-2:#FAFAFA;--bg-3:#F2F2F2;--bg-4:#EDEDED;
+  --fg:#111111;--g4:#DEDEDE;--g5:#CCCCCC;
+  --t1:#111111;--t-def:rgba(17,17,17,.84);--t-grey:rgba(17,17,17,.64);--t-ph:rgba(17,17,17,.60);
+  --link:#002bbc;--focus:#304ffe;--green:#2f5d50;
+  --danger:#e64949;--active:#badeff;--light:#E8E8E8;--warn-l:#ffebb2;
+  --r-sm:3px;--r-base:5px;--r-xl:12px;--r-pill:999px;
+  --sh-lg:0 20px 30px 0 rgba(35,35,35,.2);--sh-base:0 12px 16px 0 rgba(35,35,35,.2);
+  --side-w:320px;--top-h:72px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{font-family:Roboto,sans-serif;color:var(--t-def);background:var(--bg-1);font-size:14px;line-height:1.5;letter-spacing:.1px;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+svg{display:block;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:is(button,a,input,select):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* ---------- shell (AppLayout, same as app.html) ---------- */
+#app{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr);grid-template-rows:var(--top-h) 1fr;min-height:100vh}
+#brand{grid-column:1;grid-row:1;display:flex;align-items:center;gap:3px;padding:0 20px;border-bottom:1px solid var(--bg-4);background:var(--bg-1);position:sticky;top:0;z-index:50}
+#topbar{grid-column:2;grid-row:1;display:flex;align-items:center;gap:20px;padding:0 28px 0 40px;border-bottom:1px solid var(--bg-4);background:var(--bg-1);position:sticky;top:0;z-index:50}
+.nav-arrows{display:flex;gap:20px;margin-right:auto}
+.nav-arrows button{width:24px;height:24px;display:grid;place-items:center;color:var(--t-def);border-radius:50%}
+.nav-arrows button:hover{background:var(--bg-3)}
+.topsearch{width:min(570px,45vw);height:40px;border:1px solid var(--g4);padding:0 14px;font:inherit;font-size:14px;color:var(--t1);background:var(--bg-1)}
+.topsearch::placeholder{color:var(--t-ph)}
+#side{grid-column:1;grid-row:2;position:sticky;top:var(--top-h);height:calc(100vh - var(--top-h));display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--bg-4);background:var(--bg-1);z-index:5}
+.acct,.user{display:flex;align-items:center;gap:14px;width:calc(100% - 32px);margin:0 16px;padding:0 20px;text-align:left;height:82px}
+.acct{border-bottom:1px solid var(--bg-4);font-size:16px;font-weight:500;color:var(--t1)}
+.acct:hover{background:var(--bg-2)}
+.user{border-top:1px solid var(--bg-4);font-size:15px;color:var(--t-def)}
+.acct .ud,.user .ud{margin-left:auto;color:var(--t1)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--bg-4);display:grid;place-items:center;font-size:12px;color:var(--t-def);position:relative;flex:none}
+.av .on{position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:#5b7f74;border:2px solid #fff}
+#nav{padding:14px 16px}
+.navi{display:flex;align-items:center;gap:14px;height:44px;padding:0 16px;margin-bottom:1px;border-radius:var(--r-base);font-size:14px;color:var(--t-def)}
+.navi:hover{background:var(--bg-3)}
+.navi[aria-current=page]{background:var(--bg-4);color:var(--t1)}
+.navi svg{color:var(--t-grey)}
+.navi--gap{margin-top:20px}
+main{grid-column:2;grid-row:2;background:var(--bg-3);min-width:0;display:flex;flex-direction:column}
+
+/* ---------- Hero ---------- */
+.hero{min-height:133px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:24px 40px;color:#fff;background:linear-gradient(112deg,#3a6e5f 0%,#2f5d50 48%,#244a3f 100%)}
+.hero h1{font-size:36px;font-weight:300;line-height:48px;letter-spacing:.3px;margin-right:auto}
+.hero__acts{display:flex;gap:12px;flex-wrap:wrap}
+.crumb{display:flex;align-items:center;gap:8px;padding:0 40px;height:36px;background:var(--bg-2);border-bottom:1px solid var(--bg-4);font-size:11px;color:var(--t-grey)}
+.crumb .sl{color:var(--t-ph)}.crumb [aria-current]{color:var(--t1)}
+.crumb a:hover{text-decoration:underline}
+
+/* ---------- Button ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 16px;border:1px solid var(--g5);border-radius:var(--r-base);background:var(--bg-1);font-size:12px;color:var(--t-def);white-space:nowrap}
+.btn:hover{background:var(--bg-3)}
+.btn--lg{height:40px;padding:0 20px;font-size:14px}
+.btn--inv{background:transparent;border-color:rgba(255,255,255,.75);color:#fff}           /* appearance=inverted, outline */
+.btn--inv:hover{background:rgba(255,255,255,.12)}
+.btn--white{background:#fff;border-color:#fff;color:var(--t1)}                            /* appearance=inverted, solid */
+.btn--white:hover{background:#f2f2f2}
+.btn--danger{background:var(--danger);border-color:var(--danger);color:#fff}
+.btn--danger:hover{background:#cf3b3b}
+.hero .btn:focus-visible{outline-color:#fff}
+
+/* ---------- Tile (KPI) ---------- */
+.content{padding:28px 40px 0}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.tile{background:var(--bg-1);border-radius:var(--r-xl);padding:20px 24px 22px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.tile__lab{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--t-grey);display:flex;align-items:center;gap:8px}
+.tile__lab svg{color:var(--t-grey)}
+.tile__val{font-size:32px;font-weight:300;line-height:40px;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile__val--sm{font-size:20px;line-height:40px;font-weight:400}
+.tile__sub{font-size:12px;color:var(--t-grey)}
+@media (max-width:1280px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- list card: filters + table ---------- */
+.card{background:var(--bg-1);border-radius:var(--r-xl);padding:22px 24px 8px;margin-top:24px}
+.card__head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:16px}
+.card__head h2{font-size:18px;font-weight:400;color:var(--t1)}
+.card__head .cnt{font-size:12px;color:var(--t-grey)}
+.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ti{position:relative;flex:0 1 360px;min-width:220px}
+.ti svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--t-grey)}
+.ti input{width:100%;height:40px;border:1px solid var(--g4);padding:0 34px 0 36px;font:inherit;font-size:13.5px;color:var(--t1);background:var(--bg-1)}
+.ti input::placeholder{color:var(--t-ph)}
+.ti input:focus{outline:0;border-color:var(--fg)}
+.ti .x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px;height:28px;display:grid;place-items:center;border-radius:50%;color:var(--t-grey)}
+.ti .x:hover{background:var(--bg-3)}
+.sel{position:relative}
+.sel select{appearance:none;height:40px;border:1px solid var(--g4);background:var(--bg-1);padding:0 36px 0 14px;font:inherit;font-size:13.5px;color:var(--t1);cursor:pointer}
+.sel select:hover{border-color:var(--g5)}.sel select:focus{outline:0;border-color:var(--fg)}
+.sel svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--t1)}
+.chips{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:28px;margin-top:14px}
+.fchip{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 13px;border-radius:var(--r-pill);background:var(--bg-4);font-size:11px;color:var(--t-def)}
+.fchip button{display:grid;place-items:center;width:16px;height:16px;color:var(--t-grey);border-radius:50%}
+.fchip button:hover{background:var(--g4)}
+.fchip--o{background:var(--bg-1);border:1px solid var(--g5);text-transform:uppercase;letter-spacing:.3px}
+.fchip--o:hover{background:var(--bg-3)}
+
+table.tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;margin-top:10px}
+.tbl th{height:44px;padding:0 14px;text-align:left;font-weight:400;font-size:12px;color:var(--t-def);border-bottom:1px solid var(--g4);white-space:nowrap}
+.tbl th.num,.tbl td.num{text-align:right}
+.tbl td{padding:16px 14px;border-bottom:1px solid var(--bg-4);vertical-align:top}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover td{background:var(--bg-2)}
+.tbl .main{display:block;color:var(--t1);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbl small{display:block;font-size:12px;color:var(--t-grey);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbl .mono{font-variant-numeric:tabular-nums;letter-spacing:.4px}
+.sortb{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:inherit;height:28px}
+.sortb svg{color:var(--t-ph)}
+th[aria-sort] .sortb svg{color:var(--t1)}
+th[aria-sort=descending] .sortb svg{transform:rotate(180deg)}
+
+/* Pill (restriction summary) */
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--r-pill);background:var(--bg-3);font-size:11.5px;color:var(--t-def);white-space:nowrap}
+/* Badge (DS appearances) */
+.badge{display:inline-block;padding:6px 10px;border-radius:2px;font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;white-space:nowrap;line-height:1.2}
+.badge--active{background:var(--active);color:#17325a}
+.badge--inactive{background:var(--light);color:#333}
+.hlb--l2{background:#ece5f6;color:#3e17ab}.hlb--l3{background:#ffedf0;color:#9e3232}.hlb--acc{background:#e1f5fd;color:#005997}
+.base{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:2px 8px;border:1px solid #b7cfc6;border-radius:var(--r-pill);background:#e6efeb;color:#2f5d50;font-size:10.5px;letter-spacing:.3px;vertical-align:2px;white-space:nowrap}
+.pname{display:flex;align-items:center;min-width:0}
+.pname .main{min-width:0}
+
+/* icon actions + Tooltip */
+.acts{display:flex;justify-content:flex-end;gap:2px}
+.ib{position:relative;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;color:var(--t-def)}
+.ib:hover{background:var(--bg-4);color:var(--t1)}
+.ib--del{color:var(--danger)}
+.ib--del:hover{background:#ffedf0;color:#b22d2d}
+.ib[aria-disabled=true]{color:var(--g5);cursor:not-allowed}
+.ib[aria-disabled=true]:hover{background:none}
+.ib .tt{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);padding:6px 10px;border-radius:var(--r-sm);background:#111;color:#fff;font-size:11.5px;line-height:1.35;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s;z-index:20}
+.ib:last-child .tt{left:auto;right:0;transform:none}
+.ib:hover .tt,.ib:focus-visible .tt{opacity:1;visibility:visible}
+
+.empty{padding:64px 20px;text-align:center;color:var(--t-grey)}
+.empty h4{font-size:15px;font-weight:500;color:var(--t1);margin-bottom:4px}
+.empty .btn{margin-top:16px}
+
+/* ---------- Pagination ---------- */
+.pager{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:28px 4px 40px;font-size:13px;color:var(--t-def)}
+.pager>:last-child{justify-self:end}
+.pg{display:flex;align-items:center;gap:8px}
+.pg button{min-width:30px;height:30px;border-radius:var(--r-pill);display:grid;place-items:center;font-size:12px;padding:0 4px}
+.pg button:hover{background:var(--bg-4)}
+.pg button[aria-current=page]{background:var(--fg);color:#fff;min-width:36px;height:36px;font-size:13px}
+.pg button:disabled{color:var(--t-ph);cursor:default;background:none}
+.psel select{height:36px;border:1px solid var(--g4);border-radius:var(--r-sm);background:var(--bg-1);padding:0 10px;font:inherit;font-size:13px;margin:0 10px}
+
+/* ---------- footer ---------- */
+.foot{margin-top:auto;background:#ededed;padding:32px 40px 36px;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:20px;font-size:13px;color:var(--t-grey)}
+.foot b{display:block;font-size:15px;font-weight:500;color:var(--t1);margin-bottom:6px}
+.foot a{display:block;margin-bottom:10px}.foot a:hover{text-decoration:underline}
+
+/* ---------- Modal ---------- */
+.mbd{position:fixed;inset:0;background:rgba(17,17,17,.45);z-index:90;display:grid;place-items:center;padding:20px}
+.modal{width:min(480px,100%);background:var(--bg-1);border-radius:var(--r-base);box-shadow:var(--sh-lg);padding:28px 28px 24px}
+.modal h3{font-size:20px;font-weight:400;color:var(--t1);margin-bottom:10px}
+.modal p{font-size:14px;color:var(--t-def)}
+.modal p+p{margin-top:8px}
+.modal .note{margin-top:16px;padding:12px 14px;border-radius:var(--r-sm);background:var(--warn-l);font-size:13px;color:#5a4300}
+.modal__acts{display:flex;justify-content:flex-end;gap:12px;margin-top:24px}
+
+#toast{position:fixed;left:calc(var(--side-w) + 24px);bottom:24px;background:#111;color:#fff;font-size:13px;padding:12px 16px;border-radius:var(--r-base);z-index:100;box-shadow:var(--sh-base);max-width:520px}
+@media (prefers-reduced-motion:reduce){.ib .tt{transition:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="brand" aria-label="Fleet Portal"></div>
+  <header id="topbar">
+    <div class="nav-arrows">
+      <button aria-label="Back" onclick="history.back()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button aria-label="Forward" onclick="history.forward()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="m6 3 5 5-5 5"/></svg></button>
+    </div>
+    <label class="sr" for="topsearch">Search accounts</label><input class="topsearch" id="topsearch" placeholder="Search here" autocomplete="off">
+  </header>
+
+  <aside id="side">
+    <div>
+      <button class="acct" type="button"><span class="av">G</span><span>ACC-000123</span><svg class="ud" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor"><path d="m4 5.5 3-3 3 3M4 8.5l3 3 3-3"/></svg></button>
+      <nav id="nav" aria-label="Main">
+        <a class="navi" href="app.html#/home"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor"><rect x="2.5" y="2.5" width="6" height="6"/><rect x="11.5" y="2.5" width="6" height="6"/><rect x="2.5" y="11.5" width="6" height="6"/><rect x="11.5" y="11.5" width="6" height="6"/></svg>Dashboard</a>
+        <a class="navi" href="app.html#/transactions"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor"><path d="M4 2.5h12v15l-2.2-1.4L12 17.5l-2-1.4-2 1.4-1.8-1.4L4 17.5z"/><path d="M7 6.5h6M7 10h6"/></svg>All transactions</a>
+        <a class="navi" href="restriction-profiles.html" aria-current="page"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor"><path d="M10 2.5 3.5 5v4.6c0 4 2.8 6.9 6.5 7.9 3.7-1 6.5-3.9 6.5-7.9V5z"/><path d="m7.3 10 1.9 1.9 3.6-3.8"/></svg>Restriction profiles</a>
+        <a class="navi navi--gap" href="app.html#/p/colleagues"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor"><circle cx="7.5" cy="6.5" r="3"/><path d="M2 16c.4-3 2.5-5 5.5-5s4.5 1.4 5 3.5"/><circle cx="15" cy="13.5" r="1.6"/></svg>Colleagues</a>
+        <a class="navi" href="app.html#/p/exchange-rates"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor"><path d="M6 17V4M3 7l3-3 3 3M14 3v13M11 13l3 3 3-3"/></svg>Reports</a>
+        <a class="navi" href="app.html#/p/list-prices"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor"><path d="M3 5h2M3 10h2M3 15h2M8 5h9M8 10h9M8 15h9"/></svg>Settings</a>
+      </nav>
+    </div>
+    <div class="user"><span class="av">AB<i class="on"></i></span><span>Sam Example</span><svg class="ud" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor"><path d="m4 5.5 3-3 3 3M4 8.5l3 3 3-3"/></svg></div>
+  </aside>
+
+  <main id="main">
+    <section class="hero">
+      <h1>Restriction profiles</h1>
+      <div class="hero__acts">
+        <button type="button" class="btn btn--lg btn--inv" data-todo="Bulk assign">Bulk assign</button>
+        <button type="button" class="btn btn--lg btn--inv" data-todo="Audit trail">Audit trail</button>
+        <a class="btn btn--lg btn--white" href="restriction-profiles-create.html"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg>Create profile</a>
+      </div>
+    </section>
+    <nav class="crumb" aria-label="Breadcrumb"><a href="app.html#/home">ACC-000123</a><span class="sl" aria-hidden="true">/</span><span aria-current="page">Restriction profiles</span></nav>
+
+    <div class="content">
+      <section class="tiles" aria-label="Summary" id="tiles"></section>
+
+      <section class="card" aria-labelledby="list-h">
+        <div class="card__head"><h2 id="list-h">Profiles</h2><span class="cnt" id="cnt" aria-live="polite"></span></div>
+        <div class="filters" role="search">
+          <div class="ti"><svg width="15" height="15" viewBox="0 0 14 14" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="6" cy="6" r="4.5"/><path d="m9.5 9.5 3 3"/></svg>
+            <label class="sr" for="q">Search profiles</label><input id="q" placeholder="Search by profile name or ID" autocomplete="off">
+            <button type="button" class="x" id="qx" aria-label="Clear search" hidden><svg width="10" height="10" viewBox="0 0 8 8" stroke="currentColor" aria-hidden="true"><path d="m1 1 6 6M7 1 1 7"/></svg></button></div>
+          <div class="sel"><label class="sr" for="fs">Status</label><select id="fs"><option value="">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" aria-hidden="true"><path d="m3 5 4 4 4-4"/></svg></div>
+          <div class="sel"><label class="sr" for="fl">Level</label><select id="fl"><option value="">All levels</option><option value="l2">L2</option><option value="l3">L3</option><option value="acc">Account</option></select><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" aria-hidden="true"><path d="m3 5 4 4 4-4"/></svg></div>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div id="list"></div>
+      </section>
+      <div class="pager" id="pager"></div>
+    </div>
+
+    <footer class="foot">
+      <div><b>Fleet Portal</b>© 2026 Fleet Portal. Sample data.</div>
+      <div><a href="app.html#/p/legal-notice">Legal notice</a><a href="app.html#/p/privacy-statement">Privacy statement</a></div>
+      <div><a href="app.html#/p/contact-us">Contact us</a></div>
+    </footer>
+  </main>
+</div>
+
+<div class="mbd" id="mbd" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" id="modal"></div></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* neutral logo placeholder */
+$('#brand').innerHTML=`<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="6" fill="#2f5d50"/><path d="M8 14h12M14 8v12" stroke="#fff" stroke-width="2"/></svg><span style="font-weight:500;font-size:14px;color:#2f5d50">Fleet Portal</span>`;
+
+/* ---------- placeholder data ---------- */
+const LEVEL={l2:'L2',l3:'L3',acc:'Account'};
+let PROFILES=[
+ {id:'P-0241',name:'Fuel Only UK',rules:['Fuel','UK sites','Weekdays'],level:'l3',scope:'Fleet Services North',status:'active',cards:1243,updated:'2026-11-15',by:'J. Sample',base:true},
+ {id:'P-0258',name:'HGV Fleet Standard',rules:['Diesel','Motorway sites','£500 / day'],level:'acc',scope:'Haulage Fleet North',status:'active',cards:389,updated:'2026-10-30',by:'A. Sample'},
+ {id:'P-0263',name:'EV Charging Only',rules:['EV charging','All sites'],level:'l3',scope:'Demo EV Pool',status:'active',cards:72,updated:'2026-09-22',by:'R. Sample'},
+ {id:'P-0270',name:'Restricted (Suspended)',rules:['Block all'],level:'acc',scope:'Sample Couriers',status:'inactive',cards:12,updated:'2026-08-01',by:'System'},
+ {id:'P-0287',name:'Van Fleet – Fuel & AdBlue',rules:['Diesel','AdBlue','£250 / day'],level:'l2',scope:'Sample Fleet Services Ltd',status:'active',cards:516,updated:'2026-11-02',by:'M. Sample'},
+ {id:'P-0291',name:'Weekend Lockout',rules:['All products','Mon–Fri only'],level:'l3',scope:'UK Commercial Fleet',status:'active',cards:204,updated:'2026-10-11',by:'J. Sample'},
+ {id:'P-0305',name:'Car Wash & Shop',rules:['Car wash','Shop','£40 / week'],level:'acc',scope:'Demo Taxis Group',status:'active',cards:58,updated:'2026-07-19',by:'P. Sample'},
+ {id:'P-0312',name:'Germany Cross-border',rules:['Fuel','DE + AT sites','Own network only'],level:'l2',scope:'Northwind Freight Ltd',status:'active',cards:331,updated:'2026-11-18',by:'T. Example'},
+ {id:'P-0326',name:'Pool Cars – Low Limit',rules:['Unleaded','£60 / day','2 per day'],level:'acc',scope:'Sample Logistics Leeds',status:'active',cards:44,updated:'2026-06-03',by:'A. Sample'},
+ {id:'P-0331',name:'Contractor Temporary',rules:['Fuel','30-day expiry'],level:'l3',scope:'Managed Customer Fleet',status:'inactive',cards:0,updated:'2026-05-27',by:'R. Sample'},
+ {id:'P-0349',name:'Night Shift Couriers',rules:['Fuel','18:00–06:00'],level:'acc',scope:'Demo Couriers',status:'active',cards:27,updated:'2026-10-05',by:'M. Sample'},
+ {id:'P-0352',name:'Legacy Profile 2024',rules:['Fuel','UK sites'],level:'l2',scope:'Sample Fleet Services Ltd',status:'inactive',cards:0,updated:'2025-12-14',by:'System'},
+];
+const S={q:'',status:'',level:'',sort:{k:'updated',dir:'descending'},page:1,size:6};
+const fmtDate=iso=>new Date(iso+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const num=n=>n.toLocaleString('en-GB');
+
+/* ---------- icons ---------- */
+const I={
+ view:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg>',
+ edit:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M10.5 2.5 13.5 5.5 5.5 13.5H2.5v-3z"/><path d="m9 4 3 3"/></svg>',
+ dup:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1"/><path d="M11 5V3.5a1 1 0 0 0-1-1H3.5a1 1 0 0 0-1 1V10a1 1 0 0 0 1 1H5"/></svg>',
+ del:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 9.5h6.6L12 4M6.6 6.5v4.5M9.4 6.5v4.5"/></svg>',
+ sortn:'<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" aria-hidden="true"><path d="m2.5 3.8 2.5-2.3 2.5 2.3M2.5 6.2 5 8.5l2.5-2.3"/></svg>',
+ sort:'<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 8V2M2.5 4.5 5 2l2.5 2.5"/></svg>',
+ x:'<svg width="10" height="10" viewBox="0 0 8 8" stroke="currentColor" aria-hidden="true"><path d="m1 1 6 6M7 1 1 7"/></svg>',
+ star:'<svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="m6 1 1.5 3.2 3.5.4-2.6 2.4.7 3.5L6 8.8 2.9 10.5l.7-3.5L1 4.6l3.5-.4z"/></svg>',
+ doc:'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 1.5h7l3 3v10H3z"/><path d="M10 1.5v3h3"/></svg>',
+ ok:'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="m5.3 8.2 1.9 1.9 3.6-3.8"/></svg>',
+ shield:'<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M10 2.5 3.5 5v4.6c0 4 2.8 6.9 6.5 7.9 3.7-1 6.5-3.9 6.5-7.9V5z"/></svg>',
+ card:'<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><rect x="2" y="4.5" width="16" height="11" rx="1.5"/><path d="M2 8h16"/></svg>',
+};
+
+/* ---------- render ---------- */
+function renderTiles(){
+  const act=PROFILES.filter(p=>p.status==='active').length,base=PROFILES.find(p=>p.base),cards=PROFILES.reduce((a,p)=>a+p.cards,0);
+  const tile=(ic,l,v,sub,sm)=>`<div class="tile"><span class="tile__lab">${ic}${l}</span><span class="tile__val${sm?' tile__val--sm':''}" title="${esc(v)}">${esc(v)}</span><span class="tile__sub">${sub}</span></div>`;
+  $('#tiles').innerHTML=tile(I.doc,'Total profiles',num(PROFILES.length),`Across ${new Set(PROFILES.map(p=>p.level)).size} hierarchy levels`)
+    +tile(I.ok,'Active profiles',num(act),`${num(PROFILES.length-act)} inactive`)
+    +tile(I.shield,'Base profile',base?base.name:'None set',base?'Applied to new cards by default':'New cards have no restrictions',true)
+    +tile(I.card,'Assigned cards',num(cards),'Cards with a profile');
+}
+function filtered(){const t=S.q.trim().toLowerCase();
+  let r=PROFILES.filter(p=>(!t||p.name.toLowerCase().includes(t)||p.id.toLowerCase().includes(t))&&(!S.status||p.status===S.status)&&(!S.level||p.level===S.level));
+  const {k,dir}=S.sort,m=dir==='ascending'?1:-1;
+  r.sort((a,b)=>(k==='name'?a.name.localeCompare(b.name):k==='cards'?a.cards-b.cards:a.updated.localeCompare(b.updated))*m);
+  return r;}
+function th(k,label,cls){if(!k)return `<th class="${cls||''}">${label}</th>`;const on=S.sort.k===k;
+  return `<th class="${cls||''}"${on?` aria-sort="${S.sort.dir}"`:''}><button type="button" class="sortb" data-sort="${k}">${label}${on?I.sort:I.sortn}</button></th>`;}
+function render(){
+  const all=filtered(),total=all.length,pages=Math.max(1,Math.ceil(total/S.size));S.page=Math.min(S.page,pages);
+  const from=(S.page-1)*S.size,rows=all.slice(from,from+S.size);
+  $('#cnt').textContent=total===PROFILES.length?`${num(total)} profiles`:`${num(total)} of ${num(PROFILES.length)} profiles`;
+  // chips
+  const chips=[];if(S.q.trim())chips.push(['q','Search: “'+S.q.trim()+'”']);if(S.status)chips.push(['status',S.status==='active'?'Active':'Inactive']);if(S.level)chips.push(['level',LEVEL[S.level]]);
+  $('#chips').innerHTML=chips.length?chips.map(([k,l])=>`<span class="fchip"><span>${esc(l)}</span><button type="button" data-rm="${k}" aria-label="Remove ${esc(l)} filter">${I.x}</button></span>`).join('')+'<button type="button" class="fchip fchip--o" data-reset>Reset filters</button>':'';
+  $('#chips').hidden=!chips.length;
+  if(!total){$('#list').innerHTML=`<div class="empty"><h4>No profiles match</h4><p>Try a different name or ID, or remove a filter.</p><button type="button" class="btn" data-reset>Reset filters</button></div>`;$('#pager').innerHTML='';return;}
+  $('#list').innerHTML=`<table class="tbl"><colgroup><col style="width:25%"><col style="width:21%"><col style="width:15%"><col style="width:9%"><col style="width:10%"><col style="width:11%"><col style="width:9%"></colgroup>
+    <thead><tr>${th('name','Profile')}${th(null,'Restrictions')}${th(null,'Level')}${th(null,'Status')}${th('cards','Assigned cards','num')}${th('updated','Last updated')}<th class="num"><span class="sr">Actions</span></th></tr></thead><tbody>`+
+    rows.map(p=>{const i=PROFILES.indexOf(p),delBlock=p.base?'The base profile can’t be deleted':'';
+      return `<tr>
+      <td><div class="pname"><span class="main" title="${esc(p.name)}">${esc(p.name)}</span>${p.base?`<span class="base" title="Applied to new cards by default">${I.star}Base profile</span>`:''}</div><small class="mono">${esc(p.id)}</small></td>
+      <td><div class="pills">${p.rules.map(r=>`<span class="pill">${esc(r)}</span>`).join('')}</div></td>
+      <td><span class="badge hlb--${p.level}">${LEVEL[p.level]}</span><small title="${esc(p.scope)}">${esc(p.scope)}</small></td>
+      <td><span class="badge badge--${p.status}">${p.status==='active'?'Active':'Inactive'}</span></td>
+      <td class="num"><span class="main mono">${num(p.cards)}</span></td>
+      <td><span class="main">${fmtDate(p.updated)}</span><small>${esc(p.by)}</small></td>
+      <td><div class="acts">
+        <button type="button" class="ib" data-act="view" data-i="${i}" aria-label="View ${esc(p.name)}">${I.view}<span class="tt" aria-hidden="true">View</span></button>
+        <button type="button" class="ib" data-act="edit" data-i="${i}" aria-label="Edit ${esc(p.name)}">${I.edit}<span class="tt" aria-hidden="true">Edit</span></button>
+        <button type="button" class="ib" data-act="dup" data-i="${i}" aria-label="Duplicate ${esc(p.name)}">${I.dup}<span class="tt" aria-hidden="true">Duplicate</span></button>
+        <button type="button" class="ib ib--del" data-act="del" data-i="${i}" aria-label="Delete ${esc(p.name)}"${delBlock?` aria-disabled="true" aria-describedby="tt-${i}"`:''}>${I.del}<span class="tt" id="tt-${i}"${delBlock?'':' aria-hidden="true"'}>${delBlock||'Delete'}</span></button>
+      </div></td></tr>`;}).join('')+'</tbody></table>';
+  const list=[];for(let k=1;k<=pages;k++)list.push(k);
+  $('#pager').innerHTML=`<span>Showing <b>${from+1}–${from+rows.length}</b> of <b>${num(total)}</b> profiles</span>
+    <nav class="pg" aria-label="Pagination"><button type="button" data-pg="${S.page-1}" aria-label="Previous page" ${S.page===1?'disabled':''}><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor"><path d="M9 2.5 4.5 7 9 11.5"/></svg></button>${list.map(k=>`<button type="button" data-pg="${k}" ${k===S.page?'aria-current="page"':''} aria-label="Page ${k}">${k}</button>`).join('')}<button type="button" data-pg="${S.page+1}" aria-label="Next page" ${S.page===pages?'disabled':''}><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor"><path d="m5 2.5 4.5 4.5L5 11.5"/></svg></button></nav>
+    <label class="psel">Show<select id="psize">${[6,10,25].map(n=>`<option ${n===S.size?'selected':''}>${n}</option>`).join('')}</select>items</label>`;
+}
+
+/* ---------- events ---------- */
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2800);}
+const q=$('#q');
+q.addEventListener('input',()=>{S.q=q.value;S.page=1;$('#qx').hidden=!q.value;render();});
+q.addEventListener('keydown',e=>{if(e.key==='Escape'&&q.value){q.value='';q.dispatchEvent(new Event('input'));}});
+$('#qx').addEventListener('click',()=>{q.value='';q.dispatchEvent(new Event('input'));q.focus();});
+$('#fs').addEventListener('change',e=>{S.status=e.target.value;S.page=1;render();});
+$('#fl').addEventListener('change',e=>{S.level=e.target.value;S.page=1;render();});
+function reset(){S.q='';S.status='';S.level='';S.page=1;q.value='';$('#qx').hidden=true;$('#fs').value='';$('#fl').value='';render();q.focus();}
+$('#main').addEventListener('change',e=>{if(e.target.id==='psize'){S.size=+e.target.value;S.page=1;render();}});
+$('#main').addEventListener('click',e=>{const t=e.target;
+  const todo=t.closest('[data-todo]');if(todo){toast(todo.dataset.todo+' is not part of this prototype');return;}
+  if(t.closest('[data-reset]')){reset();return;}
+  const rm=t.closest('[data-rm]');if(rm){const k=rm.dataset.rm;if(k==='q'){S.q='';q.value='';$('#qx').hidden=true;}else{S[k]='';$(k==='status'?'#fs':'#fl').value='';}S.page=1;render();return;}
+  const so=t.closest('[data-sort]');if(so){const k=so.dataset.sort;S.sort=S.sort.k===k?{k,dir:S.sort.dir==='ascending'?'descending':'ascending'}:{k,dir:k==='name'?'ascending':'descending'};render();$(`[data-sort="${k}"]`).focus();return;}
+  const pg=t.closest('[data-pg]');if(pg&&!pg.disabled){S.page=+pg.dataset.pg;render();$('#list').scrollIntoView({block:'nearest'});return;}
+  const a=t.closest('[data-act]');if(!a)return;const p=PROFILES[+a.dataset.i];
+  if(a.dataset.act==='view'||a.dataset.act==='edit'){toast((a.dataset.act==='view'?'Profile details':'Edit profile')+' for “'+p.name+'” is not part of this prototype');return;}
+  if(a.dataset.act==='dup'){const c={...p,id:'P-'+(1360+PROFILES.length*7),name:p.name+' (copy)',status:'inactive',cards:0,base:false,updated:'2026-11-23',by:'S. Example',rules:[...p.rules]};
+    PROFILES.splice(PROFILES.indexOf(p)+1,0,c);renderTiles();render();toast('Created “'+c.name+'” as an inactive profile with no cards');return;}
+  if(a.dataset.act==='del'){if(a.getAttribute('aria-disabled')==='true'){toast('The base profile can’t be deleted. Set another profile as base first.');return;}openDelete(p,a);}});
+
+/* ---------- delete confirmation (Modal) ---------- */
+let lastFocus=null;
+function openDelete(p,from){lastFocus=from;const base=PROFILES.find(x=>x.base);
+  $('#modal').innerHTML=`<h3 id="m-title">Delete “${esc(p.name)}”?</h3><p>This removes the profile permanently. You can’t undo this.</p>
+    ${p.cards?`<p class="note">${num(p.cards)} card${p.cards===1?'':'s'} use this profile. They’ll move to ${base?`the base profile, <b>${esc(base.name)}</b>`:'no profile (no restrictions)'}.</p>`:''}
+    <div class="modal__acts"><button type="button" class="btn btn--lg" data-m="cancel">Cancel</button><button type="button" class="btn btn--lg btn--danger" data-m="ok">Delete profile</button></div>`;
+  $('#mbd').hidden=false;$('#modal [data-m=cancel]').focus();
+  $('#modal').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;
+    if(b.dataset.m==='ok'){if(base&&p.cards)base.cards+=p.cards;PROFILES=PROFILES.filter(x=>x!==p);closeModal(false);renderTiles();render();toast('Deleted “'+p.name+'”'+(p.cards&&base?' · '+num(p.cards)+' cards moved to '+base.name:''));q.focus();}
+    else closeModal(true);};}
+function closeModal(restore){$('#mbd').hidden=true;if(restore&&lastFocus)lastFocus.focus();}
+$('#mbd').addEventListener('mousedown',e=>{if(e.target.id==='mbd')closeModal(true);});
+document.addEventListener('keydown',e=>{if($('#mbd').hidden)return;
+  if(e.key==='Escape'){e.preventDefault();closeModal(true);return;}
+  if(e.key==='Tab'){const f=$$('#modal button'),i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}}});
+
+// a profile created in restriction-profiles-create.html arrives here once
+try{const c=JSON.parse(sessionStorage.getItem('rp.created')||'null');if(c){sessionStorage.removeItem('rp.created');PROFILES.unshift(c);S.sort={k:'updated',dir:'descending'};setTimeout(()=>toast('Created “'+c.name+'”. Assign it to cards with Bulk assign.'),50);}}catch(e){}
+renderTiles();render();
+</script>
+</body>
+</html>

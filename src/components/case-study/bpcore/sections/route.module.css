@@ -1,0 +1,93 @@
+/* Section 03 Route. Tokens come from the .root in bpcore.module.css. */
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(56px, 8vw, 96px); margin-top: 40px; }
+.kicker { margin: 0; color: var(--fg-60); font-size: 12px; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- board ---------- */
+.board { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 22px; }
+.kRow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.needs, .panels, .readout { position: relative; z-index: 1; }
+.needs { display: flex; flex-wrap: wrap; gap: 12px 14px; }
+.need { cursor: pointer; text-align: left; line-height: 1.25; }
+.need:active { transform: rotate(var(--tilt, 0deg)) scale(0.96); }
+.panels { order: 2; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.gap { display: none; }
+.panel { display: block; padding: 20px; }
+.panelH { margin: 0 0 14px; color: var(--verm); }
+.list { list-style: none; margin: 0; padding: 0 0 0 18px; display: grid; gap: 8px; border-left: 2px dotted var(--ghost); }
+.node { position: relative; padding: 9px 14px; border: 2px solid var(--ink); border-radius: 999px; background: var(--cream); color: var(--ink); font: 700 12px / 1.25 var(--label); letter-spacing: 0.12em; text-transform: uppercase; transition: opacity 0.3s var(--ease), background 0.3s var(--ease), color 0.3s var(--ease); }
+.sub { margin-left: 22px; }
+.node[data-dim] { opacity: 0.4; }
+.node[data-on] { background: var(--ink); color: var(--cream); animation: nodePop 0.45s var(--spring) both; }
+.node[data-on]::before { content: ""; position: absolute; left: -26px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--verm); border: 2px solid var(--ink); }
+.sub[data-on]::before { left: -48px; }
+@keyframes nodePop { from { transform: scale(0.9); } }
+
+.readout { order: 1; padding: 20px; }
+.line { margin: 8px 0 14px; font: 500 clamp(20px, 2.4vw, 26px) / 1.35 var(--serif); padding-left: 16px; border-left: 3px solid var(--verm); }
+.words { margin: 0; color: var(--fg-60); font: 400 17px / 1.55 var(--serif); }
+.src { margin-right: 6px; box-shadow: none; transform: none; vertical-align: 2px; }
+
+.overlay { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.under { z-index: 0; }
+.svg { position: absolute; inset: 0; overflow: visible; }
+.pinAt { position: absolute; width: 0; height: 0; animation: pinIn 0.45s var(--spring) both; animation-delay: var(--pd, 0s); }
+@keyframes pinIn { from { opacity: 0; transform: scale(0.4); } }
+
+@media (min-width: 900px) {
+  .panels { grid-template-columns: minmax(0, 1fr) 110px minmax(0, 1fr); gap: 0; }
+  .gap { display: block; }
+  .readout { order: 3; }
+  .list { border-left: 0; padding-left: 0; }
+  .node[data-on]::before { display: none; }
+  .sub { margin-left: 24px; }
+  .panel { padding: 24px; }
+}
+
+/* ---------- journeys ---------- */
+.journeys { display: grid; gap: 22px; }
+.jHead { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.jGrid { display: grid; gap: 34px; }
+.jTitle { margin: 0 0 14px; font: italic 500 clamp(22px, 2.4vw, 28px) / 1.2 var(--serif); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.step { display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; align-items: start; padding: 14px 16px; box-shadow: 4px 4px 0 var(--ink); opacity: 1; transition: opacity 0.4s var(--ease) calc(var(--i, 0) * 60ms), transform 0.16s ease, box-shadow 0.16s ease; }
+.stepNum { grid-row: span 2; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--verm); border: 2px solid var(--ink); color: var(--ink); font: 700 13px / 1 var(--label); transition: transform 0.45s var(--spring) calc(var(--i, 0) * 60ms); }
+.stepT { font: 700 12px / 1.3 var(--label); letter-spacing: 0.14em; text-transform: uppercase; padding-top: 7px; }
+.stepN { grid-column: 2; margin-top: 4px; color: var(--fg-60); font: 400 16px / 1.4 var(--serif); }
+.step[data-dim] { opacity: 0.5; }
+.step[data-dim] .stepNum { transform: scale(0.6); }
+@media (hover: hover) { .step:hover { transform: translateY(-2px); box-shadow: 4px 6px 0 var(--ink); } }
+@media (min-width: 900px) {
+  .steps { grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); gap: 16px; }
+  .jCol[data-n="5"] .steps { --cols: 5; }
+  .jCol[data-n="3"] .steps { --cols: 3; max-width: 60%; }
+  .step { grid-template-columns: 1fr; padding: 16px; }
+  .stepNum { grid-row: auto; margin-bottom: 10px; }
+  .stepT { padding-top: 0; }
+  .stepN { grid-column: 1; }
+}
+
+/* ---------- player ---------- */
+.player { display: grid; gap: 18px; }
+.pHead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.count { font: italic 500 18px / 1 var(--serif); color: var(--fg-60); }
+/* Coupled to Plate markup (figure > button > span.frame): fixes the frame ratio so steps do not change the page height. */
+.stage { opacity: 1; transition: opacity 0.25s var(--ease); }
+.stageOut { opacity: 0; }
+.stage figure > button > span { aspect-ratio: 16 / 10 !important; max-height: clamp(260px, 52vh, 460px); }
+.stage figure > button > span img { object-fit: cover; object-position: 50% 0; }
+.hopTitle { margin: 0; font: 700 12px / 1.3 var(--label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--verm); }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.dots { display: flex; gap: 4px; margin-left: auto; }
+.dotBtn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.dotCore { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--ink); background: var(--cream); color: var(--ink); font: 700 10px / 1 var(--label); letter-spacing: 0.04em; transition: transform 0.35s var(--spring), background 0.3s var(--ease), color 0.3s var(--ease); }
+.dotBtn[aria-current="step"] .dotCore { background: var(--ink); color: var(--cream); transform: scale(1.2); }
+.dotBtn:active .dotCore { transform: scale(0.92); }
+@media (hover: hover) { .dotBtn:not([aria-current="step"]):hover .dotCore { transform: scale(1.1); } }
+@media (max-width: 899px) { .dots { margin-left: 0; width: 100%; justify-content: space-between; } .controls > button:not(.dotBtn) { flex: 1 1 0; min-height: 44px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .step[data-dim] { opacity: 1; }
+  .step[data-dim] .stepNum { transform: none; }
+  .node[data-on], .pinAt { animation: none; }
+}

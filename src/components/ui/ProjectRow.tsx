@@ -5,9 +5,10 @@ import type { Project } from "@/types";
 
 interface ProjectRowProps {
   project: Project;
+  hideNum?: boolean;
 }
 
-export default function ProjectRow({ project }: ProjectRowProps) {
+export default function ProjectRow({ project, hideNum = false }: ProjectRowProps) {
   const href = project.pageUrl ?? "/#work";
 
   return (
@@ -19,9 +20,11 @@ export default function ProjectRow({ project }: ProjectRowProps) {
       >
         {/* Left: index + title + subtitle-as-domain */}
         <div className="min-w-0">
-          <span className="eyebrow block mb-3" aria-hidden="true">
-            {project.num}
-          </span>
+          {!hideNum && (
+            <span className="eyebrow block mb-3" aria-hidden="true">
+              {project.num}
+            </span>
+          )}
           <p className="text-2xl font-light text-ink-primary tracking-[-0.025em] group-hover:text-accent transition-colors duration-200 mb-2 leading-snug">
             {project.title}
           </p>

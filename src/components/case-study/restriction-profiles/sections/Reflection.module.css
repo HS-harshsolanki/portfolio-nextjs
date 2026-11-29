@@ -1,0 +1,48 @@
+/* 09 Reflection. Local rules; tokens come from .root in ../rp.module.css */
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 4vw, 48px); align-items: start; }
+@media (min-width: 900px) { .grid { grid-template-columns: minmax(0, 240px) minmax(0, 1fr); } }
+.ringCol { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.ringBox { position: relative; width: 200px; height: 200px; }
+@media (max-width: 899px) { .ringBox { width: 168px; height: 168px; } }
+.ringSvg { width: 100%; height: 100%; display: block; overflow: visible; transform: rotate(-4deg); }
+.ringNum { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font: 500 44px / 1 var(--serif); letter-spacing: -0.02em; color: var(--cream); }
+.ringNum small { display: block; margin-top: 6px; font: 700 11px / 1.2 var(--label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--on-dk-60); }
+.live { margin: 0; font: 700 12px / 1.4 var(--label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--on-dk-60); }
+.ctrls { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { appearance: none; cursor: pointer; padding: 9px 16px; min-height: 40px; font: 700 12px / 1 var(--label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--cream); background: transparent; border: 2px solid var(--cream); border-radius: 999px; transition: transform .3s var(--ease-ui, cubic-bezier(.2,.8,.2,1)), background-color .3s, color .3s; }
+.btn:active { transform: scale(0.97); }
+.btnOn { background: var(--cream); color: var(--ink); }
+.btn:disabled { opacity: 0.4; cursor: default; }
+@media (hover: hover) { .btn:not(:disabled):hover { background: var(--cream); color: var(--ink); } }
+
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.item { border: 2px solid var(--cream); border-radius: 16px; background: rgba(37, 34, 34, 0.55); box-shadow: 4px 4px 0 var(--verm); transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s; }
+.itemRead { box-shadow: 4px 4px 0 var(--cream); }
+@media (hover: hover) { .item:hover { transform: translateY(-2px); } }
+.head { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 18px; min-height: 56px; cursor: pointer; color: var(--cream); border-radius: 14px; }
+.head:focus-visible { outline: 2px solid var(--verm); outline-offset: 3px; }
+.idx { flex: none; width: 28px; height: 28px; display: grid; place-content: center; border: 2px solid var(--cream); border-radius: 50%; font: 700 12px / 1 var(--label); transition: background-color .3s, color .3s, border-color .3s; }
+.itemRead .idx { background: var(--verm); border-color: var(--verm); color: var(--ink); }
+.title { flex: 1; font: 500 clamp(19px, 2vw, 23px) / 1.2 var(--serif); letter-spacing: -0.01em; }
+.plus { flex: none; width: 14px; height: 14px; position: relative; transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+.plus::before, .plus::after { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: var(--cream); border-radius: 2px; }
+.plus::after { transform: rotate(90deg); }
+.open .plus { transform: rotate(45deg); }
+.panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.16,1,.3,1); }
+.open .panel { grid-template-rows: 1fr; }
+.panelIn { overflow: hidden; min-height: 0; }
+.body { margin: 0; padding: 0 18px 18px 60px; font: 400 18px / 1.5 var(--serif); opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .45s cubic-bezier(.16,1,.3,1); }
+.open .body { opacity: 1; transform: none; }
+@media (max-width: 520px) { .body { padding-left: 18px; } }
+
+.quote { margin: clamp(44px, 6vw, 72px) 0 0; padding-top: clamp(28px, 4vw, 40px); border-top: 1px solid var(--hair); }
+.qText { margin: 0; font: 500 28px / 1.12 var(--serif); letter-spacing: -0.025em; max-width: 24ch; }
+@media (min-width: 760px) { .qText { font-size: clamp(34px, 3.8vw, 52px); } }
+.qText em { font-style: italic; }
+.qCite { display: flex; align-items: center; gap: 12px; margin-top: 22px; font: 700 12px / 1.3 var(--label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--on-dk-60); }
+.qCite cite { font-style: normal; }
+.qDot { width: 8px; height: 8px; border-radius: 50%; background: var(--verm); flex: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .item, .btn, .plus, .panel, .body, .idx { transition: none; }
+}

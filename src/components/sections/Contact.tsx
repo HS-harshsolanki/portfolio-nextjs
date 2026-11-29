@@ -30,8 +30,8 @@ export default function Contact() {
               worth making.
             </h2>
             <p className="text-sm text-ink-inverse-2 font-light max-w-[400px] leading-relaxed">
-              Open to Design Director, Principal Designer, and Lead roles in
-              London &amp; EU.
+              Based in Pune. Open to Design Director, Principal Designer, and
+              Lead roles in Pune.
             </p>
           </motion.div>
 

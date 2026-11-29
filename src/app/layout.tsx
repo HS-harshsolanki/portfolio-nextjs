@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Lora, Lato } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -9,11 +9,29 @@ const inter = Inter({
   weight: ["200", "300", "400", "500"],
 });
 
+// Landing page voice: Lora (serif, headlines and statements) + Lato (labels).
+// The rest of the site keeps Inter.
+const lora = Lora({
+  subsets: ["latin"],
+  variable: "--font-lora",
+  display: "swap",
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+});
+
+const lato = Lato({
+  subsets: ["latin"],
+  variable: "--font-lato",
+  display: "swap",
+  weight: ["400", "700"],
+});
+
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Harsh Solanki",
   jobTitle: "Design Lead",
+  address: { "@type": "PostalAddress", addressLocality: "Pune", addressCountry: "IN" },
   email: "harsh.solanki17@gmail.com",
   sameAs: ["https://www.linkedin.com/in/harshsolanki-hs/"],
   alumniOf: [
@@ -29,11 +47,11 @@ export const metadata: Metadata = {
   ),
   title: "Harsh Solanki — Lead Product Designer",
   description:
-    "13 years of design leadership across enterprise fleet management, payments, and compliance platforms. Open to Principal & Design Leadership roles.",
+    "Lead Product Designer with 13 years leading design across fleet, payments and regulated enterprise platforms. Open to Design Director and Principal roles in Pune.",
   openGraph: {
     title: "Harsh Solanki — Lead Product Designer",
     description:
-      "13 years of design leadership across enterprise fleet management, payments, and compliance platforms.",
+      "13 years leading design across fleet management, payments and regulated enterprise platforms.",
     siteName: "Harsh Solanki",
     locale: "en_GB",
     type: "website",
@@ -43,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Harsh Solanki — Lead Product Designer",
     description:
-      "13 years of design leadership across enterprise fleet management, payments, and compliance platforms.",
+      "13 years leading design across fleet management, payments and regulated enterprise platforms.",
     images: ["/og"],
   },
   robots: { index: true, follow: true },
@@ -55,7 +73,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${inter.variable} ${lora.variable} ${lato.variable}`}>
       <head>
         <script
           type="application/ld+json"

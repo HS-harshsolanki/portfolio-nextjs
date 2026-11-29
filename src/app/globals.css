@@ -18,7 +18,7 @@
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
     scroll-padding-top: var(--nav-h);
   }
 
@@ -63,6 +63,7 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
@@ -137,4 +138,69 @@
     white-space: nowrap;
     border-width: 0;
   }
+}
+
+
+/* Landing and About routes: cream under the overscroll bounce, no rubber-band flash. */
+html:has(.landing),
+html:has(.landing) body {
+  background-color: #f7f7ef;
+  overscroll-behavior-y: none;
+}
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+.landing a,
+.landing button,
+.landing [role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Reduced motion: correct on first paint, before JS reads the media query. */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-backdrop { display: none; }
+  .landing section[data-theme="dark"] { background-color: #252222; }
+  .landing section[data-theme="light"] { background-color: #f7f7ef; }
+}
+
+/* ─── Landing page (scoped) ─────────────────────────────────────────────────── */
+.landing {
+  /* the train and drifting names intentionally sit off-screen; never let them widen the page.
+     overflow-x: clip (unlike hidden) keeps position: sticky scenes working. */
+  overflow-x: clip;
+  background-color: #f7f7ef;
+  color: #252222;
+  font-family: var(--font-lora), Georgia, serif;
+  font-weight: 400;
+}
+.landing h1,
+.landing h2,
+.landing h3 {
+  font-weight: 500;
+  line-height: 1.1;
+}
+.landing a:focus-visible,
+.landing button:focus-visible {
+  outline: 2px solid #e4572e;
+  outline-offset: 4px;
+}
+.landing-label {
+  font-family: var(--font-lato), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+/* Pinned scene helper: a tall wrapper whose child sticks while you scroll */
+.scene-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+@keyframes wag {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(10deg); }
 }

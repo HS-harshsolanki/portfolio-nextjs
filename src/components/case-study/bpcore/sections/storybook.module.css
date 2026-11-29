@@ -1,0 +1,72 @@
+/* 09 bpcore (Storybook). Tokens come from .root in ../bpcore.module.css. */
+
+.block { margin-top: clamp(48px, 7vw, 96px); }
+.block:first-child { margin-top: 0; }
+.blockH { font: 700 12px / 1 var(--label); letter-spacing: 0.16em; text-transform: uppercase; margin: 0 0 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+/* ---------- tier explorer ---------- */
+.tabsRow { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 20px; }
+.tabsOff { opacity: 0.5; transition: opacity 0.2s var(--ease); }
+.count { font-weight: 400; opacity: 0.6; margin-left: 6px; letter-spacing: 0.08em; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 14px; }
+.field { position: relative; flex: 1 1 260px; max-width: 420px; display: block; }
+.fieldLbl { display: block; font: 700 11px / 1 var(--label); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 8px; color: var(--fg-60); }
+.input { width: 100%; padding: 12px 40px 12px 16px; border: 2px solid var(--ink); border-radius: 999px; background: var(--cream); color: var(--ink); font: 400 17px / 1.2 var(--serif); }
+.input::placeholder { color: var(--ghost); }
+.clear { position: absolute; right: 6px; bottom: 6px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--ink); color: var(--cream); font: 700 16px / 1 var(--label); cursor: pointer; transition: transform 0.12s ease; }
+.clear:active { transform: scale(0.96); }
+.check { display: inline-flex; align-items: center; gap: 10px; font: 400 17px / 1.3 var(--serif); cursor: pointer; padding-top: 22px; }
+.check input { width: 20px; height: 20px; accent-color: var(--verm); margin: 0; cursor: pointer; }
+.readout { margin: 0 0 18px; font: italic 400 17px / 1.4 var(--serif); color: var(--fg-60); min-height: 1.4em; }
+
+.panel { border: 2px solid var(--ink); border-radius: 16px; background: var(--surface); background-image: var(--hatch); padding: clamp(16px, 3vw, 28px); box-shadow: 6px 6px 0 var(--ink); }
+.cloud { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.entry { display: inline-block; padding: 8px 14px; border: 2px solid var(--ink); border-radius: 999px; background: var(--cream); font: 400 16px / 1.2 var(--serif); opacity: 1; transition: opacity 0.2s var(--ease); }
+.entry.miss { opacity: 0.12; }
+.entry.pop { animation: tkIn 0.45s var(--spring) backwards; animation-delay: var(--d, 0s); }
+.mark { position: relative; display: inline-block; background: none; color: inherit; }
+.mark::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--verm); transform-origin: left; transform: scaleX(0); animation: underline 0.35s var(--ease) forwards; }
+@keyframes underline { to { transform: scaleX(1); } }
+.groups { display: grid; gap: 22px; }
+.group h3 { font: 700 11px / 1 var(--label); letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 10px; color: var(--fg-60); }
+.none { margin: 0; font: italic 400 17px / 1.4 var(--serif); color: var(--fg-60); }
+.home { margin: 18px 0 0; font: 400 16px / 1.5 var(--serif); color: var(--fg-60); max-width: 60ch; }
+.home b { font: 700 11px / 1 var(--label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); margin-right: 8px; }
+
+/* ---------- principles ---------- */
+.night { background: var(--ink); border-radius: 24px; padding: clamp(20px, 3vw, 36px); }
+.lede { font: 500 clamp(24px, 2.8vw, 38px) / 1.2 var(--serif); letter-spacing: -0.015em; margin: 0 0 clamp(24px, 4vw, 40px); max-width: 26ch; text-wrap: balance; }
+.lede em { font-style: italic; }
+.princ { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px) { .princ { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; } }
+.pCard { position: relative; min-width: 0; margin: 0; height: 100%; display: flex; flex-direction: column; gap: 14px; padding: 22px 22px 20px; border: 2px solid var(--cream); border-radius: 16px; background: var(--ink2); box-shadow: 6px 6px 0 var(--verm); transition: transform 0.16s ease, box-shadow 0.16s ease; }
+@media (hover: hover) { .pCard:hover { transform: translateY(-3px); box-shadow: 8px 10px 0 var(--verm); } }
+.pHead { min-width: 0; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.pTitle { min-width: 0; overflow-wrap: anywhere; font: 500 clamp(22px, 2vw, 28px) / 1.1 var(--serif); margin: 0; }
+.pQuote { margin: 0; font: 400 18px / 1.5 var(--serif); }
+.pQuote p { margin: 0; }
+.pCite { font: 700 11px / 1.2 var(--label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--on-dk-60); font-style: normal; margin-top: auto; }
+.stampSlot { display: inline-block; opacity: 0; }
+.in .stampSlot { animation: fall 0.5s var(--spring) both; animation-delay: calc(var(--i, 0) * 80ms + 0.2s); opacity: 1; }
+.head { margin-top: 28px; }
+.headQ { font-size: clamp(19px, 1.6vw, 22px); max-width: 52ch; }
+.plats { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- gallery ---------- */
+.gal { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(20px, 3vw, 36px); grid-template-columns: repeat(2, 1fr); align-items: start; }
+@media (min-width: 900px) { .gal { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 479px) { .gal { grid-template-columns: 1fr; } }
+.tilt { position: relative; transform: rotate(var(--tilt, 0deg)); transition: transform 0.3s var(--spring); }
+@media (hover: hover) { .tilt:hover { transform: translateY(-4px) rotate(var(--tilt, 0deg)); } }
+.tape { position: absolute; z-index: 3; top: -12px; left: 50%; margin-left: -34px; }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .entry.pop, .mark::after, .in .stampSlot { animation-duration: 0.01ms; animation-delay: 0s; }
+  .mark::after { transform: scaleX(1); }
+  .tilt, .pCard { transition: none; }
+}
+@keyframes tkIn { from { opacity: 0; transform: translateY(-14px) scale(0.9); } }
+@keyframes fall { from { opacity: 0; transform: translateY(-30px) rotate(-14deg) scale(1.1); } }
+
+.gridHead { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 16px; font: 700 12px / 1.3 var(--label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--cream); }

@@ -2,80 +2,24 @@ import Link from "next/link";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { SHOW_DRAFT_CASES } from "@/lib/drafts";
 import { getCaseStudyNav } from "@/lib/case-study-nav";
+import { Cap, SectionDivider, MetaItem, PrincipleRow, OutcomeRow, ScrollTable } from "@/components/case-study/primitives";
 
-export const metadata: Metadata = {
+// Drafts are hidden in production, so their metadata must not leak onto the 404 either.
+const DRAFT_METADATA: Metadata = {
+  robots: { index: false, follow: false },
   title: "Commercial Loan Origination — Harsh Solanki",
   description:
     "Redesigning the workflow architecture of FIS's commercial loan origination platform for global banking clients — restructuring a 40-step compliance-driven process around the actual decision logic of underwriters and loan officers without compromising regulatory integrity.",
 };
 
+export function generateMetadata(): Metadata {
+  return SHOW_DRAFT_CASES ? DRAFT_METADATA : {};
+}
+
 // ─── Primitives ────────────────────────────────────────────────────────────
-
-function Cap({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary mb-4">
-      {children}
-    </p>
-  );
-}
-
-function SectionDivider() {
-  return <hr className="border-t border-border-light my-10" />;
-}
-
-function MetaItem({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary mb-1.5">
-        {label}
-      </p>
-      <p className="text-[13px] text-ink-primary leading-snug">{value}</p>
-    </div>
-  );
-}
-
-function PrincipleRow({
-  title,
-  body,
-  tag,
-}: {
-  title: string;
-  body: string;
-  tag?: string;
-}) {
-  return (
-    <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr_88px] gap-x-8 gap-y-1.5 py-4 -mx-5 px-5 border-b border-border-light last:border-b-0 items-start hover:bg-[#FAFAFA] transition-colors duration-150">
-      <p className="text-[13px] font-medium text-ink-primary leading-snug">{title}</p>
-      <p className="text-[13px] text-ink-secondary leading-relaxed">{body}</p>
-      {tag && (
-        <p className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary lg:text-right pt-0.5">
-          {tag}
-        </p>
-      )}
-    </div>
-  );
-}
-
-function OutcomeRow({
-  area,
-  signal,
-  outcome,
-}: {
-  area: string;
-  signal: string;
-  outcome: string;
-}) {
-  return (
-    <div className="grid grid-cols-1 lg:grid-cols-[160px_200px_1fr] gap-x-8 gap-y-1 py-4 -mx-5 px-5 border-b border-border-light last:border-b-0 items-start hover:bg-[#FAFAFA] transition-colors duration-150">
-      <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary pt-0.5">
-        {area}
-      </p>
-      <p className="text-[13px] font-medium text-ink-primary leading-snug">{signal}</p>
-      <p className="text-[13px] text-ink-secondary leading-relaxed">{outcome}</p>
-    </div>
-  );
-}
 
 // ─── Industry Context — Stakeholder Map ───────────────────────────────────
 
@@ -111,7 +55,7 @@ function LoanStakeholderMap() {
     <div className="divide-y divide-border-light">
       <div className="grid grid-cols-3 gap-x-8 py-2.5">
         {["User Role", "Engagement", "Primary Operational Need"].map((h) => (
-          <p key={h} className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary">
+          <p key={h} className="text-2xs font-medium tracking-[0.1em] uppercase text-ink-secondary">
             {h}
           </p>
         ))}
@@ -119,11 +63,11 @@ function LoanStakeholderMap() {
       {roles.map((r) => (
         <div
           key={r.role}
-          className="grid grid-cols-3 gap-x-8 py-3 items-start hover:bg-[#FAFAFA] -mx-5 px-5 transition-colors duration-150"
+          className="grid grid-cols-3 gap-x-8 py-3 items-start hover:bg-surface-hover -mx-5 px-5 transition-colors duration-150"
         >
-          <p className="text-[13px] font-medium text-ink-primary">{r.role}</p>
-          <p className="text-[12px] text-ink-secondary leading-snug">{r.freq}</p>
-          <p className="text-[12px] text-ink-secondary leading-snug">{r.primary}</p>
+          <p className="text-xs font-medium text-ink-primary">{r.role}</p>
+          <p className="text-xs text-ink-secondary leading-snug">{r.freq}</p>
+          <p className="text-xs text-ink-secondary leading-snug">{r.primary}</p>
         </div>
       ))}
     </div>
@@ -198,8 +142,8 @@ function SequenceAudit() {
               key={s.stage}
               className={`${alignStyle[s.alignment]} flex flex-col items-center justify-center py-5 px-2 text-center`}
             >
-              <p className="text-[11px] font-medium text-ink-primary mb-1.5 leading-snug">{s.stage}</p>
-              <p className="text-[10px] tracking-wide uppercase text-ink-tertiary">{s.note}</p>
+              <p className="text-2xs font-medium text-ink-primary mb-1.5 leading-snug">{s.stage}</p>
+              <p className="text-2xs tracking-wide uppercase text-ink-primary">{s.note}</p>
             </div>
           ))}
         </div>
@@ -212,7 +156,7 @@ function SequenceAudit() {
         ].map((l) => (
           <div key={l.label} className="flex items-center gap-1.5">
             <div className={`w-2.5 h-2.5 ${l.cls} border border-border-light shrink-0`} />
-            <p className="text-[10px] text-ink-tertiary">{l.label}</p>
+            <p className="text-2xs text-ink-secondary">{l.label}</p>
           </div>
         ))}
       </div>
@@ -258,13 +202,14 @@ function DecisionDependencyMap() {
   const riskStyle: Record<string, string> = {
     Critical: "text-ink-primary font-medium",
     High:     "text-ink-secondary",
-    Medium:   "text-ink-tertiary",
+    Medium:   "text-ink-secondary",
   };
   return (
+    <ScrollTable>
     <div className="divide-y divide-border-light">
       <div className="grid grid-cols-[160px_170px_1fr_72px] gap-x-6 py-2.5">
         {["Decision Point", "Required Before", "Depends On", "Error Risk"].map((h) => (
-          <p key={h} className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary">
+          <p key={h} className="text-2xs font-medium tracking-[0.1em] uppercase text-ink-secondary">
             {h}
           </p>
         ))}
@@ -272,15 +217,16 @@ function DecisionDependencyMap() {
       {decisions.map((d) => (
         <div
           key={d.decision}
-          className="grid grid-cols-[160px_170px_1fr_72px] gap-x-6 py-3 items-start -mx-5 px-5 hover:bg-[#FAFAFA] transition-colors duration-150"
+          className="grid grid-cols-[160px_170px_1fr_72px] gap-x-6 py-3 items-start -mx-5 px-5 hover:bg-surface-hover transition-colors duration-150"
         >
-          <p className="text-[13px] font-medium text-ink-primary leading-snug">{d.decision}</p>
-          <p className="text-[12px] text-ink-secondary leading-snug">{d.requiredBefore}</p>
-          <p className="text-[12px] text-ink-secondary leading-snug">{d.dependsOn}</p>
-          <p className={`text-[11px] tracking-[0.04em] ${riskStyle[d.risk]}`}>{d.risk}</p>
+          <p className="text-xs font-medium text-ink-primary leading-snug">{d.decision}</p>
+          <p className="text-xs text-ink-secondary leading-snug">{d.requiredBefore}</p>
+          <p className="text-xs text-ink-secondary leading-snug">{d.dependsOn}</p>
+          <p className={`text-2xs tracking-[0.04em] ${riskStyle[d.risk]}`}>{d.risk}</p>
         </div>
       ))}
     </div>
+    </ScrollTable>
   );
 }
 
@@ -305,41 +251,41 @@ function BeforeAfterOrigination() {
   return (
     <div className="grid grid-cols-2 gap-px bg-border-light">
       <div className="bg-[#F7F7F7] p-6">
-        <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary mb-5">
+        <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary mb-5">
           Before — Regulatory Sequence Imposed as UI
         </p>
         <ol className="space-y-2.5 mb-6">
           {before.map((step, i) => (
             <li key={i} className="flex gap-3 items-start">
-              <span className="text-[10px] text-ink-tertiary font-medium pt-0.5 w-4 shrink-0 tabular-nums">
+              <span className="text-2xs text-ink-secondary font-medium pt-0.5 w-4 shrink-0 tabular-nums">
                 {i + 1}
               </span>
-              <p className="text-[12px] text-ink-secondary leading-snug">{step}</p>
+              <p className="text-xs text-ink-secondary leading-snug">{step}</p>
             </li>
           ))}
         </ol>
         <div className="border-t border-border-light pt-3">
-          <p className="text-[11px] text-ink-tertiary">
+          <p className="text-2xs text-ink-secondary">
             40+ sequential steps &nbsp;·&nbsp; legal order, not decision order &nbsp;·&nbsp; high mid-workflow error rate
           </p>
         </div>
       </div>
       <div className="bg-white p-6">
-        <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-secondary mb-5">
+        <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary mb-5">
           After — Task Logic, Compliance Preserved
         </p>
         <ol className="space-y-2.5 mb-6">
           {after.map((step, i) => (
             <li key={i} className="flex gap-3 items-start">
-              <span className="text-[10px] text-ink-secondary font-medium pt-0.5 w-4 shrink-0 tabular-nums">
+              <span className="text-2xs text-ink-secondary font-medium pt-0.5 w-4 shrink-0 tabular-nums">
                 {i + 1}
               </span>
-              <p className="text-[12px] text-ink-primary leading-snug">{step}</p>
+              <p className="text-xs text-ink-primary leading-snug">{step}</p>
             </li>
           ))}
         </ol>
         <div className="border-t border-border-light pt-3">
-          <p className="text-[11px] text-ink-secondary">
+          <p className="text-2xs text-ink-secondary">
             Decision-ordered &nbsp;·&nbsp; all compliance fields preserved &nbsp;·&nbsp; 0 errors post-launch
           </p>
         </div>
@@ -351,6 +297,8 @@ function BeforeAfterOrigination() {
 // ─── Page ──────────────────────────────────────────────────────────────────
 
 export default function CLOCaseStudy() {
+  // Draft: hidden in production (see src/lib/drafts.ts).
+  if (!SHOW_DRAFT_CASES) notFound();
   const { prev, next } = getCaseStudyNav("/work/fis");
   return (
     <div className="min-h-screen bg-surface-primary">
@@ -396,7 +344,7 @@ export default function CLOCaseStudy() {
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-3 mb-8">
             <div className="space-y-3">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Commercial loan origination is among the most procedurally
                 complex workflows in enterprise financial software. A single
                 loan application involves five or more distinct operational
@@ -410,7 +358,7 @@ export default function CLOCaseStudy() {
                 consequences for the bank, and in some jurisdictions it
                 triggers mandatory reporting obligations.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Underwriters — the primary operators of the system — manage
                 multiple applications simultaneously, each at a different stage
                 of the origination lifecycle. Their work is inherently
@@ -425,7 +373,7 @@ export default function CLOCaseStudy() {
               </p>
             </div>
             <div className="space-y-3">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Regulatory frameworks for commercial lending — Basel capital
                 requirements, anti-money-laundering obligations, jurisdiction-
                 specific disclosure rules — create mandatory procedural
@@ -439,7 +387,7 @@ export default function CLOCaseStudy() {
                 a cognitive workflow. The result is an interface that is
                 simultaneously compliant and unusable.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 FIS&rsquo;s commercial loan origination system was deployed across
                 global banking institutions — from mid-size regional banks to
                 international lending operations — each with their own
@@ -455,7 +403,7 @@ export default function CLOCaseStudy() {
           </div>
           <div className="border border-border-light">
             <div className="border-b border-border-light px-5 py-2.5">
-              <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary">
+              <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary">
                 Loan Origination — User Roles &amp; Primary Operational Needs
               </p>
             </div>
@@ -473,7 +421,7 @@ export default function CLOCaseStudy() {
           <h2 className="text-2xl lg:text-[1.75rem] font-light text-ink-primary mb-4 leading-snug tracking-[-0.02em]">
             Compliance requirements translated directly into cognitive load
           </h2>
-          <p className="text-[13px] text-ink-secondary leading-relaxed max-w-2xl mb-7">
+          <p className="text-xs text-ink-secondary leading-relaxed max-w-2xl mb-7">
             The origination system had been built by systematically converting
             regulatory requirements into form fields and regulatory sequence
             into form order. This produced a technically compliant product
@@ -516,15 +464,15 @@ export default function CLOCaseStudy() {
             ].map((item) => (
               <div
                 key={item.n}
-                className="bg-surface-primary p-5 hover:bg-[#FAFAFA] transition-colors duration-150"
+                className="bg-surface-primary p-5 hover:bg-surface-hover transition-colors duration-150"
               >
-                <p className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary mb-2.5">
+                <p className="text-2xs font-medium tracking-[0.1em] uppercase text-ink-secondary mb-2.5">
                   {item.n}
                 </p>
-                <p className="text-[13px] font-medium text-ink-primary mb-1.5 leading-snug">
+                <p className="text-xs font-medium text-ink-primary mb-1.5 leading-snug">
                   {item.t}
                 </p>
-                <p className="text-[12px] text-ink-secondary leading-relaxed">{item.b}</p>
+                <p className="text-xs text-ink-secondary leading-relaxed">{item.b}</p>
               </div>
             ))}
           </div>
@@ -540,7 +488,7 @@ export default function CLOCaseStudy() {
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-3 mb-8">
             <div className="space-y-3">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Research began by embedding with underwriters and loan officers
                 at client institutions — not interviewing them about the system,
                 but observing them operating it under live conditions. The most
@@ -553,7 +501,7 @@ export default function CLOCaseStudy() {
                 offered no other way to work the way their expertise actually
                 operated.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Compliance officers were interviewed separately and proved to be
                 an unexpectedly important design voice. Their concern was not
                 usability — it was audit trail integrity. Post-hoc compliance
@@ -566,7 +514,7 @@ export default function CLOCaseStudy() {
               </p>
             </div>
             <div className="space-y-3">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Error pattern analysis across submitted applications revealed
                 that mistakes clustered at section transitions rather than within
                 sections. Underwriters completing a section correctly would
@@ -577,7 +525,7 @@ export default function CLOCaseStudy() {
                 producing incorrect downstream state — was structural, not
                 behavioural. It could not be resolved by better training.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Scenario-based usability sessions with junior and experienced
                 underwriters confirmed the expertise gap quantitatively.
                 Experienced operators completed the workflow in significantly
@@ -593,7 +541,7 @@ export default function CLOCaseStudy() {
           </div>
           <div className="border border-border-light mb-5">
             <div className="border-b border-border-light px-5 py-2.5">
-              <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary">
+              <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary">
                 Workflow Sequence Audit — Regulatory Order vs. Decision Order
               </p>
             </div>
@@ -625,11 +573,11 @@ export default function CLOCaseStudy() {
               },
             ].map((f) => (
               <div key={f.i} className="bg-surface-primary p-5">
-                <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary mb-3">
+                <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary mb-3">
                   {f.i}
                 </p>
-                <p className="text-[13px] font-medium text-ink-primary mb-2 leading-snug">{f.t}</p>
-                <p className="text-[12px] text-ink-secondary leading-relaxed">{f.b}</p>
+                <p className="text-xs font-medium text-ink-primary mb-2 leading-snug">{f.t}</p>
+                <p className="text-xs text-ink-secondary leading-relaxed">{f.b}</p>
               </div>
             ))}
           </div>
@@ -643,7 +591,7 @@ export default function CLOCaseStudy() {
           <h2 className="text-2xl lg:text-[1.75rem] font-light text-ink-primary mb-4 leading-snug tracking-[-0.02em]">
             Compliance as structure, not as sequence
           </h2>
-          <p className="text-[13px] text-ink-secondary leading-relaxed max-w-2xl mb-8">
+          <p className="text-xs text-ink-secondary leading-relaxed max-w-2xl mb-8">
             The framing that made the redesign viable was a precise distinction:
             compliance defines what must be captured and documented — it does not
             define the order in which an underwriter makes decisions. The
@@ -657,7 +605,7 @@ export default function CLOCaseStudy() {
           <div className="border border-border-light mb-6">
             <div className="border-b border-border-light px-5 py-2.5 grid grid-cols-1 lg:grid-cols-[220px_1fr_88px] gap-x-8">
               {["Design Principle", "Operational Rationale", "Layer"].map((h) => (
-                <p key={h} className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary">
+                <p key={h} className="text-2xs font-medium tracking-[0.1em] uppercase text-ink-secondary">
                   {h}
                 </p>
               ))}
@@ -697,7 +645,7 @@ export default function CLOCaseStudy() {
           </div>
           <div className="border border-border-light">
             <div className="border-b border-border-light px-5 py-2.5">
-              <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary">
+              <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary">
                 Decision Dependency Map — Commercial Loan Origination
               </p>
             </div>
@@ -717,7 +665,7 @@ export default function CLOCaseStudy() {
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-3 mb-8">
             <div className="space-y-3">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 The design process began with a constraint that was also a
                 clarifying frame: every compliance field must remain, every
                 audit requirement must be met, and the system must pass
@@ -725,7 +673,7 @@ export default function CLOCaseStudy() {
                 the redesign — it was its precise scope. The problem was
                 sequencing and surfacing, not scope reduction.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 The mapping exercise — comparing the regulatory sequence to the
                 actual decision sequence derived from research — produced a
                 reordering specification before any screen was designed. Each
@@ -737,7 +685,7 @@ export default function CLOCaseStudy() {
                 that the reordering preserved regulatory integrity before
                 usability optimisation was introduced.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Progressive disclosure was applied at the section level: stages
                 of the workflow that depended on prior decisions being resolved
                 were not surfaced until those decisions were made. This required
@@ -747,7 +695,7 @@ export default function CLOCaseStudy() {
               </p>
             </div>
             <div className="space-y-3">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Compliance documentation was removed from its position as a
                 discrete end-stage section and integrated throughout the
                 workflow at the decision points where each compliance
@@ -758,7 +706,7 @@ export default function CLOCaseStudy() {
                 was moved to where it was decision-relevant rather than
                 where regulatory documentation had placed it.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Error states were redesigned as recoverable, guided paths rather
                 than terminal failures. Validation logic was surfaced inline,
                 at the field level, rather than as section-level submission
@@ -767,7 +715,7 @@ export default function CLOCaseStudy() {
                 were surfaced as clear blockage states with explicit
                 identification of what was required to proceed.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Every significant workflow change was validated in two parallel
                 streams throughout the design process: usability testing with
                 practising underwriters and loan officers, and compliance review
@@ -781,7 +729,7 @@ export default function CLOCaseStudy() {
           </div>
           <div className="border border-border-light">
             <div className="border-b border-border-light px-5 py-2.5">
-              <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-ink-tertiary">
+              <p className="text-2xs font-medium tracking-[0.12em] uppercase text-ink-secondary">
                 Workflow Redesign — Origination Sequence
               </p>
             </div>
@@ -797,7 +745,7 @@ export default function CLOCaseStudy() {
           <h2 className="text-2xl lg:text-[1.75rem] font-light text-ink-primary mb-4 leading-snug tracking-[-0.02em]">
             Designing within a framework where error has institutional consequences
           </h2>
-          <p className="text-[13px] text-ink-secondary leading-relaxed max-w-2xl mb-7">
+          <p className="text-xs text-ink-secondary leading-relaxed max-w-2xl mb-7">
             Financial services software operates under a constraint set that
             most enterprise products do not face. Every design decision was
             evaluated not just for usability but for regulatory defensibility —
@@ -833,10 +781,10 @@ export default function CLOCaseStudy() {
             ].map((item) => (
               <div
                 key={item.title}
-                className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-x-8 gap-y-1 px-5 py-4 hover:bg-[#FAFAFA] transition-colors duration-150"
+                className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-x-8 gap-y-1 px-5 py-4 hover:bg-surface-hover transition-colors duration-150"
               >
-                <p className="text-[13px] font-medium text-ink-primary leading-snug">{item.title}</p>
-                <p className="text-[13px] text-ink-secondary leading-relaxed">{item.body}</p>
+                <p className="text-xs font-medium text-ink-primary leading-snug">{item.title}</p>
+                <p className="text-xs text-ink-secondary leading-relaxed">{item.body}</p>
               </div>
             ))}
           </div>
@@ -850,7 +798,7 @@ export default function CLOCaseStudy() {
           <h2 className="text-2xl lg:text-[1.75rem] font-light text-ink-primary mb-4 leading-snug tracking-[-0.02em]">
             Operational and compliance outcomes across client deployments
           </h2>
-          <p className="text-[13px] text-ink-secondary leading-relaxed max-w-2xl mb-7">
+          <p className="text-xs text-ink-secondary leading-relaxed max-w-2xl mb-7">
             Outcomes were tracked across usability benchmarking sessions,
             post-deployment error analysis, and structured reviews with
             client operations teams and compliance officers at six and twelve
@@ -861,7 +809,7 @@ export default function CLOCaseStudy() {
           <div className="border border-border-light divide-y divide-border-light">
             <div className="grid grid-cols-1 lg:grid-cols-[160px_200px_1fr] gap-x-8 px-5 py-2.5">
               {["Area", "Signal", "Outcome"].map((h) => (
-                <p key={h} className="text-[10px] font-medium tracking-[0.1em] uppercase text-ink-tertiary">
+                <p key={h} className="text-2xs font-medium tracking-[0.1em] uppercase text-ink-secondary">
                   {h}
                 </p>
               ))}
@@ -911,7 +859,7 @@ export default function CLOCaseStudy() {
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-6">
             <div className="space-y-4 border-t border-border-light pt-6">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 The most clarifying moment in this project was the realisation
                 that compliance and usability were not in fundamental conflict —
                 they were being applied to the wrong level. Compliance defined
@@ -922,7 +870,7 @@ export default function CLOCaseStudy() {
                 for sequence — was what made the redesign possible without
                 regulatory risk.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 Working in a regulated environment changes the nature of design
                 authority. Decisions that would be made unilaterally in a
                 consumer product context required dual validation here — usability
@@ -935,7 +883,7 @@ export default function CLOCaseStudy() {
                 rather than treating them as reviewers at the end — was the most
                 important process change on this project.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 The audit trail finding was the insight that had the most impact
                 beyond the immediate design work. The distinction between a
                 compliance trail that records what fields were populated and
@@ -948,7 +896,7 @@ export default function CLOCaseStudy() {
               </p>
             </div>
             <div className="space-y-4 border-t border-border-light pt-6">
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 If I were approaching this work again, I would involve compliance
                 officers in the research phase from the beginning rather than
                 bringing them in for sign-off after the design direction was set.
@@ -958,7 +906,7 @@ export default function CLOCaseStudy() {
                 was compliant. Earlier involvement would have shaped the problem
                 framing in ways that made the solution easier to specify.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 The performance gap between junior and experienced underwriters
                 was the most useful research finding — not because it told me
                 what to fix, but because it told me what the measurement baseline
@@ -971,7 +919,7 @@ export default function CLOCaseStudy() {
                 design targets from improving average performance to closing
                 the expertise gap.
               </p>
-              <p className="text-[13px] text-ink-secondary leading-relaxed">
+              <p className="text-xs text-ink-secondary leading-relaxed">
                 What this work confirmed above all: the expertise gap between
                 new and experienced operators in complex enterprise software is
                 often a measure of how much the interface requires operators to
@@ -1004,7 +952,7 @@ export default function CLOCaseStudy() {
             ) : (
               <Link
                 href="/#work"
-                className="inline-flex items-center gap-1.5 text-[12px] text-ink-tertiary hover:text-ink-primary transition-colors duration-200"
+                className="inline-flex items-center gap-1.5 text-xs text-ink-secondary hover:text-ink-primary transition-colors duration-200"
               >
                 <span>←</span>
                 <span>Back to work</span>

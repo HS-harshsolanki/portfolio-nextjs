@@ -1,0 +1,49 @@
+/* 01 Problem: copy versus reference drift diagram. Animates opacity, transform, pathLength only. */
+.frame { position: relative; margin: 18px 0 0; padding: 16px 14px 14px; border: 2px solid var(--ink); border-radius: 16px; background: var(--surface); background-image: var(--hatch); box-shadow: 6px 6px 0 var(--ink); min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.title { margin: 0; font: 700 13px / 1.2 var(--label); letter-spacing: 0.16em; text-transform: uppercase; }
+.seg2 { max-width: 100%; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 12px; }
+.edit { min-height: 44px; padding: 12px 20px; box-shadow: 3px 3px 0 var(--ink); }
+.edit:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
+.edit:not(:disabled):active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+@media (hover: hover) { .edit:not(:disabled):hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); } }
+.reset { min-height: 44px; padding: 0 6px; background: none; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; font: 400 15px / 1.4 var(--serif); color: var(--fg-60); cursor: pointer; }
+.reset[hidden] { display: none; }
+.costSlot { min-height: 34px; display: flex; align-items: center; }
+.readout { margin: 10px 0 0; min-height: 44px; font: italic 400 16px / 1.4 var(--serif); color: var(--ink); }
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.stage { max-width: 640px; margin: 8px auto 0; }
+.row { display: grid; grid-template-columns: repeat(3, 1fr); }
+.tok { position: relative; margin: 5px; padding: 8px 8px 8px; border: 2px solid var(--ink); border-radius: 10px; background: var(--cream); box-shadow: 3px 3px 0 var(--ink); transform: rotate(var(--tilt, 0deg)); transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease); min-width: 0; }
+.tok[data-differs="true"] { border-style: dashed; border-color: var(--verm-text); }
+.name { display: block; font: 700 12px / 1.1 var(--label); letter-spacing: 0.14em; text-transform: uppercase; }
+.pips { display: flex; gap: 5px; margin: 7px 0 6px; }
+.pip { display: block; width: 12px; height: 12px; border: 2px solid var(--ink); border-radius: 3px; background: var(--ink); transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease); }
+.pip[data-changed="true"] { background: var(--verm); border-color: var(--ink); border-radius: 50%; }
+.src { display: block; font: italic 400 13px / 1.2 var(--serif); color: var(--fg-60); }
+.tok[data-differs="true"] .src { color: var(--verm-text); }
+
+.tether { display: block; width: 100%; height: 44px; overflow: visible; }
+.tl { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.profile { position: relative; margin: 0 auto; width: min(100%, 360px); padding: 10px 14px; border: 2px solid var(--ink); border-radius: 12px; background: var(--ink); color: var(--cream); box-shadow: 4px 4px 0 var(--verm); text-align: center; transition: background-color 0.3s var(--ease), color 0.3s var(--ease); }
+.profile[data-mode="copy"] { background: var(--cream); color: var(--ink); border-style: dashed; box-shadow: none; }
+.profile .name { font-size: 13px; }
+.profile .pips { justify-content: center; margin: 8px 0 4px; }
+.profile[data-mode="ref"] .pip { background: var(--cream); border-color: var(--cream); }
+.profile[data-mode="ref"] .pip[data-changed="true"] { background: var(--verm); border-color: var(--cream); }
+.profile .src { color: inherit; opacity: 0.8; }
+.pin { position: absolute; top: -8px; right: 22px; }
+
+.keys { margin: 10px 0 0; font: italic 400 15px / 1.4 var(--serif); color: var(--fg-60); }
+.note { margin: 12px 0 0; }
+
+@media (max-width: 480px) {
+  .seg2 { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .seg2 > button { min-height: 44px; padding: 8px 8px; white-space: normal; line-height: 1.2; font-size: 11px; }
+  .frame { padding: 14px 10px 12px; }
+  .tok { margin: 4px; padding: 7px 6px; }
+  .pips { gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .tok, .pip, .profile { transition: none; } }

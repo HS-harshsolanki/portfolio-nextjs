@@ -1,0 +1,39 @@
+/* Outcome. Cream tone, calm. Surfaces, spacing and columns come from the shared grid API. */
+.blk { display: grid; gap: var(--g-md); min-width: 0; }
+.h3 { margin: 0; font: 500 clamp(20px, 2vw, 26px) / 1.2 var(--serif); letter-spacing: -0.01em; }
+
+/* lessons */
+.calls { list-style: none; margin: 0; padding: 0; }
+.callItem { display: grid; min-width: 0; }
+.callCard, .nextCard { display: grid; gap: var(--g-sm); align-content: start; height: 100%; min-width: 0; }
+.callCard > b, .nextCard > b { font: 500 19px / 1.25 var(--serif); }
+.why { font: 400 15px / 1.5 var(--serif); color: var(--fg-60); }
+.see { justify-self: start; align-self: end; margin-top: 4px; }
+.arrow { display: inline-block; transition: transform 0.2s var(--ease-lift); }
+.see:hover .arrow, .see:focus-visible .arrow { transform: translateX(4px); }
+a:hover > .arrow, a:focus-visible > .arrow { transform: translate(3px, -1px); }
+
+/* look and feel */
+.brandCard { display: grid; gap: var(--g-md); }
+.brandTxt { margin: 0; max-width: 58ch; font: 400 17px / 1.5 var(--serif); }
+.brandTxt b { font-weight: 700; }
+.swatches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--g-md); }
+@media (min-width: 900px) { .swatches { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.swatches li { display: flex; align-items: center; gap: var(--g-sm); min-width: 0; }
+.swChip { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--ink); }
+.swTxt { display: grid; gap: 2px; min-width: 0; }
+.swTxt b { font: 700 11px / 1.3 var(--label); letter-spacing: 0.14em; text-transform: uppercase; }
+.swTxt span { font: 400 15px / 1.3 var(--serif); color: var(--fg-60); font-variant-numeric: tabular-nums; }
+
+/* next */
+.closing { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--g-lg); align-items: start; }
+@media (min-width: 900px) { .closing { grid-template-columns: minmax(0, 1fr) 240px; gap: var(--g-xl, 56px); align-items: center; } }
+.next { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--g-md); }
+.phone { width: min(60vw, 220px); justify-self: center; }
+@media (min-width: 900px) { .phone { justify-self: stretch; width: 100%; } }
+
+/* close */
+.close { display: grid; gap: var(--g-md); justify-items: start; padding-top: var(--g-md); }
+.status { margin: 0; max-width: 46ch; font: italic 400 20px / 1.4 var(--serif); }
+.underline { width: min(100%, 320px); height: 12px; overflow: visible; }
+@media (max-width: 520px) { .close :global(a) { width: 100%; justify-content: center; min-height: 44px; } }
