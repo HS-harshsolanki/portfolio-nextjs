@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useTransform, type MotionValue } from "framer-motion";
+import { cubicBezier, motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { useSceneProgress } from "@/hooks/useSceneProgress";
 import ThemeSection from "./ThemeSection";
 
@@ -10,30 +10,17 @@ import ThemeSection from "./ThemeSection";
 // last chapter counts the four secondary figures up together. Figures are the
 // ones already published on this site; none are new.
 const N = 5;
-const EASE_OUT = (t: number) => 1 - Math.pow(1 - t, 3);
+// cubic ease-out, used for every scrubbed count/bar so the scene shares one curve
+const EASE_OUT = cubicBezier(0.33, 1, 0.68, 1);
 
 function useLocal(p: MotionValue<number>, i: number) {
   return useTransform(p, [i / N, (i + 1) / N], [0, 1]);
 }
 
-function Count({
-  p,
-  to,
-  fmt,
-  className,
-  a = 0.1,
-  b = 0.6,
-}: {
-  p: MotionValue<number>;
-  to: number;
-  fmt: (n: number) => string;
-  className?: string;
-  a?: number;
-  b?: number;
-}) {
-  const v = useTransform(p, [a, b], [0, to], { ease: EASE_OUT });
-  const text = useTransform(v, (n) => fmt(Math.round(n)));
-  return <motion.span className={className}>{text}</motion.span>;
+// Figures always show their real value: no count-up from a lower start, so a wrong
+// number is never on screen or in the server HTML. The pictures carry the motion.
+function Count({ to, fmt, className }: { to: number; fmt: (n: number) => string; className?: string }) {
+  return <span className={className}>{fmt(to)}</span>;
 }
 
 /* ---------- little hand-drawn pictures, all scrubbed by the chapter's progress ---------- */
@@ -59,7 +46,7 @@ function DotField({ p, cls = "w-full" }: { p: MotionValue<number>; cls?: string 
 
 function StreamDot({ p, base, speed, y, hot }: { p: MotionValue<number>; base: number; speed: number; y: number; hot: boolean }) {
   const cx = useTransform(p, (v) => (base + v * speed * 360) % 360);
-  return <motion.circle cx={base % 360} cy={y} r={hot ? 5 : 3.6} fill={hot ? "#E4572E" : "#F7F7EF"} style={{ cx }} />;
+  return <motion.circle cx={cx} cy={y} r={hot ? 5 : 3.6} fill={hot ? "#E4572E" : "#F7F7EF"} />;
 }
 function Streams({ p, cls = "w-full" }: { p: MotionValue<number>; cls?: string }) {
   return (
@@ -103,8 +90,8 @@ function Bars({ p, cls = "w-full" }: { p: MotionValue<number>; cls?: string }) {
 }
 
 function Compare({ p, to = 0.8, cls = "w-full" }: { p: MotionValue<number>; to?: number; cls?: string }) {
-  const after = useTransform(p, [0.12, 0.6], [1, to], { ease: EASE_OUT });
-  const draw = useTransform(p, [0.05, 0.3], [0, 1]);
+  const after = useTransform(p, [0.14, 0.6], [1, to], { ease: EASE_OUT });
+  const draw = useTransform(p, [0, 0.1], [0, 1]);
   return (
     <svg viewBox="0 0 360 150" className={cls} aria-hidden="true">
       <text x={0} y={30} fontSize={12} fill="#F7F7EF" fillOpacity={0.6} style={{ fontFamily: "var(--font-lato), sans-serif", letterSpacing: "0.14em" }}>
@@ -131,21 +118,28 @@ interface Big {
 const BIG: Big[] = [
   { label: "Customers", to: 500, fmt: (n) => `${n}K+`, caption: "customers on the platform my teams design for.", art: (p) => <DotField p={p} /> },
   { label: "Volume", to: 12, fmt: (n) => `~${n}M`, caption: "transactions flowing through it every month.", art: (p) => <Streams p={p} /> },
-  { label: "Revenue", to: 7, fmt: (n) => `$${n}M+`, caption: "attributed revenue. The method was agreed with the product and commercial teams before it was reported.", art: (p) => <Bars p={p} /> },
-  { label: "Speed", to: 20, fmt: (n) => `${n}%`, caption: "faster task completion.", art: (p) => <Compare p={p} /> },
+  { label: "Cost impact", to: 7, fmt: (n) => `$${n}M+`, caption: "estimated cost impact from the roadmap work I co-led (bp business estimate).", art: (p) => <Bars p={p} /> },
+  { label: "Speed", to: 20, fmt: (n) => `${n}%`, caption: "faster task completion on core workflows, measured through usability benchmarks and Mixpanel.", art: (p) => <Compare p={p} /> },
 ];
 
 function BigChapter({ i, p, c }: { i: number; p: MotionValue<number>; c: Big }) {
   const local = useLocal(p, i);
-  const opacity = useTransform(local, [0, 0.12, 0.86, 1], [0, 1, 1, 0]);
-  const y = useTransform(local, [0, 0.12, 0.86, 1], [40, 0, 0, -40]);
+  // Sequenced: this chapter fades fully out before the next starts fading in,
+  // so two figures are never legible on top of each other.
+  const inA = i === 0 ? 0 : (i - 0.05) / N;
+  const inB = i === 0 ? 0.02 / N : (i + 0.08) / N;
+  const stops = [inA, inB, (i + 0.84) / N, (i + 0.95) / N];
+  // the first figure is already in place when the scene arrives, so the hand-off is never empty
+  const opacity = useTransform(p, stops, [i === 0 ? 1 : 0, 1, 1, 0]);
+  const y = useTransform(p, stops, [i === 0 ? 0 : 40, 0, 0, -40]);
+  const visibility = useTransform(opacity, (o) => (o < 0.01 ? "hidden" : "visible"));
+  const willChange = useTransform(opacity, (o) => (o < 0.01 ? "auto" : "transform, opacity"));
   return (
-    <motion.div style={{ opacity, y }} className="pointer-events-none absolute inset-0 flex items-center px-6 md:px-14">
+    <motion.div style={{ opacity, y, visibility, willChange }} className="pointer-events-none absolute inset-0 flex items-center px-6 md:px-14">
       <div className="mx-auto grid w-full max-w-[1240px] items-center gap-8 md:grid-cols-[1.15fr_1fr] md:gap-16">
         <div>
           <p className="landing-label mb-6 text-vermilion">{c.label}</p>
           <Count
-            p={local}
             to={c.to}
             fmt={c.fmt}
             className="block font-serif text-[clamp(88px,19vw,300px)] leading-[1] tracking-[-0.04em] text-cream"
@@ -230,12 +224,12 @@ const ART = "h-full w-auto max-w-full";
 const TILES: Tile[] = [
   { label: "Customers", to: 500, fmt: (n) => `${n}K+`, caption: "on the platform", art: (p) => <DotField p={p} cls={ART} /> },
   { label: "Volume", to: 12, fmt: (n) => `~${n}M`, caption: "transactions a month", art: (p) => <Streams p={p} cls={ART} /> },
-  { label: "Revenue", to: 7, fmt: (n) => `$${n}M+`, caption: "attributed revenue", art: (p) => <Bars p={p} cls={ART} /> },
-  { label: "Speed", to: 20, fmt: (n) => `${n}%`, caption: "faster task completion", art: (p) => <Compare p={p} to={0.8} cls={ART} /> },
+  { label: "Cost impact", to: 7, fmt: (n) => `$${n}M+`, caption: "estimated cost impact (bp)", art: (p) => <Bars p={p} cls={ART} /> },
+  { label: "Speed", to: 20, fmt: (n) => `${n}%`, caption: "faster task completion (benchmarks, Mixpanel)", art: (p) => <Compare p={p} to={0.8} cls={ART} /> },
   { label: "NICE CXone", to: 1, fmt: (n) => `${n}M+`, caption: "users", art: (p) => <Glyph kind="users" p={p} /> },
-  { label: "Capacity", to: 3, fmt: (n) => `${n}×`, caption: "team capacity", art: (p) => <Glyph kind="triple" p={p} /> },
-  { label: "FIS", to: 0, fmt: (n) => `${n}`, caption: "compliance errors", art: (p) => <Glyph kind="zero" p={p} /> },
-  { label: "bpCore", to: 60, fmt: (n) => `${n}%`, caption: "less handoff friction", art: (p) => <Glyph kind="cut" p={p} /> },
+  { label: "NICE", to: 3, fmt: (n) => `${n}×`, caption: "team capacity", art: (p) => <Glyph kind="triple" p={p} /> },
+  { label: "FIS", to: 20, fmt: (n) => `${n}%`, caption: "less operator training time", art: (p) => <Glyph kind="cut" p={p} /> },
+  { label: "bpCore", to: 10, fmt: (n) => `~${n}%`, caption: "less platform customisation", art: (p) => <Glyph kind="cut" p={p} /> },
 ];
 
 function BoardTile({ t, i, p }: { t: Tile; i: number; p: MotionValue<number> }) {
@@ -251,11 +245,8 @@ function BoardTile({ t, i, p }: { t: Tile; i: number; p: MotionValue<number> }) 
     >
       <p className="landing-label text-vermilion">{t.label}</p>
       <Count
-        p={p}
         to={t.to}
         fmt={t.fmt}
-        a={start + 0.03}
-        b={start + 0.35}
         className="mt-1 block font-serif text-[clamp(34px,4.6vw,68px)] leading-none tracking-[-0.03em] text-cream"
       />
       <p className="mt-1 font-sans text-[12px] leading-snug text-cream/65 md:text-[13px]">{t.caption}</p>
@@ -265,7 +256,7 @@ function BoardTile({ t, i, p }: { t: Tile; i: number; p: MotionValue<number> }) 
 }
 
 function SummaryChapter({ p }: { p: MotionValue<number> }) {
-  const local = useLocal(p, N - 1);
+  const local = useTransform(p, [(N - 1.06) / N, 1], [0, 1], { clamp: true });
   const heading = useTransform(local, [0, 0.1], [0, 1]);
   return (
     <div className="pointer-events-none absolute inset-0 flex items-center px-5 pt-[8svh] md:px-12">
@@ -291,13 +282,18 @@ function RailDot({ p, i }: { p: MotionValue<number>; i: number }) {
 export default function ProofRows() {
   const ref = useRef<HTMLDivElement>(null);
   const { progress, reduced } = useSceneProgress(ref, 0.5);
+  // The section paints its own solid dark, so the hand-off from the cream card is a
+  // dark panel rising straight after it (no empty grey stretch). The figures fade in
+  // only once that panel covers most of the viewport.
+  const { scrollYProgress: arrive } = useScroll({ target: ref, offset: ["start end", "start start"] });
+  const sceneOpacity = useTransform(arrive, [0.62, 0.86], [0, 1]);
 
   if (reduced) {
     return (
       <ThemeSection theme="dark" anchor="proof" label="Impact in numbers" className="px-6 py-28">
         <div className="mx-auto max-w-[1100px]">
           <p className="landing-label mb-3 text-vermilion">Impact</p>
-          <h2 className="mb-12 text-[clamp(28px,4vw,52px)]">Numbers I&rsquo;m happy to be asked about.</h2>
+          <h2 className="mb-12 text-[clamp(28px,4vw,52px)]">Figures I can walk you through.</h2>
           <ul className="grid gap-10 md:grid-cols-2">
             {[...BIG.map((b) => [b.fmt(b.to), b.caption]), ...TILES.slice(4).map((t) => [t.fmt(t.to), `${t.label}: ${t.caption}`])].map(([v, l]) => (
               <li key={l} className="border-t border-cream/25 pt-5">
@@ -312,25 +308,25 @@ export default function ProofRows() {
   }
 
   return (
-    <ThemeSection theme="dark" anchor="proof" label="Impact in numbers">
-      <div ref={ref} className="relative h-[520svh] md:h-[600svh]">
-        <div className="scene-pin">
+    <ThemeSection theme="dark" anchor="proof" label="Impact in numbers" className="pointer-events-none bg-night">
+      <div ref={ref} className="relative h-[480svh] md:h-[540svh]">
+        <motion.div style={{ opacity: sceneOpacity }} className="scene-pin">
           <p className="landing-label absolute left-0 right-0 top-[11svh] text-center text-cream/55">
-            Impact · numbers I&rsquo;m happy to be asked about
+            Impact · figures I can walk you through
           </p>
           {BIG.map((c, i) => (
             <BigChapter key={c.label} i={i} p={progress} c={c} />
           ))}
           <SummaryChapter p={progress} />
-          <div className="absolute right-5 top-1/2 flex -translate-y-1/2 flex-col gap-3 md:right-8" aria-hidden="true">
+          <div className="absolute right-5 top-1/2 hidden -translate-y-1/2 flex-col gap-3 lg:right-8 lg:flex" aria-hidden="true">
             {Array.from({ length: N }).map((_, i) => (
               <RailDot key={i} p={progress} i={i} />
             ))}
           </div>
           <p className="absolute bottom-6 left-0 right-0 px-6 text-center font-sans text-[12px] text-cream/45">
-            Each figure is explained, with how it was measured, on its case-study page.
+            The bp figures are explained in the case studies. The NICE and FIS figures are from earlier roles.
           </p>
-        </div>
+        </motion.div>
       </div>
     </ThemeSection>
   );

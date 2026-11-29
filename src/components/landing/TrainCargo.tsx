@@ -17,7 +17,8 @@ type Skill = CarSkills["items"][number];
 interface ChipProps {
   skill: Skill;
   i: number;
-  origin: { x: number; y: number };
+  from: { x: number; y: number } | null; // offset from the chip's rest position to the car, measured once by the panel
+  fast: boolean;
   still: boolean;
   active: boolean;
   onActivate: (i: number) => void;
@@ -26,25 +27,17 @@ interface ChipProps {
 
 // A sub-skill. The <li> flies out of the car on a staggered spring and settles tilted;
 // the inner layer straightens and lifts on hover / focus / tap while its hard shadow grows.
-function Chip({ skill, i, origin, still, active, onActivate, onDeactivate }: ChipProps) {
-  const ref = useRef<HTMLLIElement>(null);
+function Chip({ skill, i, from, fast, still, active, onActivate, onDeactivate }: ChipProps) {
   const controls = useAnimationControls();
   const tilt = still ? 0 : ((i * 37) % 7) - 3;
 
   useLayoutEffect(() => {
-    const r = ref.current?.getBoundingClientRect();
-    if (!r) return;
-    if (still) {
-      controls.set({ opacity: 1, x: 0, y: 0, scale: 1, rotate: 0 });
+    if (still || fast) {
+      controls.set({ opacity: 1, x: 0, y: 0, scale: 1, rotate: still ? 0 : tilt });
       return;
     }
-    controls.set({
-      opacity: 0,
-      x: origin.x - (r.left + r.width / 2),
-      y: origin.y - (r.top + r.height / 2),
-      scale: 0.2,
-      rotate: tilt * 9,
-    });
+    if (!from) return;
+    controls.set({ opacity: 0, x: from.x, y: from.y, scale: 0.2, rotate: tilt * 9 });
     controls.start({
       opacity: 1,
       x: 0,
@@ -53,12 +46,12 @@ function Chip({ skill, i, origin, still, active, onActivate, onDeactivate }: Chi
       rotate: tilt,
       transition: { type: "spring", stiffness: 190, damping: 15, delay: 0.04 + i * 0.07 },
     });
-  }, [origin.x, origin.y, still, controls, i, tilt]);
+  }, [from, fast, still, controls, i, tilt]);
 
   const lifted = active && !still;
 
   return (
-    <motion.li ref={ref} initial={{ opacity: 0 }} animate={controls} className="list-none">
+    <motion.li initial={{ opacity: 0 }} animate={controls} className="list-none">
       <motion.div
         animate={{ rotate: lifted ? -tilt : 0, y: lifted ? -3 : 0 }}
         transition={SOFT_SPRING}
@@ -98,16 +91,28 @@ export interface CargoPanelProps {
   label: string;
   skills: CarSkills;
   origin: { x: number; y: number };
+  fast?: boolean;
   still: boolean;
   onHoldChange: (held: boolean) => void;
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-export function CargoPanel({ index, total, label, skills, origin, still, onHoldChange }: CargoPanelProps) {
+export function CargoPanel({ index, total, label, skills, origin, fast = false, still, onHoldChange }: CargoPanelProps) {
+  const listRef = useRef<HTMLUListElement>(null);
+  const [fly, setFly] = useState<{ x: number; y: number }[] | null>(null);
   const [activeI, setActiveI] = useState<number | null>(null);
   const [hasInteracted, setHasInteracted] = useState(false);
   const [held, setHeld] = useState(false);
+
+  // One batched layout read for every chip (instead of one getBoundingClientRect each).
+  useLayoutEffect(() => {
+    if (still || fast) return;
+    const items = listRef.current?.children;
+    if (!items) return;
+    const rects = Array.from(items, (el) => el.getBoundingClientRect());
+    setFly(rects.map((r) => ({ x: origin.x - (r.left + r.width / 2), y: origin.y - (r.top + r.height / 2) })));
+  }, [origin.x, origin.y, still, fast]);
 
   const pointerIn = useRef(false);
   const focusIn = useRef(false);
@@ -155,14 +160,13 @@ export function CargoPanel({ index, total, label, skills, origin, still, onHoldC
   const proof = activeI !== null ? skills.items[activeI]?.proof : undefined;
   const captionKey = proof ? `p-${activeI}` : !hasInteracted ? "hint" : "none";
 
-  const captionMotion = still
-    ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.15 } }
-    : {
-        initial: { opacity: 0, y: 8 },
-        animate: { opacity: 1, y: 0 },
-        exit: { opacity: 0, y: -4 },
-        transition: { duration: 0.2, ease: EASE },
-      };
+  // Opacity only: no y travel, so the caption never jitters while reading.
+  const captionMotion = {
+    initial: { opacity: 0 },
+    animate: { opacity: 1 },
+    exit: { opacity: 0, transition: { duration: 0.08 } },
+    transition: { duration: 0.16, ease: EASE },
+  };
 
   return (
     <div
@@ -192,13 +196,14 @@ export function CargoPanel({ index, total, label, skills, origin, still, onHoldC
         {skills.tagline}
       </h3>
 
-      <ul aria-label={`${label} skills`} className="mt-7 flex flex-wrap justify-center gap-x-3 gap-y-4 p-0">
+      <ul ref={listRef} aria-label={`${label} skills`} className="mt-5 flex flex-wrap justify-center gap-x-3 gap-y-3 p-0 md:mt-7 md:gap-y-4">
         {skills.items.map((s, i) => (
           <Chip
             key={`${index}-${s.text}`}
             skill={s}
             i={i}
-            origin={origin}
+            from={fly ? fly[i] ?? null : null}
+            fast={fast}
             still={still}
             active={activeI === i}
             onActivate={activate}
@@ -208,7 +213,7 @@ export function CargoPanel({ index, total, label, skills, origin, still, onHoldC
       </ul>
 
       {/* Fixed-height caption so nothing below or above jumps. */}
-      <div aria-live="polite" className="mt-6 flex min-h-[64px] w-full max-w-[640px] items-start justify-center">
+      <div aria-live="polite" className="mt-3 flex min-h-[64px] md:mt-6 w-full max-w-[640px] items-start justify-center">
         <AnimatePresence mode="wait" initial={false}>
           {captionKey === "hint" && (
             <motion.p
@@ -244,7 +249,7 @@ export function CargoPanel({ index, total, label, skills, origin, still, onHoldC
         </AnimatePresence>
       </div>
 
-      <div className="flex h-7 items-center">
+      <div className="mt-3 flex h-7 items-center">
         <AnimatePresence>
           {held && (
             <motion.span
@@ -341,7 +346,7 @@ export function TrainMap({ labels, active, onJump, still }: TrainMapProps) {
 
   return (
     <div className="flex w-[min(92vw,720px)] items-center justify-center gap-3 sm:gap-4">
-      <p className="landing-label shrink-0 text-night [font-variant-numeric:tabular-nums]">
+      <p className={`landing-label shrink-0 text-night [font-variant-numeric:tabular-nums] ${active === null ? "invisible" : ""}`}>
         <span className="sr-only">Car </span>
         <span aria-live="polite">{cur}</span> / {pad(n)}
       </p>
@@ -351,12 +356,12 @@ export function TrainMap({ labels, active, onJump, still }: TrainMapProps) {
         aria-label="Previous car"
         disabled={active === null || active <= 0}
         onClick={() => jump((active ?? 0) - 1)}
-        className="hidden h-11 w-8 shrink-0 items-center justify-center rounded-full text-night transition-colors duration-150 disabled:opacity-30 sm:flex [@media(hover:hover)]:enabled:hover:text-vermilion focus-visible:outline focus-visible:outline-2 focus-visible:outline-vermilion"
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-night transition-colors duration-150 disabled:opacity-30 [@media(hover:hover)]:enabled:hover:text-vermilion focus-visible:outline focus-visible:outline-2 focus-visible:outline-vermilion"
       >
         <Chevron dir="prev" />
       </button>
 
-      <div role="group" aria-label="Train cars" className="relative flex min-w-0 items-center">
+      <div role="group" aria-label="Train cars" className="relative hidden min-w-0 items-center sm:flex">
         {labels.map((label, i) => {
           const isActive = active === i;
           const isNudge = isActive && nudge && !still;
@@ -389,7 +394,7 @@ export function TrainMap({ labels, active, onJump, still }: TrainMapProps) {
                 setTip((t) => (t === i ? null : t));
               }}
               transition={SOFT_SPRING}
-              className="group relative flex h-11 shrink-0 cursor-pointer items-center justify-center px-[3px] focus-visible:outline-none"
+              className="group relative flex h-11 shrink-0 cursor-pointer items-center justify-center px-[6px] sm:px-[3px] focus-visible:outline-none"
             >
               <span
                 aria-hidden="true"
@@ -444,7 +449,7 @@ export function TrainMap({ labels, active, onJump, still }: TrainMapProps) {
         aria-label="Next car"
         disabled={active !== null && active >= n - 1}
         onClick={() => jump(active === null ? 0 : active + 1)}
-        className="hidden h-11 w-8 shrink-0 items-center justify-center rounded-full text-night transition-colors duration-150 disabled:opacity-30 sm:flex [@media(hover:hover)]:enabled:hover:text-vermilion focus-visible:outline focus-visible:outline-2 focus-visible:outline-vermilion"
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-night transition-colors duration-150 disabled:opacity-30 [@media(hover:hover)]:enabled:hover:text-vermilion focus-visible:outline focus-visible:outline-2 focus-visible:outline-vermilion"
       >
         <Chevron dir="next" />
       </button>

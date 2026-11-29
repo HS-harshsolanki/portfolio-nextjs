@@ -15,7 +15,7 @@ const lora = Lora({
   subsets: ["latin"],
   variable: "--font-lora",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
 });
 
@@ -23,7 +23,7 @@ const lato = Lato({
   subsets: ["latin"],
   variable: "--font-lato",
   display: "swap",
-  weight: ["300", "400", "700", "900"],
+  weight: ["400", "700"],
 });
 
 const personSchema = {
@@ -47,11 +47,11 @@ export const metadata: Metadata = {
   ),
   title: "Harsh Solanki — Lead Product Designer",
   description:
-    "13 years of design leadership across enterprise fleet management, payments, and compliance platforms. Open to Principal & Design Leadership roles.",
+    "Lead Product Designer with 13 years leading design across fleet, payments and regulated enterprise platforms. Open to Design Director and Principal roles in Pune.",
   openGraph: {
     title: "Harsh Solanki — Lead Product Designer",
     description:
-      "13 years of design leadership across enterprise fleet management, payments, and compliance platforms.",
+      "13 years leading design across fleet management, payments and regulated enterprise platforms.",
     siteName: "Harsh Solanki",
     locale: "en_GB",
     type: "website",
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Harsh Solanki — Lead Product Designer",
     description:
-      "13 years of design leadership across enterprise fleet management, payments, and compliance platforms.",
+      "13 years leading design across fleet management, payments and regulated enterprise platforms.",
     images: ["/og"],
   },
   robots: { index: true, follow: true },

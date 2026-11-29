@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { useReducedMotion } from "@/components/landing/useReducedMotionSafe";
 
 // "Thread": the site's own mascot. A one-eyed blob with a vermilion tail.
 // Its pupil follows the cursor with a spring (decorative, so a spring is right).

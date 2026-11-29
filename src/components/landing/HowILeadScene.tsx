@@ -7,10 +7,10 @@ import {
   motion,
   useInView,
   useMotionValue,
-  useReducedMotion,
   useSpring,
   useTransform,
 } from "framer-motion";
+import { useReducedMotion } from "@/components/landing/useReducedMotionSafe";
 import StepArt from "./art/StepArt";
 import ThemeSection from "./ThemeSection";
 
@@ -41,9 +41,9 @@ const STAGES: Stage[] = [
     name: "Brief",
     art: 2,
     title: "Name the real problem first",
-    line: "The brief is usually a symptom wearing a deadline.",
+    line: "The brief usually describes a symptom, not the cause.",
     points: ["Name the structural cause, not the symptom", "Tie the work to one measurable outcome", "Agree success metrics with product early"],
-    tell: "“Before anyone opens Figma, we argue about the question.”",
+    tell: "We debate the question before anyone opens Figma.",
     seen: [
       { co: "bp", line: "Defined success metrics alongside PMs, before engineering began." },
       { co: "NICE", line: "Traced slow tasks to a platform grown by acquisition, never designed as a system." },
@@ -53,12 +53,12 @@ const STAGES: Stage[] = [
   {
     name: "Research",
     art: 0,
-    title: "Watch the work, not the meeting",
-    line: "People describe their job badly. Watching it is cheaper.",
+    title: "Observe the work, not the meeting",
+    line: "People describe their work imperfectly. Observing it is more reliable.",
     points: ["Observe people in their working environment", "Map real decision sequences before touching forms", "Find where users differ, then design for it"],
-    tell: "“We went and watched. It was less comfortable, and more useful.”",
+    tell: "We observed the work first. It took longer and taught us more.",
     seen: [
-      { co: "bp", line: "Contextual inquiry with fleet managers across 6 European markets, UK versus German." },
+      { co: "bp", line: "Contextual inquiry with fleet managers across six European markets, comparing the UK and Germany." },
       { co: "NICE", line: "Observed agents under live call conditions, not in labs." },
       { co: "FIS", line: "Mapped underwriters' real decision sequence against the regulatory checklist order." },
       { co: "Infosys", line: "Designed for 10K+ field engineers on the KONE account." },
@@ -69,8 +69,8 @@ const STAGES: Stage[] = [
     art: 3,
     title: "Decide the sequence, then defend it",
     line: "What goes first matters more than what goes in.",
-    points: ["Set the order of work before the work", "Fix what cannot move, then flex the rest", "Make the trade-off while it is still cheap"],
-    tell: "“We said no to a screen. It was the right no.”",
+    points: ["Set the order of work before the work", "Fix what cannot move, then flex the rest", "Make the trade-off while change is still inexpensive"],
+    tell: "We said no to a screen to protect the sequence.",
     seen: [
       { co: "NICE", line: "Pushed to define the shared interaction model before any team designed screens." },
       { co: "FIS", line: "Kept every compliance field and audit requirement. Sequencing was the intervention." },
@@ -83,11 +83,11 @@ const STAGES: Stage[] = [
     title: "One model, many users",
     line: "Consistency is a decision made once, not screen by screen.",
     points: ["Define shared patterns before individual screens", "Show only what each decision needs", "Hold one model across roles and markets"],
-    tell: "“Nobody asked for consistency. Everyone noticed when it arrived.”",
+    tell: "Consistency is rarely requested, and widely noticed once it arrives.",
     seen: [
       { co: "NICE", line: "Shared grammar for search, filter, selection and actions across five user roles." },
       { co: "FIS", line: "Progressive disclosure on loan origination, built around the underwriter's decisions." },
-      { co: "bp", line: "One interaction model across 6 markets, without per-market variants." },
+      { co: "bp", line: "One interaction model across six markets, without per-market variants." },
     ],
   },
   {
@@ -96,9 +96,9 @@ const STAGES: Stage[] = [
     title: "Build the system that outlasts you",
     line: "A system only counts if it still holds after launch.",
     points: ["Build foundations before components", "Govern contributions so teams ship without waiting", "Track adoption instead of assuming it"],
-    tell: "“If it needs me to stay coherent, it is not a system.”",
+    tell: "A system that depends on me is not yet a system.",
     seen: [
-      { co: "bp", line: "bpCore: semantic tokens before components, cutting design-to-engineering handoff friction by 60%." },
+      { co: "bp", line: "bpCore: semantic tokens before components, so design and engineering share one source of truth." },
       { co: "NICE", line: "Governed component library with a contribution model, tripling team capacity without new hires." },
       { co: "FIS", line: "Compliance officers reviewed every iteration, alongside usability testing with loan officers." },
     ],
@@ -108,12 +108,12 @@ const STAGES: Stage[] = [
     art: 5,
     title: "Measure what changed",
     line: "Shipping is a checkpoint. The numbers are the verdict.",
-    points: ["Agree the metric before launch, then report it", "Report results the business already tracks", "Attribute honestly, and show the method"],
-    tell: "“The dashboard is the only reviewer who doesn't flatter us.”",
+    points: ["Agree the metric before launch, then report it", "Report results the business already tracks", "Name the source of every figure"],
+    tell: "We reported only what the business already tracked.",
     seen: [
-      { co: "bp", line: "$7M+ attributed revenue and 20% faster task completion, method agreed with commercial teams." },
+      { co: "bp", line: "20% faster task completion and 35% faster decisions on core workflows (usability benchmarks and Mixpanel); $7M+ estimated cost impact (bp business estimate)." },
       { co: "NICE", line: "15% faster task completion and 15% CSAT improvement, tracked across pilot client deployments." },
-      { co: "FIS", line: "Zero compliance errors post-launch, with 20% less operator training time." },
+      { co: "FIS", line: "20% less operator training time and 10% better form completion on regulated lending workflows." },
       { co: "Cognizant", line: "Singapore Government work that ranked as a top-3 digital initiative." },
     ],
   },
@@ -121,7 +121,7 @@ const STAGES: Stage[] = [
 const LAST = STAGES.length - 1;
 
 const CURVE = (t: number) => Math.pow(t, 2.4);
-const mood = (t: number) => (t < 0.2 ? "Cheap" : t < 0.5 ? "Still fair" : t < 0.8 ? "Getting expensive" : "Painful");
+const mood = (t: number) => (t < 0.2 ? "Low cost" : t < 0.5 ? "Manageable" : t < 0.8 ? "Getting expensive" : "Very costly");
 const EASE = [0.23, 1, 0.32, 1] as const;
 const pinTop = (v: number) => `${(1 - (0.06 + 0.84 * CURVE(Math.min(1, Math.max(0, v))))) * 100}%`;
 
@@ -158,7 +158,7 @@ function SeenAt({ seen, reduced }: { seen: Evidence[]; reduced: boolean }) {
             type="button"
             aria-selected={k === i}
             onClick={() => setI(k)}
-            className={`landing-label rounded-full border-2 border-night px-3 py-1 transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.96] ${
+            className={`landing-label inline-flex min-h-11 items-center rounded-full border-2 border-night px-3 py-1 transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.96] ${
               k === i ? "bg-night text-cream" : "text-night [@media(hover:hover)]:hover:bg-night/10"
             }`}
           >
@@ -190,6 +190,10 @@ export default function HowILeadScene() {
   const inView = useInView(sectionRef, { once: true, amount: 0.45 });
   const touched = useRef(false);
   const dragRef = useRef(false);
+  const pendingRef = useRef<{ id: number; x: number; y: number } | null>(null);
+  const targetStage = useRef(LAST);
+  const ctrlRef = useRef<ReturnType<typeof animate> | null>(null);
+  const hoverRef = useRef<number | null>(null);
   const [engaged, setEngaged] = useState(false); // user has interacted at least once
   const [dragging, setDragging] = useState(false);
   const [hoverStage, setHoverStage] = useState<number | null>(null);
@@ -215,7 +219,9 @@ export default function HowILeadScene() {
       t.set(1 / LAST);
       return;
     }
+    targetStage.current = 1;
     const c = animate(t, 1 / LAST, { duration: 1.9, ease: [0.77, 0, 0.175, 1], delay: 0.5 });
+    ctrlRef.current = c;
     return () => c.stop();
   }, [inView, reduced, t]);
 
@@ -227,13 +233,41 @@ export default function HowILeadScene() {
 
   const goStage = (i: number) => {
     engage();
-    animate(t, i / LAST, { type: "spring", duration: 0.55, bounce: 0.25 });
+    const n = Math.min(LAST, Math.max(0, i));
+    targetStage.current = n;
+    ctrlRef.current?.stop();
+    ctrlRef.current = animate(t, n / LAST, { type: "spring", duration: 0.55, bounce: 0.25 });
+  };
+
+  const hover = (n: number | null) => {
+    if (hoverRef.current === n) return;
+    hoverRef.current = n;
+    setHoverStage(n);
+  };
+
+  const beginDrag = (el: HTMLDivElement, id: number, clientX: number) => {
+    ctrlRef.current?.stop();
+    pendingRef.current = null;
+    dragRef.current = true;
+    setDragging(true);
+    try {
+      el.setPointerCapture(id);
+    } catch {}
+    t.set(fracFromX(clientX));
+    st.jump(t.get());
+  };
+
+  const endDrag = (clientX: number) => {
+    dragRef.current = false;
+    setDragging(false);
+    goStage(Math.round(fracFromX(clientX) * LAST));
   };
 
   // geometry
   const left = useTransform(st, (v) => `${Math.min(1, Math.max(0, v)) * 100}%`);
   const top = useTransform(st, pinTop);
-  const fillW = useTransform(st, (v) => Math.min(1, Math.max(0, v)) * 1000);
+  const hintX = useTransform(st, [0, 0.25, 0.65, 1], ["-12%", "-50%", "-50%", "-100%"]);
+  const fillS = useTransform(st, (v) => Math.min(1, Math.max(0, v)));
   const fillOpacity = useTransform(st, [0, 1], [0.18, 0.5]);
 
   const cur = stage / LAST;
@@ -241,28 +275,28 @@ export default function HowILeadScene() {
   const showGhost = hoverStage !== null && hoverStage !== stage && !dragging;
 
   return (
-    <ThemeSection theme="light" id="lead" label="How I lead" className="px-6 py-[clamp(72px,10vw,140px)]">
+    <ThemeSection theme="light" id="lead" label="How I lead" className="px-6 pb-[clamp(24px,4vw,56px)] pt-[clamp(72px,10vw,140px)]">
       <div ref={sectionRef} className="mx-auto max-w-[1160px]">
         <p className="landing-label mb-4 text-center text-night/55">How I lead</p>
         <h2 className="mx-auto mb-3 max-w-[1160px] text-center text-[clamp(30px,4.5vw,68px)] leading-[1.06] tracking-[-0.03em]">
-          <span className="md:whitespace-nowrap">Decisions made early are cheap.</span>
-          <span className="block text-vermilion">I like cheap.</span>
+          <span className="md:whitespace-nowrap">Early decisions cost the least.</span>
+          <span className="block text-vermilion">I settle them first.</span>
         </h2>
         <p className="mx-auto mb-[clamp(28px,4vw,52px)] max-w-[56ch] text-center font-serif text-[clamp(17px,1.6vw,22px)] italic text-night/70">
-          Same habit, five employers: settle the cheap decisions first.
+          The same habit at every employer: agree the hard-to-reverse choices before the detail.
         </p>
 
-        <div className="grid items-stretch gap-6 md:grid-cols-[1.02fr_1fr] md:gap-8">
+        <div className="grid min-w-0 items-stretch gap-6 md:grid-cols-[1.02fr_1fr] md:gap-8">
           {/* LEFT: the curve + stage control, one panel */}
-          <div className="flex flex-col rounded-[16px] border-2 border-night bg-cream p-5 shadow-[6px_6px_0_#252222] md:p-6">
-            <div className="mb-4 flex items-baseline justify-between gap-4">
+          <div className="flex min-w-0 max-w-full flex-col rounded-[16px] border-2 border-night bg-cream p-5 shadow-[6px_6px_0_#252222] md:p-6">
+            <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
               <p className="landing-label text-night/55">Cost of changing your mind</p>
               <motion.p
                 key={mood(cur)}
                 initial={reduced ? false : { opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.2, ease: EASE }}
-                className="font-serif text-[clamp(20px,1.9vw,26px)] italic"
+                className="whitespace-nowrap font-serif text-[clamp(20px,1.9vw,26px)] italic"
                 style={{ color: cur > 0.5 ? "#E4572E" : "#252222" }}
                 aria-live="polite"
               >
@@ -281,36 +315,73 @@ export default function HowILeadScene() {
               aria-valuetext={S.name}
               onPointerDown={(e) => {
                 engage();
-                dragRef.current = true;
-                setDragging(true);
-                e.currentTarget.setPointerCapture(e.pointerId);
-                t.set(fracFromX(e.clientX));
+                if (e.pointerType === "mouse") {
+                  beginDrag(e.currentTarget, e.pointerId, e.clientX);
+                } else {
+                  // touch/pen: wait for horizontal intent so vertical page scroll still works
+                  pendingRef.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+                }
               }}
               onPointerMove={(e) => {
                 if (dragRef.current) {
                   t.set(fracFromX(e.clientX));
+                  st.jump(t.get());
+                  return;
+                }
+                const pend = pendingRef.current;
+                if (pend && pend.id === e.pointerId) {
+                  const dx = e.clientX - pend.x;
+                  const dy = e.clientY - pend.y;
+                  if (Math.hypot(dx, dy) > 6) {
+                    if (Math.abs(dx) > Math.abs(dy)) beginDrag(e.currentTarget, e.pointerId, e.clientX);
+                    else pendingRef.current = null;
+                  }
                 } else if (e.pointerType === "mouse") {
-                  setHoverStage(Math.round(fracFromX(e.clientX) * LAST));
+                  hover(Math.round(fracFromX(e.clientX) * LAST));
                 }
               }}
-              onPointerLeave={() => setHoverStage(null)}
+              onPointerLeave={() => hover(null)}
               onPointerUp={(e) => {
-                dragRef.current = false;
-                setDragging(false);
-                t.set(Math.round(fracFromX(e.clientX) * LAST) / LAST);
+                if (dragRef.current) endDrag(e.clientX);
+                else if (pendingRef.current) {
+                  pendingRef.current = null;
+                  goStage(Math.round(fracFromX(e.clientX) * LAST));
+                }
+              }}
+              onPointerCancel={() => {
+                pendingRef.current = null;
+                if (dragRef.current) {
+                  dragRef.current = false;
+                  setDragging(false);
+                  goStage(Math.round(Math.min(1, Math.max(0, t.get())) * LAST));
+                }
               }}
               onKeyDown={(e) => {
-                if (e.key === "ArrowRight" || e.key === "ArrowUp") goStage(Math.min(LAST, stage + 1));
-                if (e.key === "ArrowLeft" || e.key === "ArrowDown") goStage(Math.max(0, stage - 1));
+                if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+                  e.preventDefault();
+                  goStage(targetStage.current + 1);
+                }
+                if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+                  e.preventDefault();
+                  goStage(targetStage.current - 1);
+                }
+                if (e.key === "Home") {
+                  e.preventDefault();
+                  goStage(0);
+                }
+                if (e.key === "End") {
+                  e.preventDefault();
+                  goStage(LAST);
+                }
               }}
-              className={`relative aspect-[10/7] w-full flex-1 touch-none select-none rounded-[10px] bg-night/[0.035] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vermilion ${
+              className={`relative mx-3 aspect-[10/7] flex-1 md:mx-0 md:w-full touch-pan-y select-none rounded-[10px] bg-night/[0.035] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vermilion ${
                 dragging ? "cursor-grabbing" : "cursor-grab"
               }`}
             >
               <svg viewBox="0 0 1000 500" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
                 <defs>
                   <clipPath id="lead-fill">
-                    <motion.rect x={0} y={0} height={500} style={{ width: fillW }} />
+                    <motion.rect x={0} y={0} width={1000} height={500} style={{ scaleX: fillS, originX: 0, originY: 0 }} />
                   </clipPath>
                 </defs>
                 {[1, 2, 3, 4].map((g) => (
@@ -361,21 +432,22 @@ export default function HowILeadScene() {
                   <>
                     <motion.span
                       aria-hidden="true"
-                      className="absolute left-1/2 top-1/2 -ml-6 -mt-6 h-12 w-12 rounded-full border-2 border-vermilion"
-                      animate={{ scale: [0.6, 1.5], opacity: [0.7, 0] }}
+                      className="absolute left-1/2 top-1/2 -ml-5 -mt-5 h-10 w-10 rounded-full border-2 border-vermilion"
+                      animate={{ scale: [0.6, 1.3], opacity: [0.7, 0] }}
                       transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }}
                     />
                     <motion.span
                       aria-hidden="true"
-                      className="landing-label absolute -top-10 left-1/2 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full bg-vermilion px-3 py-1 text-cream"
+                      style={{ x: hintX }}
+                      className="landing-label absolute -top-10 left-1/2 flex items-center gap-1 whitespace-nowrap rounded-full bg-vermilion px-3 py-1 text-cream"
                       animate={{ y: [0, -3, 0] }}
                       transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
                     >
-                      <span aria-hidden="true">←</span> Drag me <span aria-hidden="true">→</span>
+                      <span aria-hidden="true">←</span> Drag the pin <span aria-hidden="true">→</span>
                     </motion.span>
                   </>
                 )}
-                <span className="absolute inset-0 -m-3 rounded-full bg-vermilion/25" />
+                <span className="absolute inset-0 -m-2 rounded-full bg-vermilion/25" />
                 <span
                   className={`relative block h-6 w-6 rounded-full border-[3px] border-night bg-vermilion shadow-[2px_2px_0_#252222] transition-transform duration-150 ${
                     dragging ? "scale-110" : ""
@@ -383,29 +455,31 @@ export default function HowILeadScene() {
                 />
               </motion.div>
 
-              <p className="landing-label pointer-events-none absolute bottom-3 left-4 text-night/40">Cheap</p>
-              <p className="landing-label pointer-events-none absolute right-4 top-3 text-night/40">Costly</p>
+            </div>
+            <div className="mt-2 flex justify-between px-4 text-night/55 md:px-1" aria-hidden="true">
+              <p className="landing-label">Low cost</p>
+              <p className="landing-label">High cost</p>
             </div>
 
             {/* segmented stage control */}
-            <div role="group" aria-label="Project stages" className="relative mt-4 flex rounded-full border-2 border-night bg-cream p-1">
+            <div role="group" aria-label="Project stages" className="relative mt-4 grid grid-cols-3 gap-0.5 rounded-[20px] lg:flex lg:gap-0 lg:rounded-full border-2 border-night bg-cream p-1">
               {STAGES.map((s, i) => (
                 <button
                   key={s.name}
                   type="button"
                   onClick={() => goStage(i)}
-                  onPointerEnter={(e) => e.pointerType === "mouse" && setHoverStage(i)}
-                  onPointerLeave={() => setHoverStage(null)}
+                  onPointerEnter={(e) => e.pointerType === "mouse" && hover(i)}
+                  onPointerLeave={() => hover(null)}
                   aria-current={i === stage ? "step" : undefined}
-                  className={`landing-label relative z-10 flex-1 rounded-full px-1 py-2 text-center transition-colors duration-200 ${
-                    i === stage ? "text-cream" : "text-night/55 [@media(hover:hover)]:hover:text-night"
+                  className={`landing-label relative z-10 min-w-0 flex-1 rounded-full flex min-h-[44px] items-center justify-center px-1 py-2.5 text-[11px] tracking-[0.06em] sm:tracking-[0.1em] lg:min-h-0 lg:text-[12px] lg:tracking-[0.16em] text-center transition-colors duration-200 ${
+                    i === stage ? "bg-night text-cream lg:bg-transparent" : "text-night/55 [@media(hover:hover)]:hover:text-night"
                   }`}
                 >
                   {i === stage && (
                     <motion.span
                       layoutId="lead-pill"
                       transition={{ type: "spring", duration: 0.4, bounce: 0.2 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-night"
+                      className="absolute inset-0 -z-10 hidden rounded-full bg-night lg:block"
                     />
                   )}
                   {s.name}
@@ -418,18 +492,18 @@ export default function HowILeadScene() {
               animate={{ opacity: 1, y: 0 }}
               className={`landing-label mt-3 text-center ${engaged ? "text-night/45" : "text-vermilion"}`}
             >
-              {engaged ? "Slide the pin. Watch the cost climb." : "Your turn: slide the pin"}
+              {engaged ? "Drag the pin. Watch the cost climb." : "Drag the pin to change the stage"}
             </motion.p>
           </div>
 
           {/* RIGHT: the habit at this stage, and where it showed up */}
-          <div className="flex flex-col rounded-[16px] border-2 border-night bg-cream p-5 shadow-[6px_6px_0_#E4572E] md:p-6">
-            <AnimatePresence mode="wait" initial={false}>
+          <div className="flex min-w-0 max-w-full flex-col rounded-[16px] border-2 border-night bg-cream p-5 shadow-[6px_6px_0_#E4572E] md:p-6">
+            {/* no exit/wait choreography: a multi-stage jump must always land on the current stage */}
+            <div>
               <motion.div
                 key={stage}
-                initial={reduced ? false : { opacity: 0, y: 18 }}
+                initial={reduced ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10, transition: { duration: 0.12 } }}
                 transition={{ duration: 0.3, ease: EASE }}
                 className="flex flex-1 flex-col"
               >
@@ -458,8 +532,8 @@ export default function HowILeadScene() {
 
                 <button
                   type="button"
-                  onClick={() => goStage(stage === LAST ? 0 : stage + 1)}
-                  className="landing-label group mt-auto inline-flex items-center gap-2 self-start rounded-full border-2 border-night px-4 py-2 transition-[transform,background-color,color] duration-150 ease-out active:scale-[0.97] [@media(hover:hover)]:hover:bg-night [@media(hover:hover)]:hover:text-cream"
+                  onClick={() => goStage(targetStage.current >= LAST ? 0 : targetStage.current + 1)}
+                  className="landing-label group mt-auto inline-flex min-h-11 items-center gap-2 self-start rounded-full border-2 border-night px-4 py-2 transition-[transform,background-color,color] duration-150 ease-out active:scale-[0.97] [@media(hover:hover)]:hover:bg-night [@media(hover:hover)]:hover:text-cream"
                 >
                   {stage === LAST ? "Back to the brief" : `Next stage: ${STAGES[stage + 1].name}`}
                   <span aria-hidden="true" className="inline-block transition-transform duration-200 [@media(hover:hover)]:group-hover:translate-x-[3px]">
@@ -467,7 +541,7 @@ export default function HowILeadScene() {
                   </span>
                 </button>
               </motion.div>
-            </AnimatePresence>
+            </div>
           </div>
         </div>
       </div>

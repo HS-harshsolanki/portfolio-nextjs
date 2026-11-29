@@ -1,7 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { useReducedMotion } from "@/components/landing/useReducedMotionSafe";
+import { EASE_OUT_EXPO } from "@/lib/motion";
 import ThemeSection from "./ThemeSection";
 
 // Short on scroll, long on personality. A tangled line runs through the
@@ -13,36 +15,36 @@ type Idle = { x?: number[]; y?: number[] };
 const CARDS: { title: string; mess: string; fix: string; paths: string[]; idle: Idle[] }[] = [
   {
     title: "Design leadership",
-    mess: "“Everyone has a roadmap. Nobody has a design opinion.”",
-    fix: "Teams that argue well, ship together, and sit at the table where the roadmap gets written.",
+    mess: "“Roadmaps are plentiful. A shared design point of view is rare.”",
+    fix: "Teams that debate well, ship together and help shape the roadmap.",
     paths: ["M12 14a4 4 0 100-8 4 4 0 000 8z", "M4 28c1-6 5-8 8-8s7 2 8 8", "M26 12a3 3 0 100-6 3 3 0 000 6z", "M24 20c3 0 6 2 7 7"],
     idle: [{ y: [0, -2.5, 0] }, {}, { y: [0, -3, 0] }, {}],
   },
   {
     title: "Design systems",
-    mess: "“Three teams, three buttons.”",
-    fix: "Tokens, rules and a contribution model, so the system stays tidy long after launch day.",
+    mess: "“Three teams, three versions of the same button.”",
+    fix: "Tokens, rules and a contribution model that keep the system coherent long after launch.",
     paths: ["M4 4h11v11H4z", "M19 4h11v11H19z", "M4 19h11v11H4z", "M22 22l8 4-8 4z"],
     idle: [{ x: [0, 1.6, 0] }, { y: [0, -1.6, 0] }, { y: [0, 1.6, 0] }, { x: [0, 2.4, 0] }],
   },
   {
     title: "Enterprise platforms",
     mess: "“Cards, payments, invoices, fleets. All of it, at once.”",
-    fix: "Dull on paper, daily life for half a million customers. I make the daily life calm.",
+    fix: "Routine on paper, essential to half a million customers every day. I make that experience calm.",
     paths: ["M17 4l13 7-13 7L4 11z", "M4 17l13 7 13-7", "M4 23l13 7 13-7"],
     idle: [{ y: [0, -2.4, 0] }, {}, { y: [0, 2.4, 0] }],
   },
   {
     title: "Interaction models",
     mess: "“Search works differently on every page.”",
-    fix: "One grammar for search, filter and select, agreed before the first screen gets drawn.",
+    fix: "One grammar for search, filter and select, agreed before the first screen is designed.",
     paths: ["M6 12h20", "M21 7l5 5-5 5", "M26 24H6", "M11 19l-5 5 5 5"],
     idle: [{ x: [0, 3, 0] }, { x: [0, 3, 0] }, { x: [0, -3, 0] }, { x: [0, -3, 0] }],
   },
   {
     title: "Research in context",
-    mess: "“The real workflow lives in a cheat sheet.”",
-    fix: "I watch people work: the handwritten notes, the copy-pasting, the browser history used as navigation.",
+    mess: "“The real workflow lives in someone’s notes.”",
+    fix: "I observe people at work and map the notes, workarounds and shortcuts they rely on.",
     paths: ["M14 24a10 10 0 100-20 10 10 0 000 20z", "M21 21l9 9"],
     idle: [
       { x: [0, -2, 0, 2, 0], y: [0, 2, 0, -2, 0] },
@@ -51,8 +53,8 @@ const CARDS: { title: string; mess: string; fix: string; paths: string[]; idle: 
   },
   {
     title: "Regulated workflows",
-    mess: "“Close enough” isn't a thing here.",
-    fix: "Compliance journeys where getting it right isn't optional, and the screen makes the right thing the easy thing.",
+    mess: "“Every field has to be right.”",
+    fix: "Compliance journeys where accuracy is not optional, designed so the right action is the easy one.",
     paths: ["M17 3l12 4v9c0 8-5 12-12 15C10 28 5 24 5 16V7z", "M11 17l5 5 8-9"],
     idle: [{}, { y: [0, -1.8, 0] }],
   },
@@ -64,12 +66,16 @@ const CALM =
   "M0 60 C 60 60, 120 60, 180 60 S 300 60, 360 60 S 480 60, 540 60 S 660 60, 720 60 S 840 60, 900 60 S 960 60, 1000 60";
 
 function Icon({ paths, idle, still }: { paths: string[]; idle: Idle[]; still: boolean }) {
+  const ref = useRef<SVGSVGElement>(null);
+  // idle bounce only runs while the icon is on screen
+  const visible = useInView(ref, { amount: 0.1 });
+  const run = visible && !still;
   return (
-    <svg viewBox="0 0 34 34" fill="none" aria-hidden="true" className="h-[88px] w-[88px] overflow-visible">
+    <svg ref={ref} viewBox="0 0 34 34" fill="none" aria-hidden="true" className="h-[88px] w-[88px] overflow-visible">
       {paths.map((d, i) => (
         <motion.g
           key={i}
-          animate={!still && (idle[i]?.x || idle[i]?.y) ? { x: idle[i].x ?? 0, y: idle[i].y ?? 0 } : undefined}
+          animate={run && (idle[i]?.x || idle[i]?.y) ? { x: idle[i].x ?? 0, y: idle[i].y ?? 0 } : undefined}
           transition={{ duration: 2.6 + i * 0.3, repeat: Infinity, ease: "easeInOut", delay: 0.3 + i * 0.2 }}
         >
           <motion.path
@@ -81,7 +87,7 @@ function Icon({ paths, idle, still }: { paths: string[]; idle: Idle[]; still: bo
             initial={still ? false : { pathLength: 0 }}
             whileInView={{ pathLength: 1 }}
             viewport={{ once: true, amount: 0.6 }}
-            transition={{ duration: 0.9, delay: i * 0.12, ease: [0.23, 1, 0.32, 1] }}
+            transition={{ duration: 0.9, delay: i * 0.12, ease: EASE_OUT_EXPO }}
           />
         </motion.g>
       ))}
@@ -92,22 +98,36 @@ function Icon({ paths, idle, still }: { paths: string[]; idle: Idle[]; still: bo
 
 function FlipCard({ c, i, still }: { c: (typeof CARDS)[number]; i: number; still: boolean }) {
   const [flipped, setFlipped] = useState(false);
+  const ptr = useRef<string>("");
+  const canHover = (e: { pointerType: string }) =>
+    e.pointerType === "mouse" && typeof window !== "undefined" && window.matchMedia("(hover:hover)").matches;
   return (
     <motion.li
       initial={still ? false : { opacity: 0, y: 36 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1], delay: (i % 3) * 0.08 }}
+      transition={{ duration: 0.6, ease: EASE_OUT_EXPO, delay: (i % 3) * 0.08 }}
       className="[perspective:1200px]"
     >
       <button
         type="button"
         aria-pressed={flipped}
         aria-label={`${c.title}. ${flipped ? c.fix : c.mess}`}
-        onClick={() => setFlipped((f) => !f)}
-        onPointerEnter={(e) => e.pointerType === "mouse" && setFlipped(true)}
-        onPointerLeave={(e) => e.pointerType === "mouse" && setFlipped(false)}
-        onFocus={() => setFlipped(true)}
+        onPointerDown={(e) => {
+          ptr.current = e.pointerType;
+        }}
+        onClick={() => {
+          // mouse already flips on hover; touch and keyboard toggle
+          if (ptr.current === "mouse" && canHover({ pointerType: "mouse" })) {
+            ptr.current = "";
+            return;
+          }
+          ptr.current = "";
+          setFlipped((f) => !f);
+        }}
+        onPointerEnter={(e) => canHover(e) && setFlipped(true)}
+        onPointerLeave={(e) => canHover(e) && setFlipped(false)}
+        onFocus={(e) => e.currentTarget.matches(":focus-visible") && setFlipped(true)}
         onBlur={() => setFlipped(false)}
         className="block h-[300px] w-full text-left md:h-[340px]"
       >
@@ -152,7 +172,9 @@ export default function ThingsIDo() {
   const headRef = useRef<HTMLDivElement>(null);
   const prefers = !!useReducedMotion();
   const { scrollYProgress } = useScroll({ target: headRef, offset: ["start 0.85", "end 0.4"] });
-  const d = useTransform(scrollYProgress, [0, 1], [TANGLE, CALM]);
+  // two static paths cross-faded by scroll (opacity only, no per-frame path strings)
+  const tangleOp = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
+  const calmOp = useTransform(scrollYProgress, [0.15, 1], [0, 1]);
   const caption = useTransform(scrollYProgress, [0.7, 0.95], [0, 1]);
 
   return (
@@ -168,19 +190,22 @@ export default function ThingsIDo() {
                 viewBox="0 0 1000 120"
                 preserveAspectRatio="none"
                 aria-hidden="true"
-                className="pointer-events-none absolute -left-[4%] top-[92%] -z-10 h-[1.3em] w-[108%] -translate-y-1/2 text-vermilion"
+                className="pointer-events-none absolute -left-[4%] top-[96%] -z-10 h-[1.3em] w-[108%] -translate-y-1/2 text-vermilion"
                 fill="none"
               >
                 {prefers ? (
                   <path d={CALM} stroke="currentColor" strokeWidth={5} strokeLinecap="round" />
                 ) : (
-                  <motion.path d={d} stroke="currentColor" strokeWidth={5} strokeLinecap="round" />
+                  <>
+                    <motion.path d={TANGLE} stroke="currentColor" strokeWidth={5} strokeLinecap="round" style={{ opacity: tangleOp }} />
+                    <motion.path d={CALM} stroke="currentColor" strokeWidth={5} strokeLinecap="round" style={{ opacity: calmOp }} />
+                  </>
                 )}
               </svg>
             </span>
           </h2>
-          <motion.p style={prefers ? undefined : { opacity: caption }} className="mt-4 font-serif text-xl italic text-night/60">
-            (it usually is)
+          <motion.p style={{ opacity: prefers ? 1 : caption }} className="mt-8 font-serif text-xl italic text-night/70">
+            Six areas where I can help most.
           </motion.p>
         </div>
 

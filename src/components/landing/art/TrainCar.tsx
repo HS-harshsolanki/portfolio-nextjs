@@ -4,11 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import {
   motion,
   useMotionValue,
-  useReducedMotion,
+  useInView,
+  useMotionValueEvent,
   useSpring,
   useTransform,
   type MotionValue,
 } from "framer-motion";
+import { useReducedMotion } from "@/components/landing/useReducedMotionSafe";
 
 // Hand-inked freight cars drawn for this site (own artwork). Each car is a
 // different type: locomotive, container, hopper with a gravel pile, tanker,
@@ -246,7 +248,7 @@ function Crate({ label }: { label: string }) {
 // "Thread": the creature in the last crate. It rises out as the train arrives
 // (scroll-linked), its eye follows the cursor (spring), it sways on its own,
 // and it roars when hovered or clicked. Decorative, so no keyboard handling.
-function Creature({ reveal }: { reveal: MotionValue<number> }) {
+function Creature({ reveal, play }: { reveal: MotionValue<number>; play: boolean }) {
   const reduced = useReducedMotion();
   const y = useTransform(reveal, [0, 1], [130, 0]);
   const mx = useMotionValue(0);
@@ -257,24 +259,54 @@ function Creature({ reveal }: { reveal: MotionValue<number> }) {
   const [roar, setRoar] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>();
 
+  // The eye only tracks the cursor once the creature has risen (reveal > 0.3). Pointer moves
+  // are coalesced to one rAF, and the head rect is cached and only re-read after a scroll or
+  // resize, never per pointer event.
+  const [awake, setAwake] = useState(() => reveal.get() > 0.3);
+  useMotionValueEvent(reveal, "change", (v) => {
+    const on = v > 0.3;
+    setAwake((cur) => (cur === on ? cur : on));
+  });
   useEffect(() => {
-    if (reduced) return;
-    const onMove = (e: PointerEvent) => {
-      const r = headRef.current?.getBoundingClientRect();
-      if (!r) return;
-      const dx = e.clientX - (r.left + r.width / 2);
-      const dy = e.clientY - (r.top + r.height / 2);
+    if (reduced || !awake || !play) return;
+    let rect: DOMRect | null = null;
+    let dirty = true;
+    let raf = 0;
+    let px0 = 0;
+    let py0 = 0;
+    const markDirty = () => {
+      dirty = true;
+    };
+    const tick = () => {
+      raf = 0;
+      if (dirty) {
+        rect = headRef.current?.getBoundingClientRect() ?? null;
+        dirty = false;
+      }
+      if (!rect) return;
+      const dx = px0 - (rect.left + rect.width / 2);
+      const dy = py0 - (rect.top + rect.height / 2);
       const d = Math.hypot(dx, dy) || 1;
       const k = Math.min(1, d / 220);
       mx.set((dx / d) * k * 4.5);
       my.set((dy / d) * k * 4.5);
     };
-    window.addEventListener("pointermove", onMove);
+    const onMove = (e: PointerEvent) => {
+      px0 = e.clientX;
+      py0 = e.clientY;
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("scroll", markDirty, { passive: true });
+    window.addEventListener("resize", markDirty);
     return () => {
       window.removeEventListener("pointermove", onMove);
-      clearTimeout(timer.current);
+      window.removeEventListener("scroll", markDirty);
+      window.removeEventListener("resize", markDirty);
+      cancelAnimationFrame(raf);
     };
-  }, [reduced, mx, my]);
+  }, [reduced, awake, play, mx, my]);
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   const doRoar = () => {
     setRoar(true);
@@ -285,7 +317,7 @@ function Creature({ reveal }: { reveal: MotionValue<number> }) {
   return (
     <motion.g style={{ y }}>
       <motion.g
-        animate={reduced ? undefined : { rotate: [-3, 3, -3] }}
+        animate={reduced ? undefined : play ? { rotate: [-3, 3, -3] } : { rotate: 0 }}
         transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
         style={{ transformOrigin: "296px 120px", transformBox: "view-box" }}
       >
@@ -330,7 +362,7 @@ function Creature({ reveal }: { reveal: MotionValue<number> }) {
 // Smoke from the locomotive's roof stacks: hand-inked puffs that grow, drift
 // back and fade, on a loop. Positions are animated as attributes (no filter, no
 // transform-origin tricks). Reduced motion shows two still puffs instead.
-function Smoke({ x }: { x: number }) {
+function Smoke({ x, play }: { x: number; play: boolean }) {
   const reduced = useReducedMotion();
   if (reduced) {
     return (
@@ -346,12 +378,16 @@ function Smoke({ x }: { x: number }) {
         <motion.circle
           key={i}
           initial={{ cx: x, cy: 98, r: 3, opacity: 0 }}
-          animate={{
-            cx: [x, x + 12, x + 34, x + 62],
-            cy: [98, 66, 30, -6],
-            r: [3, 10, 18, 26],
-            opacity: [0, 0.95, 0.7, 0],
-          }}
+          animate={
+            play
+              ? {
+                  cx: [x, x + 12, x + 34, x + 62],
+                  cy: [98, 66, 30, -6],
+                  r: [3, 10, 18, 26],
+                  opacity: [0, 0.95, 0.7, 0],
+                }
+              : { cx: x, cy: 98, r: 3, opacity: 0 }
+          }
           transition={{ duration: 3.6, repeat: Infinity, ease: "easeOut", delay: i * 0.72 }}
         />
       ))}
@@ -375,10 +411,16 @@ export default function TrainCar({
   const hatch = `hatch-${index}`;
   const rough = `rough-${index}`;
   const trucks = kind === "loco" ? [110, 340] : [96, 384];
+  // Cars far outside the viewport drop the displacement filter and pause their loops.
+  const svgRef = useRef<SVGSVGElement>(null);
+  const near = useInView(svgRef, { margin: "200px" });
+  const seen = useRef(false); // keep the filter until the first observation so the first paint is inked
+  if (near) seen.current = true;
   return (
     <svg
+      ref={svgRef}
       viewBox="0 0 480 260"
-      className="h-auto w-[min(84vw,560px)] shrink-0 overflow-visible"
+      className="h-auto w-[var(--car-w,min(84vw,560px))] shrink-0 overflow-visible"
       role="img"
       aria-label={label}
     >
@@ -398,9 +440,9 @@ export default function TrainCar({
         <rect key={i} x={i * 20} y={243} width={12} height={5} fill={INK} opacity={0.75} />
       ))}
 
-      {kind === "crate" && reveal && <Creature reveal={reveal} />}
+      {kind === "crate" && reveal && <Creature reveal={reveal} play={near} />}
 
-      <g filter={`url(#${rough})`}>
+      <g filter={near || !seen.current ? `url(#${rough})` : undefined}>
         <path d="M24 198 H456 v6 H24 z" fill={PAPER} {...stroke} />
         <path d="M456 192 H500" stroke={INK} strokeWidth={3} />
         <circle cx={500} cy={192} r={3} fill={INK} />
@@ -415,8 +457,8 @@ export default function TrainCar({
       </g>
       {kind === "loco" && (
         <>
-          <Smoke x={128} />
-          <Smoke x={228} />
+          <Smoke x={128} play={near} />
+          <Smoke x={228} play={near} />
         </>
       )}
       <Trucks xs={trucks} spin={spin} />

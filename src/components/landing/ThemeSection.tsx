@@ -1,6 +1,7 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
+import { MotionConfig } from "framer-motion";
+import { useReducedMotion } from "@/components/landing/useReducedMotionSafe";
 import type { ReactNode } from "react";
 
 // A landing section. In the normal (scrubbed) mode its background is transparent
@@ -28,10 +29,11 @@ export default function ThemeSection({
     <section
       id={id}
       data-anchor={anchor}
+      data-theme={theme}
       aria-label={label}
       className={`relative z-10 ${solid} ${text} ${className}`}
     >
-      {children}
+      <MotionConfig reducedMotion={reduced ? "always" : "never"}>{children}</MotionConfig>
     </section>
   );
 }

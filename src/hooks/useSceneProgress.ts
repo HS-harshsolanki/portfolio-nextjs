@@ -1,9 +1,9 @@
 "use client";
 
 import { type RefObject } from "react";
+import { useReducedMotion } from "@/components/landing/useReducedMotionSafe";
 import {
   useMotionValue,
-  useReducedMotion,
   useScroll,
   type MotionValue,
 } from "framer-motion";

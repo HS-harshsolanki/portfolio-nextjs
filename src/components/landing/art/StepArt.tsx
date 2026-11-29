@@ -1,7 +1,8 @@
 "use client";
 
 import { useId, type CSSProperties, type ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "@/components/landing/useReducedMotionSafe";
 
 // Four hand-inked napkin diagrams for the "how I lead" steps. Own artwork,
 // drawn in the same vocabulary as TrainCar: ink strokes on cream, a thin hatch
@@ -295,7 +296,7 @@ function DesignSystem({ reduced, hatch }: { reduced: boolean; hatch: string }) {
           cy={146}
           r={7}
           fill={INK}
-          animate={reduced ? undefined : { cx: [414, 394, 414] }}
+          animate={reduced ? undefined : { x: [0, -20, 0] }}
           transition={{ duration: 1.6, repeat: Infinity, repeatDelay: 3.4, delay: 2.4, ease: "easeInOut" }}
         />
       </Plate>

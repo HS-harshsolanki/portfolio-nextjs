@@ -31,7 +31,7 @@ export default function Contact() {
             </h2>
             <p className="text-sm text-ink-inverse-2 font-light max-w-[400px] leading-relaxed">
               Based in Pune. Open to Design Director, Principal Designer, and
-              Lead roles in London &amp; EU.
+              Lead roles in Pune.
             </p>
           </motion.div>
 

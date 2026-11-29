@@ -18,7 +18,7 @@
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
     scroll-padding-top: var(--nav-h);
   }
 
@@ -140,6 +140,29 @@
   }
 }
 
+
+/* Landing and About routes: cream under the overscroll bounce, no rubber-band flash. */
+html:has(.landing),
+html:has(.landing) body {
+  background-color: #f7f7ef;
+  overscroll-behavior-y: none;
+}
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+.landing a,
+.landing button,
+.landing [role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Reduced motion: correct on first paint, before JS reads the media query. */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-backdrop { display: none; }
+  .landing section[data-theme="dark"] { background-color: #252222; }
+  .landing section[data-theme="light"] { background-color: #f7f7ef; }
+}
 
 /* ─── Landing page (scoped) ─────────────────────────────────────────────────── */
 .landing {

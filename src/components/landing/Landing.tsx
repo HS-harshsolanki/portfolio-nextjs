@@ -9,7 +9,6 @@ import ThingsIDo from "./ThingsIDo";
 import HowILeadScene from "./HowILeadScene";
 import ProofRows from "./ProofRows";
 import WorkWall from "./WorkWall";
-import AboutRoute from "./AboutRoute";
 import Closing from "./Closing";
 
 // Logos are used only when the file exists in /public/logos (bp and NICE are
@@ -35,7 +34,6 @@ export default function Landing() {
         <HowILeadScene />
         <ProofRows />
         <WorkWall />
-        <AboutRoute />
         <Closing />
       </main>
     </div>

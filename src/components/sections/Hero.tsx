@@ -4,7 +4,7 @@ import HeroMotif from "@/components/ui/HeroMotif";
 const STATS = [
   { value: "13+",   label: "Years in product design" },
   { value: "500K+", label: "Customers served" },
-  { value: "$7M+",  label: "Revenue impact" },
+  { value: "$7M+",  label: "Est. cost impact (bp)" },
   { value: "12M+",  label: "Transactions per month" },
 ];
 
