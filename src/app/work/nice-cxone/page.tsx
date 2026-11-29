@@ -2,6 +2,8 @@ import Link from "next/link";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { SHOW_DRAFT_CASES } from "@/lib/drafts";
 import { getCaseStudyNav } from "@/lib/case-study-nav";
 import { Cap, SectionDivider, MetaItem, PrincipleRow, OutcomeRow as BaseOutcomeRow, ScrollTable } from "@/components/case-study/primitives";
 
@@ -9,11 +11,17 @@ const OutcomeRow = (props: React.ComponentProps<typeof BaseOutcomeRow>) => (
   <BaseOutcomeRow {...props} compact />
 );
 
-export const metadata: Metadata = {
+// Drafts are hidden in production, so their metadata must not leak onto the 404 either.
+const DRAFT_METADATA: Metadata = {
+  robots: { index: false, follow: false },
   title: "NICE CXone — Harsh Solanki",
   description:
     "Redesigning the operational UX of an enterprise CCaaS platform — unifying fragmented workflows across agent desktop, WFM, and QA modules, and building an interaction system that holds under the pressure of live customer operations at scale.",
 };
+
+export function generateMetadata(): Metadata {
+  return SHOW_DRAFT_CASES ? DRAFT_METADATA : {};
+}
 
 // ─── Primitives ────────────────────────────────────────────────────────────
 
@@ -239,6 +247,8 @@ function BeforeAfterWorkflow() {
 // ─── Page ──────────────────────────────────────────────────────────────────
 
 export default function NiceCXoneCaseStudy() {
+  // Draft: hidden in production (see src/lib/drafts.ts).
+  if (!SHOW_DRAFT_CASES) notFound();
   const { prev, next } = getCaseStudyNav("/work/nice-cxone");
   return (
     <div className="min-h-screen bg-surface-primary">

@@ -1,0 +1,24 @@
+/* 10 Reflection. Local rules only; tokens come from .root in ../fm.module.css */
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 5vw, 56px); align-items: start; }
+@media (min-width: 900px) { .grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); } }
+.quote { margin: 0; }
+.qText { margin: 0; font: 500 26px / 1.15 var(--serif); letter-spacing: -0.025em; }
+@media (min-width: 760px) { .qText { font-size: clamp(30px, 3.4vw, 44px); } }
+.qText em { font-style: italic; }
+.qCite { display: flex; align-items: center; gap: 12px; margin-top: 24px; font: 700 12px / 1.3 var(--label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--on-dk-60); }
+.qCite cite { font-style: normal; }
+.qDot { width: 8px; height: 8px; border-radius: 50%; background: var(--verm); flex: none; }
+
+.next { position: relative; margin: 0; padding: 26px 22px 22px; background: var(--cream); border: 2px solid var(--cream); border-radius: 16px; box-shadow: 6px 6px 0 var(--verm); transform: rotate(-0.8deg); }
+.next, .next :where(h3, p) { color: var(--ink); }
+.nextTag { position: absolute; top: -14px; left: 18px; }
+.nextTag span { background: var(--cream); color: #b93a18; border-color: #b93a18; }
+.nextH { margin: 0 0 8px; font: 700 12px / 1.3 var(--label); letter-spacing: 0.16em; text-transform: uppercase; }
+.nextP { margin: 0; font: 500 clamp(19px, 2vw, 23px) / 1.35 var(--serif); }
+
+.limits { margin: clamp(28px, 4vw, 44px) 0 0; padding: 14px 0 0; border-top: 1px solid var(--hair); max-width: 62ch; font: 400 17px / 1.5 var(--serif); }
+.skills { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 14px; }
+.skills li { display: inline-flex; }
+.offer { margin: 28px 0 0; font: 400 19px / 1.45 var(--serif); }
+.offer a { color: inherit; }
+.foot { margin: 20px 0 0; font: italic 400 15px / 1.4 var(--serif); color: var(--on-dk-60); }

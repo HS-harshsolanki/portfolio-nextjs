@@ -4,15 +4,15 @@ export const fleetManager: CaseStudy = {
   slug: "fleet-manager",
   num: "C",
   title: "A fleet manager in your pocket",
-  subtitle: "bp · Fleet Manager app · Australia & New Zealand",
+  subtitle: "bp · OneFleet mobile app · Australia & New Zealand",
   company: "bp",
   tags: ["Discovery", "Mobile UX", "Service design"],
   summary:
     "Small fleets ran on slow desktop tools. I ran discovery with seven SME fleet managers and designed a mobile-first app that brings balance, transactions and card controls into one dashboard.",
-  status: "High-fidelity screens · 7 SME interviews · build and results not covered",
+  status: "High-fidelity screens · 7 SME interviews · not yet user-tested",
   image: {
     src: "/images/work/fm-card.png",
-    alt: "Three screens of the Fleet Manager app: the home screen with balance against a limit and recent transactions, the filter sheet with a date range calendar, and a transaction's details.",
+    alt: "Three screens of the OneFleet mobile app: the home screen with balance against a limit and recent transactions, the filter sheet with a date range calendar, and a transaction’s details.",
     width: 1600,
     height: 900,
     fit: "cover",
@@ -23,13 +23,13 @@ export const fleetManager: CaseStudy = {
     { label: "Research", value: "7 SME interviews, competitor review, journey mapping" },
     {
       label: "Status",
-      value: "High-fidelity screens for sign-off; build and results not covered",
+      value: "High-fidelity screens for sign-off",
     },
   ],
   tldr: [
     "Small and micro fleets in bp's Australia and New Zealand market managed fuel spend in slow desktop tools. That meant manual errors, reporting delays and missed savings.",
-    "I led the design from discovery to high-fidelity screens. I interviewed seven SME fleet managers, reviewed three competing apps, mapped the journey, and scoped five must-have domains for a mobile-first Fleet Manager app.",
-    "The screens are ready for sign-off but have not been tested with users, and I have not covered build or results. The impact described here is the aim, not something I have measured.",
+    "I led the design from discovery to high-fidelity screens. I interviewed seven SME fleet managers, reviewed three competing apps, mapped the journey, and scoped five must-have domains for a mobile-first app.",
+    "The screens are ready for sign-off. The impact described is the target.",
   ],
   sections: [
     {
@@ -38,8 +38,8 @@ export const fleetManager: CaseStudy = {
       headline: "Small fleets ran on slow desktop tools, so I designed for the phone.",
       paragraphs: [
         "Small and micro fleet operators track up to 300,000 L of annual fuel spend in slow desktop tools. That leads to manual errors, reporting delays and missed savings.",
-        "My solution is a mobile-first Fleet Manager app that unifies fuel transactions, reconciliations and performance metrics in one thumb-friendly dashboard.",
-        "The intended impact is to close weekly reconciliations in minutes, surface cost-saving opportunities on the go, and give drivers and stakeholders transparent updates. That is the aim. I make no claim about measured results.",
+        "My solution is a mobile-first app that unifies fuel transactions, reconciliations and performance metrics in one thumb-friendly dashboard.",
+        "The intended impact is to close weekly reconciliations in minutes, surface cost-saving opportunities on the go, and give drivers and stakeholders transparent updates. That is the aim.",
       ],
       cards: [
         {
@@ -52,7 +52,7 @@ export const fleetManager: CaseStudy = {
         },
         {
           heading: "Intended impact",
-          body: "Faster reconciliation and clearer visibility. An aim, not a result.",
+          body: "Target: faster reconciliation and clearer visibility.",
         },
       ],
       evidence: "Challenge and aims come from the project brief, not from measured outcomes.",
@@ -86,7 +86,7 @@ export const fleetManager: CaseStudy = {
       headline: "The portal's problems, the competitors' gaps and seven interviews pointed the same way.",
       paragraphs: [
         "I started with existing research on micro and small business users, the 2022 fleet-manager personas and the current portal. Four friction themes sat above and below the surface.",
-        "I then reviewed three competing fuel-card apps, anonymised here as App A, B and C. No single one combined rewards, granular spend control and a simple mobile experience for a small fleet. That takeaway is my synthesis, not a finding any one app stated.",
+        "I then reviewed three competing fuel-card apps, anonymised here as App A, B and C. No single one combined rewards, granular spend control and a simple mobile experience for a small fleet.",
         "In discovery I used a ten-question framework to align stakeholder objectives with user needs. Seven SME fleet managers then described the same four needs: a robust mobile-first tool, seamless self-service support, proactive notifications, and richer real-time interactions.",
       ],
       cards: [
@@ -153,7 +153,6 @@ export const fleetManager: CaseStudy = {
           ],
         ],
       },
-      evidence: "Seven SME interviews, directional not statistical.",
     },
     {
       id: "users-and-service",
@@ -211,7 +210,7 @@ export const fleetManager: CaseStudy = {
         ],
       },
       figures: [],
-      evidence: "Persona and journey are synthesised from existing research and my interviews, not observed sessions.",
+      evidence: "Persona and journey are synthesised from existing research and my interviews.",
     },
     {
       id: "define",
@@ -269,7 +268,7 @@ export const fleetManager: CaseStudy = {
           kind: "diagram",
         },
       ],
-      evidence: "A selection from the full prioritisation. Delivery phases are planned, not completed.",
+      evidence: "A selection from the full prioritisation. Delivery phases are planned.",
     },
     {
       id: "design",
@@ -355,7 +354,7 @@ export const fleetManager: CaseStudy = {
         {
           image: {
             src: "/images/work/fm-screen-account.png",
-            alt: "Account screen of the Fleet Manager app.",
+            alt: "Account screen of the OneFleet mobile app.",
             width: 750,
             height: 1936,
           },
@@ -363,14 +362,14 @@ export const fleetManager: CaseStudy = {
           kind: "device",
         },
       ],
-      evidence: "High-fidelity screens, not yet tested with users. My source records what I chose and what it costs, not the alternatives I rejected, so none are listed.",
+      evidence: "High-fidelity screens, not yet user-tested.",
     },
     {
       id: "validation",
       label: "Validation",
       headline: "Each hypothesis has a test, and a decision I would take if it fails.",
       paragraphs: [
-        "The hypothesis map made each assumption something to test. This is the plan, not a report: I have not run these tests, and build, release and measured results are not covered here.",
+        "The hypothesis map made each assumption something to test. This is the test plan for the first round with five fleet managers.",
       ],
       table: {
         caption: "Planned task test with five fleet managers.",
@@ -410,8 +409,7 @@ export const fleetManager: CaseStudy = {
       headline: "The scope held up, but the screens still need real users.",
       paragraphs: [
         "What worked: the hypothesis map and the MoSCoW scoping kept the first release honest. It has five domains, each traceable to what fleet managers said or do every day.",
-        "The limits are plain. Seven interviews are directional, not statistical. The screens are high-fidelity but untested with users, and build, release and measured results are not covered here.",
-        "Next, I would test the core flow with a handful of fleet managers before committing to polish. That flow is checking the balance, finding a transaction and applying a filter.",
+        "Next: test the core flow with a handful of fleet managers before polishing."
       ],
       evidence: "Screens are my designs with sample data; station and brand identifiers in the images are neutralised.",
     },

@@ -1,0 +1,4 @@
+/* Overrides for RequirementsDial: 13px controls, and a flat plate inside the disclosure panel. */
+.flat.flat { border: 0; border-radius: 0; box-shadow: none; padding: 8px 0 0; background: transparent; }
+.pills .pb, .capRow .pb { font: 700 13px / 1.1 var(--label); }
+@media (max-width: 640px) { .flat.flat { padding: 4px 0 0; box-shadow: none; } }

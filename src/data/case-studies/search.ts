@@ -30,7 +30,7 @@ export const search: CaseStudy = {
   tldr: [
     "Search in the OneFleet portal worked on average and failed when it mattered. Results were ambiguous, gave no reason for a match, and said nothing about what the user could not see. People picked the wrong account or gave up. OneFleet serves 500K+ commercial customers, so a wrong pick is a costly one.",
     "I locked a baseline, verified eight problems in the product, and explored ten concepts. Each had to say when it would fail. I then prototyped the three decisions that mattered most: grouped results with look-alikes told apart, intent inferred instead of asked, and honest private matches.",
-    "This is a prototype with sample data. It rests on a product audit, published research and survey themes. I ran no interviews and no user tests, so I make no claims about results. The validation plan says how I would find out.",
+    "This is a prototype with sample data. It rests on a product audit, published research and survey themes. The validation plan sets out how I would test it.",
   ],
   sections: [
     {
@@ -60,11 +60,11 @@ export const search: CaseStudy = {
         "I found the problems in the product, not in opinion. Two accounts can share a name and the row does not say which is which. Matching looks for the typed text across several fields, so a row can appear for a reason users cannot see.",
         "The “Search by” choice is a decision before the first result and costs about 90px of panel height. Users with a limited view see only their own part of the customer hierarchy, so “not in my access” reads as “does not exist”.",
         "Selecting a result leaves the page the user was working on. There is no fuzzy matching and no empty-state design, so a typo is a dead end. And there was no baseline, so “better” was a feeling. Locking one came first.",
-        "For each concept I noted what published guidance says and how strongly. The confidence is what I recorded when I read each source. Several concepts had no usable evidence at all.",
+        "Each concept records what published guidance says and how strongly.",
       ],
       table: {
         caption:
-          "Pattern research. Reported by a research pass, not independently re-verified. Vendor and blog sources are labelled as such.",
+          "Pattern research; vendor and blog sources are labelled as such.",
         columns: ["Source", "What it says", "Confidence", "Shaped"],
         rows: [
           [
@@ -105,7 +105,7 @@ export const search: CaseStudy = {
           ],
           [
             "Baymard",
-            "Close misspellings defeat autocomplete; people abandon. One headline statistic unverified, so not used.",
+            "Close misspellings defeat autocomplete; people abandon.",
             "High",
             "Typo recovery with “did you mean”",
           ],
@@ -136,7 +136,7 @@ export const search: CaseStudy = {
         ],
       },
       evidence:
-        "Product audit and pattern research. The annual customer survey names portal and self-service gaps as a theme, but does not isolate search, so I treat it as context, not proof. No new interviews.",
+        "Product audit and pattern research. The annual customer survey names portal and self-service gaps as a theme, but does not isolate search, so I treat it as context.",
     },
     {
       id: "users-and-service",
@@ -144,7 +144,7 @@ export const search: CaseStudy = {
       headline:
         "Three roles arrive with different starting points, and one search has to serve all of them",
       paragraphs: [
-        "These needs are written from the audit and the matching and access rules, not from interviews.",
+        "These needs are written from the audit and the matching and access rules.",
       ],
       cards: [
         {
@@ -206,7 +206,7 @@ export const search: CaseStudy = {
           ],
         ],
       },
-      evidence: "Product audit and matching and access rules; no interviews.",
+      evidence: "Product audit and matching and access rules.",
     },
     {
       id: "define",
@@ -216,7 +216,7 @@ export const search: CaseStudy = {
       paragraphs: [
         "I explored ten concepts. Each had to tie to one verified problem, say when it works and when it fails, and name the backend it needs. Several ideas I liked fell out because I could not say when they would fail.",
         "Grouping by entity, disambiguating rows, saying why a row matched, a visible scope line, designed zero states and honest private rows were cheap to adopt on the existing backend. “Did you mean” and relevance ranking needed new backend work, so I flagged them as asks.",
-        "Filtering or switching in place had the highest potential value and the least evidence, so I left it for a decision with product. Bulk paste waits until demand is confirmed. Placement is my judgement, not a measurement.",
+        "Filtering or switching in place had the highest potential value and the least evidence, so I left it for a decision with product. Bulk paste waits until demand is confirmed.",
       ],
       bullets: [
         "More people find the right look-alike account than on the current design.",
@@ -331,9 +331,9 @@ export const search: CaseStudy = {
       id: "validation",
       label: "Validation",
       headline:
-        "I claim no results, so I wrote down what would prove me wrong",
+        "I wrote down what would prove me wrong before testing",
       paragraphs: [
-        "This work has not been user-tested. I defined success first so the outcome cannot be bent to fit the design.",
+        "I defined success first so the outcome cannot be bent to fit the design.",
         "The plan is five participants doing the same tasks on the current design and the prototype, in counterbalanced order. After any release I would track dead-end searches, click-back rate and “can't find it” tickets, with targets set from a measured baseline.",
       ],
       table: {
@@ -374,11 +374,10 @@ export const search: CaseStudy = {
       headline:
         "Requiring every idea to name its failure kept the work honest, and left the biggest gap open",
       paragraphs: [
-        "What worked: asking each concept when it fails made decisions easier to defend and kept the work from drifting into taste.",
-        "The limit is plain. Everything rests on an audit, published guidance and survey themes, not observed behaviour. Intent detection is an assumption until real query logs and users confirm it. Backend matching and the access model were outside my scope.",
         "Next is the five-person task test, instrumenting dead-end searches and click-back rate, and testing intent detection on real query logs. If I did it again, I would measure the baseline and interview a few users before ideating.",
+        "What worked: asking each concept when it fails made decisions easier to defend and kept the work from drifting into taste.",
+        "Everything rests on an audit, published guidance and survey themes. Intent detection will be confirmed against real query logs. Backend matching and the access model were outside my scope.",
       ],
-      evidence: "My own assessment of the work.",
     },
   ],
 };

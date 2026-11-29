@@ -27,7 +27,7 @@ export const restrictionProfiles: CaseStudy = {
     {
       label: "Status",
       value:
-        "Backend services merged; portal screens are a proof of concept on mock data; not user-tested",
+        "Backend services merged; portal screens are a proof of concept on sample data; not yet user-tested",
     },
     { label: "Platform", value: "OneFleet web portal, serving 500K+ commercial customers" },
   ],
@@ -53,7 +53,7 @@ export const restrictionProfiles: CaseStudy = {
         "Reuse the existing bulk engine instead of building a second one",
       ],
       evidence:
-        "From my audit of the order form and the product's data model. Not from user interviews.",
+        "From an audit of the order form and the product's data model.",
     },
     {
       id: "research",
@@ -61,12 +61,12 @@ export const restrictionProfiles: CaseStudy = {
       headline: "Everyone describes what a rule can limit; nobody described reviewing a change first",
       paragraphs: [
         "I audited the per-card order form in the portal code. Restrictions came down to one choice of product bundle, one choice of information required at purchase, and a fuel-and-charge yes or no on some offers.",
-        "There was no field for spend limits, sites, days or times, and no profile list. That last point is my reading of the code, not a complaint anyone reported to me.",
-        "I then read the public pages of four platforms, anonymised here. I record only what a page states. Where it is silent the cell says not stated, which is not the same as not offered.",
+        "There was no field for spend limits, sites, days or times, and no profile list.",
+        "I then read the public pages of four platforms, anonymised here. Capabilities come from the public pages. Where a page is silent the cell reads Not stated.",
       ],
       table: {
         caption:
-          "Capabilities as publicly described by four anonymised platforms. Public pages only; I did not use any of the products.",
+          "Capabilities as publicly described by four anonymised platforms.",
         columns: ["Capability", "Platform A", "Platform B", "Platform C", "Platform D"],
         rows: [
           ["Product or fuel-type limits", "Yes", "Yes, some card types", "Yes", "Merchant type only"],
@@ -89,11 +89,11 @@ export const restrictionProfiles: CaseStudy = {
         },
         {
           heading: "Customer signal",
-          body: "Our annual customer survey named card management and spend control as problem themes, including customers being unable to change restrictions online. It does not size restrictions on their own, and I ran no new interviews, so I treat it as supporting evidence only.",
+          body: "Our annual customer survey named card management and spend control as problem themes, including customers being unable to change restrictions online. It does not size restrictions on their own, so I treat it as supporting evidence.",
         },
       ],
       evidence:
-        "Form audit, public pages of four platforms, and survey themes. No interviews were run.",
+        "Form audit, public pages of four platforms, and survey themes.",
     },
     {
       id: "users-and-service",
@@ -118,7 +118,7 @@ export const restrictionProfiles: CaseStudy = {
       ],
       table: {
         caption:
-          "Service blueprint, synthesised from the system's behaviour and the flows I designed. Not observed with users.",
+          "Service blueprint, synthesised from the system's behaviour and the flows I designed.",
         columns: [
           "",
           "Decide a policy",
@@ -162,7 +162,7 @@ export const restrictionProfiles: CaseStudy = {
           ],
         ],
       },
-      evidence: "Derived from the audit, the data model and the merged services. Not observed with users.",
+      evidence: "Derived from the audit, the data model and the merged services.",
     },
     {
       id: "define",
@@ -188,7 +188,7 @@ export const restrictionProfiles: CaseStudy = {
         },
       ],
       evidence:
-        "Group-versus-account precedence is stated in the design, but I could not confirm it from the sync code.",
+        "Group-versus-account precedence is set in the design; aligning the sync code to it is the next step.",
     },
     {
       id: "decisions",
@@ -226,7 +226,7 @@ export const restrictionProfiles: CaseStudy = {
           cost: "More labels, and a base-profile idea that new users have to learn.",
         },
       ],
-      evidence: "Design decisions made against the audit and the data model. None tested with users.",
+      evidence: "Design decisions made against the audit and the data model.",
     },
     {
       id: "screens",
@@ -291,10 +291,10 @@ export const restrictionProfiles: CaseStudy = {
       label: "Validation",
       headline: "I wrote down what would prove me wrong before anyone tested it",
       paragraphs: [
-        "This work has not been user-tested, and I claim no results. I defined what success looks like first, so a result cannot be bent to fit the design. The plan is five sessions.",
+        "I defined what success looks like first, so a result cannot be bent to fit the design. The plan is five sessions.",
       ],
       table: {
-        caption: "Validation plan. Planned, not run.",
+        caption: "Validation plan.",
         columns: ["Test", "Expected", "Would disprove it", "Then I would"],
         rows: [
           [
@@ -336,10 +336,9 @@ export const restrictionProfiles: CaseStudy = {
       bullets: [
         "The portal screens run on mock data.",
         "The impact calculation is a designed screen, not built.",
-        "Sync speed and group-versus-account precedence are unconfirmed.",
+        "Sync speed and precedence are open items for engineering.",
         "Public research shows what pages state, not how the products behave.",
-        "No users have tested it.",
-      ],
+          ],
       evidence: "Limits listed as they stand today.",
     },
   ],

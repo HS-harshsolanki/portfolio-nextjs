@@ -1,0 +1,32 @@
+/* ChapterNew shared parts: notes, product frames. Tokens are inherited from .cn in chapternew.module.css.
+   Frames use the family plate (2px ink, hatch, hard shadow). The product's own white UI stays inside. */
+
+.cnDot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--verm); flex: none; }
+
+/* captions and notes: Lora italic, family .cap / .footnote */
+.noteStrip { display: flex; align-items: center; gap: 8px; margin: 0; font: 700 11px / 1.3 var(--label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-60); font-variant-numeric: tabular-nums; }
+.note { margin: 12px 0 0; max-width: 62ch; font: italic 400 15px / 1.4 var(--serif); color: var(--fg-60); }
+.note b, .evid b { font: 700 11px / 1.2 var(--label); letter-spacing: 0.14em; text-transform: uppercase; margin-right: 6px; color: var(--verm-text); }
+.evid { margin: clamp(24px, 3vw, 40px) 0 0; padding-top: 12px; border-top: 2px solid var(--ink); max-width: 90ch; font: italic 400 15px / 1.4 var(--serif); color: var(--fg-60); }
+@media (min-width: 900px) { .evid { margin-left: 90px; } }
+.cap { margin: 12px 0 0; font: italic 400 15px / 1.4 var(--serif); color: var(--fg-60); }
+
+/* ---------- product frames ---------- */
+.frame { margin: 0; position: relative; }
+.bezel { margin: 0; position: relative; width: 100%; max-width: 220px; }
+.frameBtn, .bezelBtn { display: block; width: 100%; padding: 0; background: none; cursor: zoom-in; text-align: inherit; color: inherit; }
+.frameBtn { border: 2px solid var(--ink); border-radius: 16px; overflow: hidden; background: var(--surface); background-image: var(--hatch); box-shadow: 6px 6px 0 var(--ink); transition: transform 0.2s var(--ease-lift), box-shadow 0.2s var(--ease-lift); }
+@media (hover: hover) { .frameBtn:hover { transform: translateY(-2px); box-shadow: 8px 8px 0 var(--ink); } .bezelBtn:hover { transform: translateY(-2px); box-shadow: 8px 8px 0 var(--ink); } }
+.frameBtn:active, .bezelBtn:active { transform: scale(0.99); transition-duration: 0.1s; }
+.frameBar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: var(--cn-paper); border-bottom: 2px solid var(--ink); }
+.frameBar i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid #c9c9c9; }
+.frameUrl { margin-left: 8px; padding: 2px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--cn-border); font: 400 11px / 1.3 var(--sans); color: var(--cn-muted); }
+.frameBody { display: block; background: #fff; }
+.frameBody img, .bezelScreen img { display: block; width: 100%; height: auto; }
+
+.bezelBtn { padding: 8px; border: 2px solid var(--ink); border-radius: 34px; background: var(--ink2); box-shadow: 6px 6px 0 var(--ink); transition: transform 0.2s var(--ease-lift), box-shadow 0.2s var(--ease-lift); }
+.bezelScreen { display: block; overflow: hidden; border-radius: 26px; background: #fff; }
+
+/* product-frame replica: white card with cn-ink text, 12px inner tile */
+.pf { background: #fff; color: var(--cn-ink); border: 1px solid var(--cn-border); border-radius: 12px; padding: 16px; }
+.pf[data-on], .pfOn { border-color: var(--cn-ink); box-shadow: inset 0 -3px 0 var(--cn); }

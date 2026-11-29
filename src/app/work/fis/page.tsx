@@ -2,14 +2,22 @@ import Link from "next/link";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { SHOW_DRAFT_CASES } from "@/lib/drafts";
 import { getCaseStudyNav } from "@/lib/case-study-nav";
 import { Cap, SectionDivider, MetaItem, PrincipleRow, OutcomeRow, ScrollTable } from "@/components/case-study/primitives";
 
-export const metadata: Metadata = {
+// Drafts are hidden in production, so their metadata must not leak onto the 404 either.
+const DRAFT_METADATA: Metadata = {
+  robots: { index: false, follow: false },
   title: "Commercial Loan Origination — Harsh Solanki",
   description:
     "Redesigning the workflow architecture of FIS's commercial loan origination platform for global banking clients — restructuring a 40-step compliance-driven process around the actual decision logic of underwriters and loan officers without compromising regulatory integrity.",
 };
+
+export function generateMetadata(): Metadata {
+  return SHOW_DRAFT_CASES ? DRAFT_METADATA : {};
+}
 
 // ─── Primitives ────────────────────────────────────────────────────────────
 
@@ -289,6 +297,8 @@ function BeforeAfterOrigination() {
 // ─── Page ──────────────────────────────────────────────────────────────────
 
 export default function CLOCaseStudy() {
+  // Draft: hidden in production (see src/lib/drafts.ts).
+  if (!SHOW_DRAFT_CASES) notFound();
   const { prev, next } = getCaseStudyNav("/work/fis");
   return (
     <div className="min-h-screen bg-surface-primary">

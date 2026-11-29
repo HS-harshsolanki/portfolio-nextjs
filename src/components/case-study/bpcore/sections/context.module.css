@@ -1,0 +1,49 @@
+/* 01 Context. Local rules only; tokens come from .root in ../bpcore.module.css */
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(40px, 6vw, 72px); }
+
+/* ---- pull slip ---- */
+.slipRow { display: grid; gap: 28px; align-items: start; }
+@media (min-width: 1000px) { .slipRow { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 40px; } }
+.slipWrap { position: relative; padding: 18px 0 8px 6px; }
+.slip { position: relative; margin: 0; padding: 30px 26px 24px 30px; background: var(--cream); border: 2px solid var(--ink); border-radius: 6px; box-shadow: 6px 6px 0 var(--ink); transform: rotate(0.5deg); transition: transform 0.7s var(--spring), opacity 0.5s var(--ease); }
+@media (min-width: 768px) { .slip { transform: rotate(-1deg); padding: 36px 34px 28px 40px; } }
+.slipPre { opacity: 0; transform: translateY(-18px) rotate(-3deg) !important; }
+.slipTape { top: -14px; left: 28px; }
+.rule { position: absolute; left: 14px; top: 26px; bottom: 26px; width: 3px; background: var(--verm); border-radius: 2px; transform-origin: top; transform: scaleY(1); transition: transform 0.6s var(--ease) 0.25s; }
+.slipPre .rule { transform: scaleY(0); }
+.quote { margin: 0; }
+.quote p { margin: 0; font: italic 500 clamp(22px, 2.3vw, 30px) / 1.3 var(--serif); letter-spacing: -0.01em; color: var(--ink); }
+.cite { display: flex; align-items: center; gap: 10px; margin-top: 20px; font-style: normal; }
+.citeChip { font-style: normal; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--verm); flex: none; }
+
+/* ---- dark card ---- */
+.dkTitle { margin: 0 0 20px; font: 500 var(--d-m) / 1.1 var(--serif); letter-spacing: -0.02em; }
+.dkGrid { display: grid; gap: 14px; }
+@media (min-width: 700px) { .dkGrid { grid-template-columns: 1fr 1fr; gap: 18px; } }
+.sub { padding: 18px 18px 20px; border-radius: 12px; border: 1px solid var(--hair); background: rgba(247, 247, 239, 0.07); transition: transform 0.3s var(--spring), background 0.3s var(--ease); }
+@media (hover: hover) { .sub:hover { transform: translateY(-3px); background: rgba(247, 247, 239, 0.11); } }
+.subH { margin: 0 0 14px; font: 700 12px / 1 var(--label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--on-dk-60); }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.list li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; font: 400 18px / 1.4 var(--serif); }
+.tick { width: 22px; height: 22px; margin-top: 2px; overflow: visible; }
+.tick path { fill: none; stroke: var(--cream); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.3s var(--ease); transition-delay: calc(var(--i, 0) * 60ms + 0.2s); }
+.drawn .tick path { stroke-dashoffset: 0; }
+.drawn .tick path + path { opacity: 0.45; }
+
+/* ---- claim toggle ---- */
+.claim { display: grid; gap: 24px; }
+.claimSeg { max-width: 100%; }
+@media (max-width: 640px) { .claimSeg { display: grid; grid-template-columns: 1fr 1fr; width: 100%; } }
+.claimSeg [role="tab"] { min-height: 44px; }
+.panel { display: grid; gap: 18px; padding-top: 4px; }
+@media (min-width: 700px) { .panel { grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 32px; } }
+.items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }
+.items li { display: grid; grid-template-columns: 26px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--hair); font: 500 clamp(19px, 1.8vw, 24px) / 1.3 var(--serif); }
+.mark { width: 22px; height: 22px; margin-top: 3px; }
+.mark path { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.note { display: block; margin-top: 6px; font: italic 400 15px / 1.4 var(--serif); color: var(--fg-60); }
+.stampBox { justify-self: start; padding: 6px 4px 0; }
+@media (max-width: 699px) { .stampBox { order: -1; justify-self: end; padding: 2px 6px 0 0; margin-bottom: -6px; } }
+.stampBox > span { transform-origin: center; animation: stampLand 0.35s var(--spring) both; font-size: 13px; padding: 7px 12px; }
+@keyframes stampLand { from { opacity: 0; transform: scale(1.3) rotate(-8deg); } to { opacity: 1; transform: scale(1) rotate(-4deg); } }
